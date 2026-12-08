@@ -76,7 +76,7 @@ class BukuController extends Controller
         ]);
 
         $validated['stok_direservasi'] = $validated['stok_direservasi'] ?? 0;
-        $validated['gambar_sampul'] = 'images/buku/default-book.jpg';
+       $validated['gambar_sampul'] = 'images/buku/default-book.svg';
 
         if ($request->hasFile('gambar_sampul')) {
             $validated['gambar_sampul'] = $request->file('gambar_sampul')

@@ -22,6 +22,7 @@ use App\Http\Controllers\Anggota\PeminjamanSayaController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Pimpinan\DashboardController as PimpinanDashboardController;
 use App\Http\Controllers\Pimpinan\LaporanController as PimpinanLaporanController;
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\Pimpinan\StatistikController;
 use Illuminate\Support\Facades\Route;
 
@@ -147,11 +148,26 @@ Route::get('/laporan/pengembalian', [LaporanController::class, 'pengembalian'])
 
 Route::get('/laporan/denda', [LaporanController::class, 'denda'])
     ->name('laporan.denda');
+
+Route::get('/aktivitas', [\App\Http\Controllers\Admin\AktivitasController::class, 'index'])
+    ->name('aktivitas.index');
+
+Route::get('/notifikasi', [NotifikasiController::class, 'index'])
+    ->name('notifikasi.index');
+
+Route::patch('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'])
+    ->name('notifikasi.baca-semua');
+
+Route::patch('/notifikasi/{id}/baca', [NotifikasiController::class, 'baca'])
+    ->name('notifikasi.baca');
     });
-    Route::middleware(['auth', 'role:anggota'])
+    
+Route::middleware(['auth', 'role:anggota'])
     ->prefix('anggota')
     ->name('anggota.')
     ->group(function () {
+
+        // Dashboard Anggota
         Route::get('/dashboard', function () {
             return view('anggota.dashboard');
         })->name('dashboard');
@@ -162,50 +178,64 @@ Route::get('/laporan/denda', [LaporanController::class, 'denda'])
 
         Route::post('/keranjang', [KeranjangPeminjamanController::class, 'store'])
             ->name('keranjang.store');
-        
-            // Pengajuan Peminjaman
-Route::post('/peminjaman/ajukan', [PengajuanPeminjamanController::class, 'store'])
-    ->name('peminjaman.ajukan');
-
-// Riwayat Peminjaman Anggota
-Route::get('/riwayat-peminjaman', [RiwayatPeminjamanController::class, 'index'])
-    ->name('riwayat.index');
-
-Route::patch('/riwayat-peminjaman/{peminjaman}/batalkan', [RiwayatPeminjamanController::class, 'batalkan'])
-    ->name('riwayat.batalkan');
-
-        // Katalog Buku
-Route::get('/katalog', [KatalogBukuController::class, 'index'])
-    ->name('katalog.index');
 
         Route::delete('/keranjang/{keranjangPeminjaman}', [KeranjangPeminjamanController::class, 'destroy'])
             ->name('keranjang.destroy');
 
+        // Pengajuan Peminjaman
+        Route::post('/peminjaman/ajukan', [PengajuanPeminjamanController::class, 'store'])
+            ->name('peminjaman.ajukan');
+
+        // Peminjaman Saya
+        Route::get('/peminjaman-saya', [PeminjamanSayaController::class, 'index'])
+            ->name('peminjaman.index');
+
+        // Riwayat Peminjaman
+        Route::get('/riwayat-peminjaman', [RiwayatPeminjamanController::class, 'index'])
+            ->name('riwayat.index');
+
+        Route::patch('/riwayat-peminjaman/{peminjaman}/batalkan', [RiwayatPeminjamanController::class, 'batalkan'])
+            ->name('riwayat.batalkan');
+
+        // Katalog Buku
+        Route::get('/katalog', [KatalogBukuController::class, 'index'])
+            ->name('katalog.index');
+
         // Denda Anggota
-Route::get('/denda', [AnggotaDendaController::class, 'index'])
-    ->name('denda.index');
+        Route::get('/denda', [AnggotaDendaController::class, 'index'])
+            ->name('denda.index');
 
-Route::get('/denda/{denda}', [AnggotaDendaController::class, 'show'])
-    ->name('denda.show');
+        Route::get('/denda/{denda}', [AnggotaDendaController::class, 'show'])
+            ->name('denda.show');
 
-    // Pembayaran Denda Anggota
-Route::post('/denda/{denda}/bayar', [PembayaranDendaController::class, 'store'])
-    ->name('denda.bayar');
+        // Pembayaran Denda
+        Route::post('/denda/{denda}/bayar', [PembayaranDendaController::class, 'store'])
+            ->name('denda.bayar');
 
-Route::post('/penggantian-buku/{pengembalian}', [PenggantianBukuController::class, 'store'])
-    ->name('penggantian.store');
+        // Penggantian Buku
+        Route::get('/penggantian-buku', [PenggantianBukuController::class, 'index'])
+            ->name('penggantian.index');
 
-// Pembayaran Penggantian Buku
-Route::get('/penggantian-buku/{penggantian}/bayar', [PembayaranPenggantianController::class, 'create'])
-    ->name('penggantian.bayar');
+        Route::post('/penggantian-buku/{pengembalian}', [PenggantianBukuController::class, 'store'])
+            ->name('penggantian.store');
 
-Route::post('/penggantian-buku/{penggantian}/bayar', [PembayaranPenggantianController::class, 'store'])
-    ->name('penggantian.bayar.store');
-    
-// Peminjaman Saya
-Route::get('/peminjaman-saya', [PeminjamanSayaController::class, 'index'])
-    ->name('peminjaman.index');
- });
+        // Pembayaran Penggantian Buku
+        Route::get('/penggantian-buku/{penggantian}/bayar', [PembayaranPenggantianController::class, 'create'])
+            ->name('penggantian.bayar');
+
+        Route::post('/penggantian-buku/{penggantian}/bayar', [PembayaranPenggantianController::class, 'store'])
+            ->name('penggantian.bayar.store');
+
+        Route::get('/notifikasi', [NotifikasiController::class, 'index'])
+    ->name('notifikasi.index');
+
+Route::patch('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'])
+    ->name('notifikasi.baca-semua');
+
+Route::patch('/notifikasi/{id}/baca', [NotifikasiController::class, 'baca'])
+    ->name('notifikasi.baca');
+    });
+
 Route::middleware(['auth', 'role:pimpinan'])
     ->prefix('pimpinan')
     ->name('pimpinan.')

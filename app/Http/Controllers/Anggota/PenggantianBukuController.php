@@ -11,6 +11,40 @@ use Illuminate\Support\Facades\DB;
 
 class PenggantianBukuController extends Controller
 {
+    /**
+     * Menampilkan daftar penggantian buku milik anggota.
+     */
+    public function index()
+    {
+        $anggota = Auth::user()->anggota;
+
+        abort_unless($anggota, 403, 'Data anggota tidak ditemukan.');
+
+        $daftarPenggantian = PenggantianBuku::with([
+            'pengembalian.detailPeminjaman.peminjaman',
+            'pengembalian.detailPeminjaman.buku',
+            'pembayaranPenggantian',
+            'adminKonfirmasi',
+        ])
+            ->whereHas(
+                'pengembalian.detailPeminjaman.peminjaman',
+                function ($query) use ($anggota) {
+                    $query->where('anggota_id', $anggota->id);
+                }
+            )
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view(
+            'anggota.penggantian-buku.index',
+            compact('daftarPenggantian')
+        );
+    }
+
+    /**
+     * Mengajukan pilihan penggantian buku.
+     */
     public function store(Request $request, Pengembalian $pengembalian)
     {
         $anggota = Auth::user()->anggota;

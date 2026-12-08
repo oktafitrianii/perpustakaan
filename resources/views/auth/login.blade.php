@@ -4,35 +4,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Perpustakaan Universitas Prabumulih</title>
+    <meta name="theme-color" content="#071a3b">
+    <title>Login - Perpustakaan Digital Universitas Prabumulih</title>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --navy: #071a3b;
+            --navy-dark: #04132e;
+            --navy-light: #102e64;
+            --blue: #2864ad;
+            --gold: #e3bd68;
+            --gold-light: #f6dfa2;
+            --white: #ffffff;
+            --muted: #aebdd4;
+            --danger: #ffaaaa;
+        }
+
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            margin: 0;
-            font-family: 'Inter', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy-dark);
         }
 
         .login-page {
             min-height: 100vh;
+            width: 100%;
             display: flex;
-            align-items: center;
             justify-content: center;
-            padding: 40px 20px;
+            align-items: center;
+            padding: 45px 20px;
             position: relative;
             overflow: hidden;
+
             background:
                 linear-gradient(
-                    135deg,
-                    rgba(12, 27, 65, .86),
-                    rgba(25, 48, 105, .78),
-                    rgba(30, 58, 125, .84)
+                    115deg,
+                    rgba(4, 17, 42, .94) 0%,
+                    rgba(7, 29, 70, .88) 50%,
+                    rgba(15, 48, 99, .76) 100%
                 ),
                 url('https://s3.ap-southeast-1.amazonaws.com/maukuliah/gallery/021041/Gedung%202%20UNPRA-thumbnail.jpg');
+
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -42,114 +66,181 @@
         .login-page::before {
             content: "";
             position: absolute;
-            width: 450px;
-            height: 450px;
+            width: 550px;
+            height: 550px;
+            top: -230px;
+            left: -180px;
             border-radius: 50%;
-            background: rgba(93, 139, 255, .13);
-            filter: blur(100px);
-            top: -180px;
-            left: -120px;
+            border: 1px solid rgba(227, 189, 104, .15);
+            box-shadow:
+                0 0 0 35px rgba(227, 189, 104, .025),
+                0 0 0 75px rgba(227, 189, 104, .02);
             pointer-events: none;
         }
 
         .login-page::after {
             content: "";
             position: absolute;
-            width: 400px;
-            height: 400px;
+            width: 450px;
+            height: 450px;
+            bottom: -260px;
+            right: -150px;
             border-radius: 50%;
-            background: rgba(75, 111, 220, .15);
-            filter: blur(100px);
-            bottom: -180px;
-            right: -100px;
+            border: 1px solid rgba(227, 189, 104, .18);
+            box-shadow:
+                0 0 0 35px rgba(227, 189, 104, .025),
+                0 0 0 75px rgba(227, 189, 104, .02);
             pointer-events: none;
         }
 
         .login-wrapper {
+            width: 100%;
+            max-width: 465px;
             position: relative;
             z-index: 2;
-            width: 100%;
-            max-width: 440px;
         }
 
+        /* LOGIN CARD */
         .login-card {
-            background: rgba(255, 255, 255, .98);
-            border-radius: 25px;
-            padding: 38px 40px 30px;
-            box-shadow: 0 25px 70px rgba(5, 15, 42, .35);
-            border: 1px solid rgba(255, 255, 255, .8);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                150deg,
+                rgba(13, 39, 83, .98),
+                rgba(5, 23, 53, .99)
+            );
+            border: 1px solid rgba(227, 189, 104, .45);
+            border-radius: 24px;
+            padding: 37px 39px 27px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, .42),
+                inset 0 1px 0 rgba(255, 255, 255, .08);
         }
 
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 12%;
+            width: 76%;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--gold),
+                transparent
+            );
+        }
+
+        /* BRAND */
         .brand {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 31px;
         }
 
         .brand-icon {
-            width: 62px;
-            height: 62px;
+            width: 69px;
+            height: 69px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 13px;
-            border-radius: 18px;
-            color: white;
-            background: linear-gradient(135deg, #142653, #315dc0);
-            box-shadow: 0 8px 20px rgba(37, 76, 160, .25);
+            margin: 0 auto 15px;
+            border-radius: 20px;
+            color: var(--navy);
+            background: linear-gradient(
+                135deg,
+                var(--gold),
+                var(--gold-light)
+            );
+            box-shadow: 0 9px 25px rgba(227, 189, 104, .20);
+        }
+
+        .brand-icon svg {
+            width: 35px;
+            height: 35px;
         }
 
         .brand h1 {
-            margin: 0;
-            color: #172b59;
-            font-size: 24px;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
             font-weight: 800;
-            letter-spacing: 1.5px;
-        }
-
-        .brand p {
-            margin: 5px 0 0;
-            color: #6480b7;
-            font-size: 10px;
-            font-weight: 700;
             letter-spacing: 2px;
         }
 
-        .brand-line {
-            width: 45px;
-            height: 3px;
-            border-radius: 10px;
-            margin: 17px auto 0;
-            background: linear-gradient(90deg, #1c3474, #5285e8);
+        .brand p {
+            margin-top: 6px;
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
         }
 
+        .brand-line {
+            width: 55px;
+            height: 3px;
+            border-radius: 10px;
+            margin: 18px auto 0;
+            background: linear-gradient(
+                90deg,
+                var(--gold),
+                var(--gold-light)
+            );
+        }
+
+        /* WELCOME */
         .welcome {
-            margin-bottom: 25px;
+            margin-bottom: 26px;
+        }
+
+        .welcome-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
         }
 
         .welcome h2 {
-            margin: 0 0 8px;
-            color: #17264b;
-            font-size: 25px;
-            font-weight: 800;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 9px;
         }
 
         .welcome p {
-            margin: 0;
-            color: #7a8498;
-            font-size: 13px;
-            line-height: 1.7;
+            color: #c0cde1;
+            font-size: 12px;
+            line-height: 1.8;
         }
 
+        /* SESSION MESSAGE */
+        .session-message {
+            padding: 12px 14px;
+            margin-bottom: 19px;
+            border-radius: 10px;
+            border: 1px solid rgba(227, 189, 104, .35);
+            background: rgba(227, 189, 104, .10);
+            color: var(--gold-light);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
         .form-group {
             margin-bottom: 19px;
         }
 
         .form-label {
             display: block;
-            color: #283858;
-            font-size: 13px;
+            color: #e4ebf7;
+            font-size: 12px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 9px;
         }
 
         .input-wrap {
@@ -158,162 +249,281 @@
 
         .input-icon {
             position: absolute;
-            left: 15px;
             top: 50%;
+            left: 15px;
             transform: translateY(-50%);
-            color: #6682b8;
             display: flex;
+            align-items: center;
+            color: var(--gold);
             pointer-events: none;
         }
 
         .form-input {
             display: block;
             width: 100%;
-            height: 49px;
-            padding: 0 14px 0 44px;
-            border: 1px solid #e0e6f0;
+            height: 51px;
+            padding: 0 45px 0 45px;
+            border: 1px solid rgba(177, 198, 230, .22);
             border-radius: 11px;
-            background: #f8faff;
-            color: #24365d;
-            font-size: 13px;
+            background: rgba(255, 255, 255, .075);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
             outline: none;
-            transition: .2s;
-        }
-
-        .form-input:focus {
-            border-color: #4774cb;
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(71, 116, 203, .10);
+            transition: .25s;
         }
 
         .form-input::placeholder {
-            color: #a5afc1;
+            color: #899bb8;
+        }
+
+        .form-input:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, .11);
+            box-shadow: 0 0 0 3px rgba(227, 189, 104, .10);
+        }
+
+        .form-input:-webkit-autofill,
+        .form-input:-webkit-autofill:hover,
+        .form-input:-webkit-autofill:focus {
+            -webkit-text-fill-color: white;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: #aebdd4;
+            cursor: pointer;
+            padding: 5px;
+            transition: .2s;
+        }
+
+        .toggle-password:hover {
+            color: var(--gold);
+        }
+
+        .toggle-password svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.5;
         }
 
         .forgot {
             display: block;
             text-align: right;
-            margin-top: 8px;
-            color: #3864b5;
+            margin-top: 10px;
+            color: var(--gold-light);
             font-size: 11px;
             font-weight: 600;
             text-decoration: none;
+            transition: .2s;
         }
 
-        .forgot:hover,
-        .register-link:hover,
-        .back-link:hover {
-            color: #142653;
+        .forgot:hover {
+            color: white;
+        }
+
+        /* REMEMBER */
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 3px 0 22px;
         }
 
         .remember {
             display: flex;
             align-items: center;
             gap: 9px;
-            margin: 2px 0 22px;
-            color: #69758c;
-            font-size: 12px;
+            color: #c2cee0;
+            font-size: 11px;
             cursor: pointer;
         }
 
         .remember input {
             width: 15px;
             height: 15px;
-            accent-color: #244a9c;
+            accent-color: var(--gold);
             cursor: pointer;
         }
 
+        /* BUTTON */
         .login-button {
             width: 100%;
-            height: 49px;
-            border: 0;
+            height: 51px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            border: none;
             border-radius: 11px;
-            background: linear-gradient(110deg, #142653, #244b9b, #3971d0);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
+            background: linear-gradient(
+                110deg,
+                #d5a747,
+                var(--gold-light),
+                #e3bd68
+            );
+            color: #071a3b;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .3px;
             cursor: pointer;
-            box-shadow: 0 8px 18px rgba(35, 73, 151, .20);
+            box-shadow: 0 9px 22px rgba(227, 189, 104, .16);
             transition: .25s;
         }
 
         .login-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 11px 22px rgba(35, 73, 151, .28);
+            box-shadow: 0 13px 28px rgba(227, 189, 104, .27);
         }
 
+        .login-button svg {
+            width: 17px;
+            height: 17px;
+            transition: .2s;
+        }
+
+        .login-button:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* REGISTER */
         .register {
             text-align: center;
-            margin-top: 23px;
-            color: #8992a4;
-            font-size: 12px;
+            margin-top: 24px;
+            color: #aebdd4;
+            font-size: 11px;
         }
 
         .register-link {
-            color: #315eaf;
-            font-weight: 700;
+            color: var(--gold-light);
+            font-weight: 800;
             text-decoration: none;
-            margin-left: 3px;
+            margin-left: 4px;
         }
 
+        .register-link:hover {
+            color: white;
+        }
+
+        /* FOOTER */
         .card-footer {
-            border-top: 1px solid #edf0f5;
-            margin-top: 24px;
-            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            margin-top: 25px;
+            padding-top: 19px;
             text-align: center;
         }
 
         .back-link {
-            color: #7c879a;
-            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #bdc9dc;
+            font-size: 11px;
             font-weight: 600;
             text-decoration: none;
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            color: var(--gold-light);
         }
 
         .copyright {
-            margin: 15px 0 0;
-            color: #a6afbf;
+            margin-top: 15px;
+            color: #8295b2;
             font-size: 10px;
         }
 
-        .error-message {
-            color: #dc2626;
-            font-size: 11px;
-            margin-top: 6px;
+        .copyright span {
+            color: var(--gold);
         }
 
-        .session-message {
-            padding: 11px 13px;
-            margin-bottom: 18px;
-            border-radius: 9px;
-            background: #eff6ff;
-            color: #1d4ed8;
-            font-size: 12px;
-        }
-
+        /* RESPONSIVE */
         @media (max-width: 520px) {
             .login-page {
-                padding: 25px 18px;
+                padding: 25px 16px;
                 background-attachment: scroll;
             }
 
             .login-card {
-                padding: 30px 24px 25px;
-                border-radius: 21px;
+                padding: 31px 25px 25px;
+                border-radius: 20px;
+            }
+
+            .brand {
+                margin-bottom: 27px;
+            }
+
+            .brand-icon {
+                width: 61px;
+                height: 61px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
             }
 
             .welcome h2 {
-                font-size: 23px;
+                font-size: 24px;
+            }
+
+            .welcome p {
+                font-size: 11px;
             }
         }
 
         @media (max-width: 360px) {
             .login-card {
-                padding: 26px 19px 22px;
+                padding: 27px 19px 22px;
             }
 
             .brand h1 {
-                font-size: 21px;
+                font-size: 22px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-height: 720px) and (min-width: 521px) {
+            .login-page {
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+
+            .login-card {
+                padding-top: 27px;
+                padding-bottom: 22px;
+            }
+
+            .brand {
+                margin-bottom: 22px;
+            }
+
+            .brand-icon {
+                width: 57px;
+                height: 57px;
+            }
+
+            .card-footer {
+                margin-top: 19px;
             }
         }
     </style>
@@ -321,130 +531,255 @@
 
 <body>
 
-    <main class="login-page">
+<main class="login-page">
 
-        <div class="login-wrapper">
+    <div class="login-wrapper">
 
-            <section class="login-card">
+        <section class="login-card">
 
-                <!-- Identitas Perpustakaan -->
-                <div class="brand">
-                    <div class="brand-icon">
-                        <svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
-                        </svg>
-                    </div>
+            <!-- IDENTITAS PERPUSTAKAAN -->
+            <div class="brand">
 
-                    <h1>LIBRARY</h1>
-                    <p>UNIVERSITAS PRABUMULIH</p>
-                    <div class="brand-line"></div>
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                    </svg>
                 </div>
 
-                <!-- Sambutan -->
-                <div class="welcome">
-                    <h2>Selamat Datang!</h2>
-                    <p>Silakan masuk menggunakan akun Anda untuk menikmati layanan perpustakaan digital Universitas Prabumulih.</p>
+                <h1>LIBRARY</h1>
+                <p>UNIVERSITAS PRABUMULIH</p>
+
+                <div class="brand-line"></div>
+
+            </div>
+
+            <!-- SAMBUTAN -->
+            <div class="welcome">
+
+                <div class="welcome-label">
+                    <span>✦</span> DIGITAL LIBRARY SYSTEM
                 </div>
 
-                <!-- Pesan Status -->
-                @if (session('status'))
-                    <div class="session-message">
-                        {{ session('status') }}
+                <h2>Selamat Datang!</h2>
+
+                <p>
+                    Silakan masuk menggunakan akun Anda untuk menikmati
+                    layanan Perpustakaan Digital Universitas Prabumulih.
+                </p>
+
+            </div>
+
+            <!-- PESAN STATUS -->
+            @if (session('status'))
+                <div class="session-message">
+                    {{ session('status') }}
+                </div>
+            @endif
+
+            <!-- FORM LOGIN -->
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email" class="form-label">
+                        Alamat Email
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <span class="input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.8">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="m3 7 9 6 9-6"/>
+                            </svg>
+                        </span>
+
+                        <input
+                            id="email"
+                            type="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            class="form-input"
+                            placeholder="Masukkan alamat email"
+                            required
+                            autofocus
+                            autocomplete="username"
+                        >
+
                     </div>
-                @endif
 
-                <!-- Form Login -->
-                <form method="POST" action="{{ route('login') }}">
-                    @csrf
+                    @error('email')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
 
-                    <div class="form-group">
-                        <label for="email" class="form-label">Alamat Email</label>
+                </div>
 
-                        <div class="input-wrap">
-                            <span class="input-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <rect x="3" y="5" width="18" height="14" rx="2"/>
-                                    <path d="m3 7 9 6 9-6"/>
-                                </svg>
-                            </span>
+                <!-- PASSWORD -->
+                <div class="form-group">
 
-                            <input
-                                id="email"
-                                type="email"
-                                name="email"
-                                value="{{ old('email') }}"
-                                class="form-input"
-                                placeholder="Masukkan alamat email"
-                                required
-                                autofocus
-                                autocomplete="username"
-                            >
-                        </div>
+                    <label for="password" class="form-label">
+                        Kata Sandi
+                    </label>
 
-                        @error('email')
-                            <div class="error-message">{{ $message }}</div>
-                        @enderror
+                    <div class="input-wrap">
+
+                        <span class="input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.8">
+                                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                <path d="M8 10V7a4 4 0 018 0v3"/>
+                            </svg>
+                        </span>
+
+                        <input
+                            id="password"
+                            type="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="Masukkan kata sandi"
+                            required
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Tampilkan kata sandi"
+                        >
+                            <svg id="eyeIcon" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+
                     </div>
 
-                    <div class="form-group">
-                        <label for="password" class="form-label">Kata Sandi</label>
+                    @error('password')
+                        <div class="error-message">{{ $message }}</div>
+                    @enderror
 
-                        <div class="input-wrap">
-                            <span class="input-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <rect x="4" y="10" width="16" height="11" rx="2"/>
-                                    <path d="M8 10V7a4 4 0 018 0v3"/>
-                                </svg>
-                            </span>
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}" class="forgot">
+                            Lupa kata sandi?
+                        </a>
+                    @endif
 
-                            <input
-                                id="password"
-                                type="password"
-                                name="password"
-                                class="form-input"
-                                placeholder="Masukkan kata sandi"
-                                required
-                                autocomplete="current-password"
-                            >
-                        </div>
+                </div>
 
-                        @error('password')
-                            <div class="error-message">{{ $message }}</div>
-                        @enderror
-
-                        @if (Route::has('password.request'))
-                            <a href="{{ route('password.request') }}" class="forgot">Lupa kata sandi?</a>
-                        @endif
-                    </div>
+                <!-- INGAT SAYA -->
+                <div class="form-options">
 
                     <label for="remember_me" class="remember">
-                        <input id="remember_me" type="checkbox" name="remember">
+                        <input
+                            id="remember_me"
+                            type="checkbox"
+                            name="remember"
+                        >
                         <span>Ingat saya</span>
                     </label>
 
-                    <button type="submit" class="login-button">
-                        Masuk ke Akun &nbsp; →
-                    </button>
-                </form>
-
-                <!-- Registrasi -->
-                <div class="register">
-                    Belum memiliki akun?
-                    <a href="{{ route('register') }}" class="register-link">Daftar sekarang</a>
                 </div>
 
-                <!-- Footer -->
-                <div class="card-footer">
-                    <a href="/" class="back-link">← Kembali ke halaman utama</a>
-                    <p class="copyright">© {{ date('Y') }} Universitas Prabumulih</p>
-                </div>
+                <!-- TOMBOL LOGIN -->
+                <button type="submit" class="login-button">
 
-            </section>
+                    <span>Masuk ke Akun</span>
 
-        </div>
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
 
-    </main>
+                </button>
+
+            </form>
+
+            <!-- REGISTRASI -->
+            <div class="register">
+                Belum memiliki akun?
+                <a href="{{ route('register') }}" class="register-link">
+                    Daftar sekarang
+                </a>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="card-footer">
+
+                <a href="/" class="back-link">
+                    <span>←</span>
+                    Kembali ke halaman utama
+                </a>
+
+                <p class="copyright">
+                    © {{ date('Y') }}
+                    <span>Universitas Prabumulih</span>
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+    // TOMBOL TAMPILKAN / SEMBUNYIKAN PASSWORD
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    togglePassword.addEventListener('click', function () {
+
+        const passwordVisible = passwordInput.type === 'text';
+
+        passwordInput.type = passwordVisible ? 'password' : 'text';
+
+        if (passwordVisible) {
+            eyeIcon.innerHTML = `
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            `;
+
+            togglePassword.setAttribute(
+                'aria-label',
+                'Tampilkan kata sandi'
+            );
+
+        } else {
+            eyeIcon.innerHTML = `
+                <path d="m3 3 18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8"/>
+                <path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.5 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+            `;
+
+            togglePassword.setAttribute(
+                'aria-label',
+                'Sembunyikan kata sandi'
+            );
+        }
+    });
+</script>
 
 </body>
 </html>

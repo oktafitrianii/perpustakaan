@@ -5,212 +5,270 @@
 <div class="space-y-7">
 
     {{-- HEADER HALAMAN --}}
-    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-[2px] text-[#b08b4a]">
-                Manajemen Koleksi
-            </p>
-            <h1 class="mt-2 text-3xl font-extrabold text-[#101d3a]">
-                Data Buku
-            </h1>
-            <p class="mt-2 text-sm text-slate-500">
-                Kelola koleksi buku Perpustakaan Universitas Prabumulih.
-            </p>
-        </div>
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#091a36] via-[#10264d] to-[#1d467d] p-6 text-white shadow-lg sm:p-8">
+        <div class="absolute -right-10 -top-16 h-48 w-48 rounded-full border-[28px] border-white/5"></div>
 
-        <a href="{{ route('admin.buku.create') }}"
-           class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#101d3a] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#19396c]">
-            <span class="text-xl">＋</span>
-            Tambah Buku
-        </a>
-    </div>
+        <div class="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+            <div>
+                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f5dfa1]">
+                    Manajemen Koleksi
+                </p>
+                <h1 class="mt-2 text-2xl font-extrabold sm:text-3xl">
+                    Data Buku
+                </h1>
+                <p class="mt-2 max-w-xl text-sm leading-6 text-blue-100">
+                    Kelola dan pantau seluruh koleksi buku Perpustakaan Universitas Prabumulih.
+                </p>
+            </div>
+
+            <a href="{{ route('admin.buku.create') }}"
+               class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#f5dfa1]/30 bg-[#e3bd68] px-5 py-3 text-sm font-extrabold text-[#10264d] shadow-md transition hover:bg-[#f5dfa1]">
+                <span class="text-xl">＋</span>
+                Tambah Buku
+            </a>
+        </div>
+    </section>
 
     {{-- NOTIFIKASI --}}
     @if (session('success'))
-        <div class="rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm font-medium text-green-700">
-            ✓ {{ session('success') }}
+        <div class="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm font-semibold text-green-800">
+            <span class="text-lg">✓</span>
+            <span>{{ session('success') }}</span>
         </div>
     @endif
 
     @if (session('error'))
-        <div class="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium text-red-700">
-            {{ session('error') }}
+        <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-800">
+            <span class="text-lg">!</span>
+            <span>{{ session('error') }}</span>
         </div>
     @endif
 
     {{-- KARTU STATISTIK --}}
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-
-        <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-medium text-slate-500">Total Judul Buku</p>
-                    <h2 class="mt-2 text-3xl font-extrabold text-[#101d3a]">
-                        {{ number_format($totalBuku, 0, ',', '.') }}
-                    </h2>
-                </div>
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
-                    📚
-                </div>
-            </div>
-            <p class="mt-4 text-xs text-slate-400">Seluruh koleksi terdaftar</p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-medium text-slate-500">Total Stok Buku</p>
-                    <h2 class="mt-2 text-3xl font-extrabold text-[#101d3a]">
-                        {{ number_format($totalStok, 0, ',', '.') }}
-                    </h2>
-                </div>
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-2xl">
-                    📖
-                </div>
-            </div>
-            <p class="mt-4 text-xs text-slate-400">Jumlah eksemplar buku</p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-medium text-slate-500">Kategori Buku</p>
-                    <h2 class="mt-2 text-3xl font-extrabold text-[#101d3a]">
-                        {{ number_format($totalKategori, 0, ',', '.') }}
-                    </h2>
-                </div>
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-2xl">
-                    🗂️
-                </div>
-            </div>
-            <p class="mt-4 text-xs text-slate-400">Kategori koleksi tersedia</p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-            <div class="flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-medium text-slate-500">Buku Tidak Aktif</p>
-                    <h2 class="mt-2 text-3xl font-extrabold text-[#101d3a]">
-                        {{ number_format($bukuTidakAktif, 0, ',', '.') }}
-                    </h2>
-                </div>
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-2xl">
-                    📕
-                </div>
-            </div>
-            <p class="mt-4 text-xs text-slate-400">Koleksi berstatus tidak aktif</p>
-        </div>
-
-    </div>
-
-    {{-- TABEL DATA BUKU --}}
-    <div class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
-
-        <div class="border-b border-slate-100 px-6 py-5">
-            <h2 class="text-lg font-extrabold text-[#101d3a]">
-                Daftar Koleksi Buku
-            </h2>
-            <p class="mt-1 text-sm text-slate-500">
-                Informasi dan pengelolaan seluruh data buku perpustakaan.
+    <section>
+        <div class="mb-4">
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#bd9140]">
+                Ikhtisar Koleksi
             </p>
+            <h2 class="mt-1 text-xl font-extrabold text-[#10264d]">
+                Statistik Buku
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+            {{-- TOTAL JUDUL --}}
+            <article class="relative overflow-hidden rounded-2xl border border-[#31517e] bg-gradient-to-br from-[#10264d] to-[#1d467d] p-5 text-white shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="absolute -right-5 -top-7 h-24 w-24 rounded-full bg-white/5"></div>
+                <div class="relative flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-medium text-blue-100">Total Judul Buku</p>
+                        <h3 class="mt-3 text-3xl font-extrabold">
+                            {{ number_format($totalBuku, 0, ',', '.') }}
+                        </h3>
+                    </div>
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#e3bd68]/40 bg-[#e3bd68]/15 text-2xl text-[#f5dfa1]">
+                        📚
+                    </div>
+                </div>
+                <p class="relative mt-5 border-t border-white/15 pt-3 text-xs text-blue-100">
+                    Seluruh koleksi terdaftar
+                </p>
+                <div class="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#bd9140] to-[#f5dfa1]"></div>
+            </article>
+
+            {{-- TOTAL STOK --}}
+            <article class="relative overflow-hidden rounded-2xl border border-[#31517e] bg-gradient-to-br from-[#10264d] to-[#1d467d] p-5 text-white shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="absolute -right-5 -top-7 h-24 w-24 rounded-full bg-white/5"></div>
+                <div class="relative flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-medium text-blue-100">Total Stok Buku</p>
+                        <h3 class="mt-3 text-3xl font-extrabold">
+                            {{ number_format($totalStok, 0, ',', '.') }}
+                        </h3>
+                    </div>
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#e3bd68]/40 bg-[#e3bd68]/15 text-2xl text-[#f5dfa1]">
+                        📖
+                    </div>
+                </div>
+                <p class="relative mt-5 border-t border-white/15 pt-3 text-xs text-blue-100">
+                    Jumlah eksemplar buku
+                </p>
+                <div class="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#bd9140] to-[#f5dfa1]"></div>
+            </article>
+
+            {{-- TOTAL KATEGORI --}}
+            <article class="relative overflow-hidden rounded-2xl border border-[#31517e] bg-gradient-to-br from-[#10264d] to-[#1d467d] p-5 text-white shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="absolute -right-5 -top-7 h-24 w-24 rounded-full bg-white/5"></div>
+                <div class="relative flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-medium text-blue-100">Kategori Buku</p>
+                        <h3 class="mt-3 text-3xl font-extrabold">
+                            {{ number_format($totalKategori, 0, ',', '.') }}
+                        </h3>
+                    </div>
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#e3bd68]/40 bg-[#e3bd68]/15 text-2xl text-[#f5dfa1]">
+                        🗂️
+                    </div>
+                </div>
+                <p class="relative mt-5 border-t border-white/15 pt-3 text-xs text-blue-100">
+                    Kategori koleksi tersedia
+                </p>
+                <div class="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#bd9140] to-[#f5dfa1]"></div>
+            </article>
+
+            {{-- BUKU TIDAK AKTIF --}}
+            <article class="relative overflow-hidden rounded-2xl border border-[#31517e] bg-gradient-to-br from-[#10264d] to-[#1d467d] p-5 text-white shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="absolute -right-5 -top-7 h-24 w-24 rounded-full bg-white/5"></div>
+                <div class="relative flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-medium text-blue-100">Buku Tidak Aktif</p>
+                        <h3 class="mt-3 text-3xl font-extrabold">
+                            {{ number_format($bukuTidakAktif, 0, ',', '.') }}
+                        </h3>
+                    </div>
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#e3bd68]/40 bg-[#e3bd68]/15 text-2xl text-[#f5dfa1]">
+                        📕
+                    </div>
+                </div>
+                <p class="relative mt-5 border-t border-white/15 pt-3 text-xs text-blue-100">
+                    Koleksi berstatus tidak aktif
+                </p>
+                <div class="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#bd9140] to-[#f5dfa1]"></div>
+            </article>
+
+        </div>
+    </section>
+
+    {{-- DAFTAR BUKU --}}
+    <section class="overflow-hidden rounded-2xl border border-[#dce5f2] bg-white shadow-md">
+
+        {{-- JUDUL BAGIAN --}}
+        <div class="border-b border-[#dce5f2] bg-gradient-to-r from-[#edf3fc] to-white px-5 py-5 sm:px-7">
+            <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#10264d] text-xl text-[#f5dfa1]">
+                    ▤
+                </div>
+                <div>
+                    <h2 class="text-lg font-extrabold text-[#10264d]">
+                        Daftar Koleksi Buku
+                    </h2>
+                    <p class="mt-1 text-xs text-slate-500 sm:text-sm">
+                        Informasi dan pengelolaan seluruh data buku perpustakaan.
+                    </p>
+                </div>
+            </div>
         </div>
 
         {{-- PENCARIAN DAN FILTER --}}
         <form action="{{ route('admin.buku.index') }}"
               method="GET"
-              class="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/70 p-5 lg:flex-row">
+              class="grid grid-cols-1 gap-3 border-b border-[#dce5f2] bg-[#f3f7fd] p-4 sm:p-5 lg:grid-cols-12">
 
-            <input type="text"
-                   name="cari"
-                   value="{{ request('cari') }}"
-                   placeholder="Cari judul, kode, atau penulis buku..."
-                   class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#19396c] focus:ring-2 focus:ring-blue-100">
+            <div class="lg:col-span-5">
+                <label class="mb-2 block text-xs font-bold text-[#405575]">
+                    Cari Buku
+                </label>
+                <input type="text"
+                       name="cari"
+                       value="{{ request('cari') }}"
+                       placeholder="Judul, kode, atau penulis buku..."
+                       class="w-full rounded-xl border border-[#cfdaea] bg-white px-4 py-3 text-sm text-[#10264d] outline-none transition placeholder:text-slate-400 focus:border-[#315b8d] focus:ring-2 focus:ring-[#315b8d]/15">
+            </div>
 
-            <select name="kategori_id"
-                    class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#19396c]">
-                <option value="">Semua Kategori</option>
-                @foreach ($kategori as $item)
-                    <option value="{{ $item->id }}"
-                        {{ request('kategori_id') == $item->id ? 'selected' : '' }}>
-                        {{ $item->nama_kategori }}
+            <div class="lg:col-span-3">
+                <label class="mb-2 block text-xs font-bold text-[#405575]">
+                    Kategori
+                </label>
+                <select name="kategori_id"
+                        class="w-full rounded-xl border border-[#cfdaea] bg-white px-4 py-3 text-sm text-[#10264d] outline-none focus:border-[#315b8d] focus:ring-2 focus:ring-[#315b8d]/15">
+                    <option value="">Semua Kategori</option>
+                    @foreach ($kategori as $item)
+                        <option value="{{ $item->id }}"
+                            {{ request('kategori_id') == $item->id ? 'selected' : '' }}>
+                            {{ $item->nama_kategori }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="lg:col-span-2">
+                <label class="mb-2 block text-xs font-bold text-[#405575]">
+                    Status
+                </label>
+                <select name="status"
+                        class="w-full rounded-xl border border-[#cfdaea] bg-white px-4 py-3 text-sm text-[#10264d] outline-none focus:border-[#315b8d] focus:ring-2 focus:ring-[#315b8d]/15">
+                    <option value="">Semua Status</option>
+                    <option value="Aktif" {{ request('status') == 'Aktif' ? 'selected' : '' }}>
+                        Aktif
                     </option>
-                @endforeach
-            </select>
+                    <option value="Tidak Aktif" {{ request('status') == 'Tidak Aktif' ? 'selected' : '' }}>
+                        Tidak Aktif
+                    </option>
+                </select>
+            </div>
 
-            <select name="status"
-                    class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#19396c]">
-                <option value="">Semua Status</option>
-                <option value="Aktif" {{ request('status') == 'Aktif' ? 'selected' : '' }}>
-                    Aktif
-                </option>
-                <option value="Tidak Aktif" {{ request('status') == 'Tidak Aktif' ? 'selected' : '' }}>
-                    Tidak Aktif
-                </option>
-            </select>
+            <div class="flex items-end gap-2 lg:col-span-2">
+                <button type="submit"
+                        class="flex-1 rounded-xl bg-[#10264d] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-[#1d467d]">
+                    Cari
+                </button>
 
-            <button type="submit"
-                    class="rounded-xl bg-[#19396c] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#101d3a]">
-                Cari
-            </button>
-
-            <a href="{{ route('admin.buku.index') }}"
-               class="rounded-xl border border-slate-200 bg-white px-5 py-3 text-center text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
-                Reset
-            </a>
+                <a href="{{ route('admin.buku.index') }}"
+                   class="rounded-xl border border-[#cfdaea] bg-white px-4 py-3 text-sm font-bold text-[#405575] transition hover:bg-[#e8eff9]">
+                    Reset
+                </a>
+            </div>
         </form>
 
         {{-- INFORMASI JUMLAH DATA --}}
-        <div class="flex flex-col justify-between gap-2 px-6 py-4 sm:flex-row sm:items-center">
+        <div class="flex flex-col justify-between gap-2 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
             <p class="text-sm text-slate-500">
                 Menampilkan
-                <span class="font-bold text-[#101d3a]">{{ $buku->firstItem() ?? 0 }}</span>
+                <span class="font-extrabold text-[#10264d]">{{ $buku->firstItem() ?? 0 }}</span>
                 -
-                <span class="font-bold text-[#101d3a]">{{ $buku->lastItem() ?? 0 }}</span>
+                <span class="font-extrabold text-[#10264d]">{{ $buku->lastItem() ?? 0 }}</span>
                 dari
-                <span class="font-bold text-[#101d3a]">{{ $buku->total() }}</span>
+                <span class="font-extrabold text-[#10264d]">{{ $buku->total() }}</span>
                 buku
             </p>
+            <span class="text-xs font-semibold text-slate-400">
+                Data koleksi perpustakaan
+            </span>
         </div>
 
         {{-- TABEL --}}
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[1050px] text-left">
-                <thead class="bg-[#101d3a] text-xs uppercase tracking-wider text-white">
+        <div class="table-responsive rounded-none">
+            <table class="w-full min-w-[1050px] border-collapse text-left">
+                <thead class="bg-[#10264d] text-xs uppercase tracking-wider text-white">
                     <tr>
-                        <th class="px-6 py-4 font-semibold">Buku</th>
-                        <th class="px-5 py-4 font-semibold">Kode</th>
-                        <th class="px-5 py-4 font-semibold">Kategori</th>
-                        <th class="px-5 py-4 text-center font-semibold">Stok</th>
-                        <th class="px-5 py-4 font-semibold">Lokasi Rak</th>
-                        <th class="px-5 py-4 text-center font-semibold">Status</th>
-                        <th class="px-5 py-4 text-center font-semibold">Aksi</th>
+                        <th class="px-6 py-4 font-bold">Buku</th>
+                        <th class="px-5 py-4 font-bold">Kode</th>
+                        <th class="px-5 py-4 font-bold">Kategori</th>
+                        <th class="px-5 py-4 text-center font-bold">Stok</th>
+                        <th class="px-5 py-4 font-bold">Lokasi Rak</th>
+                        <th class="px-5 py-4 text-center font-bold">Status</th>
+                        <th class="px-5 py-4 text-center font-bold">Aksi</th>
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-[#e8edf5]">
                     @forelse ($buku as $item)
-                        <tr class="transition hover:bg-blue-50/40">
+                        <tr class="transition hover:bg-[#f3f7fd]">
 
-                            {{-- FOTO DAN IDENTITAS BUKU --}}
+                            {{-- IDENTITAS BUKU --}}
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-4">
-                                    <div class="h-[76px] w-[58px] flex-shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 shadow-sm">
-                                        @if ($item->gambar_sampul)
-                                            <img
-                                                src="{{ asset('storage/' . $item->gambar_sampul) }}"
-                                                alt="{{ $item->judul }}"
-                                                class="h-full w-full object-cover"
-                                                onerror="this.onerror=null;this.src='https://placehold.co/120x160/e9eef7/19396c?text=Book';"
-                                            >
-                                        @else
-                                            <div class="flex h-full items-center justify-center text-2xl text-slate-400">
-                                                📖
-                                            </div>
-                                        @endif
+
+                                    <div class="h-[76px] w-[58px] shrink-0 overflow-hidden rounded-lg border border-[#dce5f2] bg-[#e8eff9] shadow-sm">
+                                        @include('admin.buku.partials.sampul', [
+                                            'bukuSampul' => $item,
+                                            'kelasSampul' => 'h-full w-full'
+                                        ])
                                     </div>
 
                                     <div class="max-w-[250px]">
-                                        <p class="font-bold text-[#101d3a]">
+                                        <p class="font-extrabold text-[#10264d]">
                                             {{ $item->judul }}
                                         </p>
                                         <p class="mt-1 text-xs text-slate-500">
@@ -220,21 +278,22 @@
                                             {{ $item->penerbit }} · {{ $item->tahun_terbit }}
                                         </p>
                                     </div>
+
                                 </div>
                             </td>
 
                             <td class="px-5 py-4">
-                                <span class="rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold text-slate-600">
+                                <span class="inline-flex rounded-lg border border-[#dce5f2] bg-[#edf3fc] px-3 py-2 text-xs font-extrabold text-[#193d70]">
                                     {{ $item->kode_buku }}
                                 </span>
                             </td>
 
-                            <td class="px-5 py-4 text-sm text-slate-600">
+                            <td class="px-5 py-4 text-sm font-medium text-slate-600">
                                 {{ $item->kategori->nama_kategori ?? '-' }}
                             </td>
 
                             <td class="px-5 py-4 text-center">
-                                <span class="font-bold text-[#101d3a]">
+                                <span class="font-extrabold text-[#10264d]">
                                     {{ $item->stok }}
                                 </span>
                                 <p class="mt-1 text-[10px] text-slate-400">
@@ -249,29 +308,29 @@
 
                             <td class="px-5 py-4 text-center">
                                 @if ($item->status === 'Aktif')
-                                    <span class="rounded-full bg-green-50 px-3 py-1.5 text-xs font-bold text-green-700">
+                                    <span class="inline-flex whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
                                         Aktif
                                     </span>
                                 @else
-                                    <span class="rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700">
+                                    <span class="inline-flex whitespace-nowrap rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700">
                                         Tidak Aktif
                                     </span>
                                 @endif
                             </td>
 
-                            {{-- TOMBOL AKSI --}}
+                            {{-- AKSI --}}
                             <td class="px-5 py-4">
                                 <div class="flex items-center justify-center gap-2">
                                     <a href="{{ route('admin.buku.show', $item->id) }}"
                                        title="Detail"
-                                       class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700 transition hover:bg-blue-100">
-                                        <span>⌕</span>
+                                       class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#cbd9eb] bg-[#edf3fc] text-base font-bold text-[#193d70] transition hover:bg-[#dce8f8]">
+                                        ⌕
                                     </a>
 
                                     <a href="{{ route('admin.buku.edit', $item->id) }}"
                                        title="Edit"
-                                       class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700 transition hover:bg-amber-100">
-                                        <span>✎</span>
+                                       class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ead7a9] bg-[#fbf5e8] text-base font-bold text-[#9b7028] transition hover:bg-[#f5e8c8]">
+                                        ✎
                                     </a>
 
                                     <form action="{{ route('admin.buku.destroy', $item->id) }}"
@@ -282,8 +341,8 @@
 
                                         <button type="submit"
                                                 title="Hapus"
-                                                class="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 transition hover:bg-red-100">
-                                            <span>×</span>
+                                                class="flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-lg font-bold text-red-600 transition hover:bg-red-100">
+                                            ×
                                         </button>
                                     </form>
                                 </div>
@@ -293,15 +352,15 @@
                     @empty
                         <tr>
                             <td colspan="7" class="px-6 py-16 text-center">
-                                <div class="text-5xl">📚</div>
-                                <h3 class="mt-4 font-bold text-[#101d3a]">
+                                <div class="text-5xl text-[#8da3c1]">📚</div>
+                                <h3 class="mt-4 font-extrabold text-[#10264d]">
                                     Data Buku Belum Ditemukan
                                 </h3>
                                 <p class="mt-2 text-sm text-slate-500">
                                     Belum ada buku yang sesuai dengan pencarian atau filter.
                                 </p>
                                 <a href="{{ route('admin.buku.create') }}"
-                                   class="mt-5 inline-flex rounded-xl bg-[#101d3a] px-5 py-3 text-sm font-bold text-white hover:bg-[#19396c]">
+                                   class="mt-5 inline-flex rounded-xl bg-[#10264d] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#1d467d]">
                                     + Tambah Buku
                                 </a>
                             </td>
@@ -313,16 +372,18 @@
 
         {{-- PAGINATION --}}
         @if ($buku->hasPages())
-            <div class="border-t border-slate-100 px-6 py-5">
+            <div class="border-t border-[#dce5f2] bg-[#f8faff] px-5 py-5 sm:px-7">
                 {{ $buku->links() }}
             </div>
         @endif
 
-    </div>
+    </section>
 
-    <div class="pb-3 text-center text-xs text-slate-400">
-        Perpustakaan Universitas Prabumulih · Manajemen Data Buku
-    </div>
+    <footer class="border-t border-[#dce5f2] pt-5 text-center">
+        <p class="text-xs text-slate-400">
+            © {{ date('Y') }} Perpustakaan Universitas Prabumulih · Manajemen Data Buku
+        </p>
+    </footer>
 
 </div>
 @endsection

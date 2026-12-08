@@ -7,6 +7,9 @@ use App\Models\Buku;
 use App\Models\DetailPeminjaman;
 use App\Models\KeranjangPeminjaman;
 use App\Models\Peminjaman;
+use App\Models\User;
+use App\Notifications\NotifikasiSistem;
+use App\Support\AktivitasLogger;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,7 +27,6 @@ class PengajuanPeminjamanController extends Controller
 
         $hasil = DB::transaction(function () use ($anggota) {
 
-            // Ambil dan kunci keranjang milik anggota.
             $keranjang = KeranjangPeminjaman::where('anggota_id', $anggota->id)
                 ->orderBy('id')
                 ->lockForUpdate()
@@ -38,7 +40,6 @@ class PengajuanPeminjamanController extends Controller
 
             $daftarBuku = [];
 
-            // Periksa seluruh buku sebelum membuat transaksi.
             foreach ($keranjang as $item) {
                 $buku = Buku::whereKey($item->buku_id)
                     ->lockForUpdate()
@@ -63,11 +64,9 @@ class PengajuanPeminjamanController extends Controller
                 $daftarBuku[] = $buku;
             }
 
-            // Buat nomor peminjaman.
             $nomorPeminjaman = 'PJM-' . now()->format('YmdHis')
                 . '-' . Str::upper(Str::random(6));
 
-            // Buat transaksi peminjaman.
             $peminjaman = Peminjaman::create([
                 'anggota_id' => $anggota->id,
                 'nomor_peminjaman' => $nomorPeminjaman,
@@ -75,7 +74,6 @@ class PengajuanPeminjamanController extends Controller
                 'status' => 'Menunggu Persetujuan',
             ]);
 
-            // Simpan detail dan tambah stok yang direservasi.
             foreach ($daftarBuku as $buku) {
                 DetailPeminjaman::create([
                     'peminjaman_id' => $peminjaman->id,
@@ -85,7 +83,6 @@ class PengajuanPeminjamanController extends Controller
                 $buku->increment('stok_direservasi');
             }
 
-            // Kosongkan keranjang setelah pengajuan berhasil.
             KeranjangPeminjaman::where('anggota_id', $anggota->id)
                 ->delete();
 
@@ -113,11 +110,38 @@ class PengajuanPeminjamanController extends Controller
             );
         }
 
+        // KIRIM NOTIFIKASI KEPADA SEMUA ADMIN
+        $namaAnggota = Auth::user()->name;
+
+        $daftarAdmin = User::where('role', 'admin')->get();
+
+        foreach ($daftarAdmin as $admin) {
+            $admin->notify(new NotifikasiSistem(
+                'Pengajuan Peminjaman Baru',
+                'Anggota ' . $namaAnggota .
+                ' mengajukan peminjaman dengan nomor ' .
+                $hasil['nomor'] .
+                '. Silakan periksa dan berikan persetujuan.',
+                route('admin.peminjaman.index'),
+                'peminjaman'
+            ));
+        }
+
+        // CATAT AKTIVITAS PENGAJUAN PEMINJAMAN
+        AktivitasLogger::catat(
+            'Anggota ' . $namaAnggota .
+            ' mengajukan peminjaman dengan nomor ' .
+            $hasil['nomor'],
+            'Peminjaman'
+        );
+
         return redirect()
             ->route('anggota.keranjang.index')
             ->with(
                 'success',
-                'Pengajuan peminjaman berhasil dikirim. Nomor peminjaman: ' . $hasil['nomor'] . '. Menunggu persetujuan Admin.'
+                'Pengajuan peminjaman berhasil dikirim. Nomor peminjaman: ' .
+                $hasil['nomor'] .
+                '. Menunggu persetujuan Admin.'
             );
     }
 }

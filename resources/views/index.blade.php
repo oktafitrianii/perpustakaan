@@ -5,26 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#071d46">
-    <title>Perpustakaan Digital | Universitas Prabumulih</title>
+    <title>Perpustakaan Digital Universitas Prabumulih</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <style>
         :root {
             --navy: #071d46;
             --navy-2: #102e64;
-            --blue: #174b91;
-            --blue-light: #eaf1ff;
+            --navy-3: #174b91;
+            --blue: #2864ad;
+            --blue-light: #eaf2ff;
             --gold: #e6b653;
-            --gold-light: #f5d58f;
+            --gold-light: #f6dfa2;
             --white: #ffffff;
-            --text: #10264d;
-            --muted: #667590;
-            --background: #f4f7ff;
-            --border: #e1e8f5;
-            --shadow: 0 12px 35px rgba(10, 36, 83, .10);
+            --text: #233653;
+            --muted: #71809a;
+            --surface: #f4f7fc;
+            --border: #e3eaf4;
+            --shadow: 0 15px 40px rgba(7, 29, 70, .10);
         }
 
         * {
@@ -35,13 +38,13 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
+            scroll-padding-top: 100px;
         }
 
         body {
             font-family: 'DM Sans', sans-serif;
             color: var(--text);
-            background: var(--background);
+            background: var(--white);
             overflow-x: hidden;
         }
 
@@ -50,71 +53,78 @@
             color: inherit;
         }
 
-        button,
-        input {
+        button, input {
             font: inherit;
         }
 
         .container {
-            width: min(1200px, calc(100% - 48px));
-            margin: 0 auto;
+            width: min(1180px, calc(100% - 48px));
+            margin: auto;
         }
 
         .section {
-            padding: 85px 0;
+            padding: 95px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px;
         }
 
         .section-label {
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            color: #c28c2e;
+            color: var(--blue);
+            background: var(--blue-light);
+            padding: 9px 17px;
+            border-radius: 30px;
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 1.3px;
             text-transform: uppercase;
-            margin-bottom: 13px;
+            margin-bottom: 17px;
         }
 
-        .section-label::before {
-            content: "";
-            width: 23px;
-            height: 2px;
-            background: var(--gold);
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
+        .section-heading h2 {
             color: var(--navy);
-            font-size: clamp(29px, 3.5vw, 39px);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 43px);
             line-height: 1.2;
+            margin-bottom: 15px;
         }
 
-        .section-description {
+        .section-heading p {
             color: var(--muted);
-            font-size: 13px;
-            line-height: 1.9;
-            margin-top: 14px;
+            font-size: 15px;
+            line-height: 1.8;
         }
 
         /* NAVBAR */
         .navbar {
-            position: absolute;
-            z-index: 100;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 82px;
-            background: rgba(5, 25, 61, .78);
-            border-bottom: 1px solid rgba(255,255,255,.16);
-            backdrop-filter: blur(12px);
+            z-index: 1000;
+            background: rgba(5, 24, 59, .96);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255,255,255,.10);
+            transition: .3s ease;
         }
 
-        .nav-inner {
-            height: 100%;
+        .navbar.scrolled {
+            background: rgba(5, 24, 59, .99);
+            box-shadow: 0 8px 25px rgba(0,0,0,.18);
+        }
+
+        .nav-container {
+            min-height: 82px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 25px;
         }
 
         .brand {
@@ -125,42 +135,54 @@
             flex-shrink: 0;
         }
 
-        .brand-symbol {
-            width: 45px;
-            height: 45px;
+        .brand-icon {
+            width: 44px;
+            height: 44px;
             display: grid;
             place-items: center;
-            color: var(--gold);
-            font-size: 30px;
+            background: linear-gradient(135deg, var(--gold), #f8dfa0);
+            color: var(--navy);
+            border-radius: 13px;
+            font-size: 21px;
         }
 
         .brand-text strong {
             display: block;
             font-size: 14px;
             font-weight: 800;
-            line-height: 1.35;
+            letter-spacing: .2px;
         }
 
         .brand-text span {
             display: block;
-            color: rgba(255,255,255,.76);
             font-size: 10px;
-            letter-spacing: .8px;
+            color: #d8e4f6;
             margin-top: 3px;
+            letter-spacing: .7px;
         }
 
         .nav-menu {
             display: flex;
             align-items: center;
-            gap: 32px;
-            list-style: none;
+            gap: 29px;
         }
 
         .nav-menu a {
-            position: relative;
-            color: rgba(255,255,255,.9);
+            color: #e7eefb;
             font-size: 13px;
             font-weight: 600;
+            transition: .25s;
+            position: relative;
+        }
+
+        .nav-menu a:not(.nav-login)::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -9px;
+            height: 2px;
+            width: 0;
+            background: var(--gold);
             transition: .25s;
         }
 
@@ -169,799 +191,958 @@
             color: var(--gold-light);
         }
 
+        .nav-menu a:hover::after,
         .nav-menu a.active::after {
-            content: "";
-            position: absolute;
             width: 100%;
-            height: 3px;
-            left: 0;
-            bottom: -12px;
-            border-radius: 5px;
-            background: var(--gold);
         }
 
-        .login-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 23px;
-            border-radius: 30px;
-            background: linear-gradient(120deg, #f3cf7c, #e3ae48);
-            color: #17294b !important;
-            font-size: 13px !important;
-            font-weight: 800 !important;
-            box-shadow: 0 5px 15px rgba(230,182,83,.2);
-            transition: .25s;
+        .nav-menu .nav-login {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            padding: 11px 21px;
+            border-radius: 9px;
+            font-weight: 800;
         }
 
-        .login-button:hover {
+        .nav-menu .nav-login:hover {
+            color: var(--navy);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(230,182,83,.3);
+            box-shadow: 0 7px 18px rgba(230,182,83,.25);
         }
 
         .menu-toggle {
             display: none;
-            border: 0;
-            background: transparent;
+            width: 43px;
+            height: 43px;
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.08);
             color: white;
-            font-size: 27px;
+            border-radius: 10px;
+            font-size: 19px;
             cursor: pointer;
         }
 
         /* HERO */
         .hero {
+            min-height: 690px;
+            padding: 155px 0 95px;
+            display: flex;
+            align-items: center;
             position: relative;
-            min-height: 585px;
-            padding-top: 82px;
-            color: white;
             overflow: hidden;
             background:
-                linear-gradient(90deg,
-                    rgba(4, 22, 56, .98) 0%,
-                    rgba(5, 28, 68, .96) 33%,
-                    rgba(8, 35, 79, .73) 52%,
-                    rgba(8, 35, 79, .12) 100%),
-                url('https://s3.ap-southeast-1.amazonaws.com/maukuliah/gallery/021041/Gedung%202%20UNPRA-thumbnail.jpg') center 43% / cover no-repeat;
+                linear-gradient(100deg, rgba(4,20,51,.96) 0%, rgba(8,34,78,.88) 48%, rgba(8,34,78,.54) 100%),
+                url('https://s3.ap-southeast-1.amazonaws.com/maukuliah/gallery/021041/Gedung%202%20UNPRA-thumbnail.jpg') center/cover no-repeat;
         }
 
         .hero::before {
-            content: "";
+            content: '';
             position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(circle at 5% 25%, rgba(50,112,202,.23), transparent 28%),
-                linear-gradient(0deg, rgba(5,24,59,.28), transparent 40%);
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            left: -90px;
-            top: 160px;
-            width: 260px;
-            height: 260px;
-            border: 1px solid rgba(255,255,255,.09);
+            width: 500px;
+            height: 500px;
+            right: -150px;
+            top: 80px;
+            border: 1px solid rgba(230,182,83,.2);
             border-radius: 50%;
-            box-shadow: 0 0 0 25px rgba(255,255,255,.025), 0 0 0 50px rgba(255,255,255,.02);
+            box-shadow: 0 0 0 45px rgba(230,182,83,.035),
+                        0 0 0 90px rgba(230,182,83,.025);
         }
 
-        .hero-inner {
+        .hero-content {
             position: relative;
             z-index: 2;
-            min-height: 503px;
-            display: flex;
-            align-items: center;
+            max-width: 740px;
         }
 
-        .hero-copy {
-            width: 53%;
-            padding: 40px 0 58px;
-        }
-
-        .hero-kicker {
+        .hero-label {
             display: inline-flex;
             align-items: center;
-            gap: 9px;
-            padding: 8px 13px;
-            border: 1px solid rgba(255,255,255,.2);
+            gap: 10px;
+            padding: 10px 17px;
+            border: 1px solid rgba(230,182,83,.45);
             border-radius: 30px;
-            background: rgba(255,255,255,.08);
-            color: #f5d58f;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            margin-bottom: 24px;
-        }
-
-        .hero-kicker span {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--gold);
-        }
-
-        .hero h1 {
-            max-width: 650px;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(42px, 5vw, 61px);
-            line-height: 1.12;
-            letter-spacing: -.8px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 em {
-            color: var(--gold);
-            font-style: normal;
-        }
-
-        .hero-description {
-            max-width: 520px;
-            color: rgba(255,255,255,.83);
-            font-size: 14px;
-            line-height: 1.8;
+            color: var(--gold-light);
+            background: rgba(230,182,83,.10);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
             margin-bottom: 25px;
         }
 
-        /* SEARCH */
-        .search-box {
+        .hero h1 {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(39px, 6vw, 65px);
+            line-height: 1.14;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-description {
+            color: #dbe6f6;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 640px;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-bottom: 37px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-radius: 10px;
+            padding: 14px 23px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .25s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            box-shadow: 0 9px 24px rgba(230,182,83,.18);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 28px rgba(230,182,83,.28);
+        }
+
+        .btn-outline {
+            color: white;
+            border-color: rgba(255,255,255,.55);
+            background: rgba(255,255,255,.07);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .hero-search {
             display: flex;
             align-items: center;
-            width: min(100%, 575px);
-            height: 53px;
-            padding: 5px;
-            border-radius: 35px;
+            max-width: 580px;
+            padding: 7px;
             background: white;
-            box-shadow: 0 9px 25px rgba(0,0,0,.13);
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.17);
         }
 
-        .search-icon {
-            padding-left: 16px;
-            color: var(--navy);
-            font-size: 22px;
-        }
-
-        .search-box input {
-            width: 100%;
-            min-width: 0;
-            height: 100%;
+        .hero-search i {
+            color: var(--blue);
             padding: 0 13px;
-            border: 0;
+        }
+
+        .hero-search input {
+            flex: 1;
+            min-width: 0;
+            border: none;
             outline: none;
-            color: var(--text);
-            background: transparent;
+            color: var(--navy);
+            padding: 12px 4px;
             font-size: 13px;
         }
 
-        .search-box input::placeholder {
-            color: #929bad;
-        }
-
-        .search-box button {
-            height: 43px;
-            min-width: 95px;
-            padding: 0 22px;
-            border: 0;
-            border-radius: 30px;
-            background: linear-gradient(120deg, #f2cf7e, #dfa941);
-            color: #17294b;
+        .hero-search button {
+            border: none;
+            border-radius: 8px;
+            background: var(--navy);
+            color: white;
+            padding: 12px 20px;
+            font-size: 12px;
             font-weight: 800;
             cursor: pointer;
-            transition: .25s;
-        }
-
-        .search-box button:hover {
-            filter: brightness(1.05);
-            transform: translateY(-1px);
-        }
-
-        .hero-benefits {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 22px;
-            margin-top: 22px;
-        }
-
-        .hero-benefit {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255,255,255,.93);
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .hero-benefit span {
-            color: var(--gold);
-            font-size: 19px;
-        }
-
-        .hero-dots {
-            position: absolute;
-            bottom: 29px;
-            left: 50%;
-            display: flex;
-            gap: 9px;
-        }
-
-        .hero-dots span {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255,255,255,.55);
-        }
-
-        .hero-dots span:first-child {
-            background: var(--gold);
-        }
-
-        /* QUICK FEATURES */
-        .quick-section {
-            position: relative;
-            z-index: 5;
-            margin-top: -1px;
-            background: linear-gradient(180deg, #eaf1ff 0%, #f4f7ff 100%);
-        }
-
-        .quick-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            transform: translateY(-28px);
-            margin-bottom: -28px;
-        }
-
-        .quick-card {
-            display: flex;
-            align-items: center;
-            gap: 19px;
-            min-height: 91px;
-            padding: 19px 25px;
-            border: 1px solid rgba(215,226,245,.95);
-            border-radius: 15px;
-            background: rgba(255,255,255,.97);
-            box-shadow: var(--shadow);
-            transition: .25s;
-        }
-
-        .quick-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .quick-icon {
-            width: 53px;
-            height: 53px;
-            flex-shrink: 0;
-            display: grid;
-            place-items: center;
-            color: var(--blue);
-            font-size: 31px;
-        }
-
-        .quick-card h3 {
-            color: var(--navy);
-            font-size: 15px;
-            margin-bottom: 5px;
-        }
-
-        .quick-card p {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        /* ABOUT AND QUICK ACCESS */
-        .about-section {
-            padding: 65px 0 75px;
-            background:
-                radial-gradient(circle at 100% 80%, rgba(204,219,250,.35), transparent 30%),
-                #f4f7ff;
-        }
-
-        .about-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.02fr .88fr;
-            align-items: center;
-            gap: 35px;
-        }
-
-        .about-image-wrap {
-            position: relative;
-            padding: 0 12px 12px 0;
-        }
-
-        .about-image {
-            width: 100%;
-            height: 275px;
-            border-radius: 16px;
-            background: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85') center / cover no-repeat;
-            box-shadow: var(--shadow);
-        }
-
-        .about-image-wrap::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            left: -13px;
-            top: -12px;
-            width: 62px;
-            height: 65%;
-            border-radius: 14px;
-            background: linear-gradient(180deg, #426cb0, #e8bd66);
-        }
-
-        .about-image-wrap::after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            right: 0;
-            bottom: 0;
-            width: 65%;
-            height: 48%;
-            border: 1px solid #d8b76f;
-            border-radius: 14px;
-        }
-
-        .about-copy .section-title {
-            font-size: clamp(27px, 3vw, 34px);
-        }
-
-        .about-copy p {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.9;
-            margin-top: 13px;
-        }
-
-        .text-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-top: 20px;
-            padding: 11px 19px;
-            border-radius: 30px;
-            background: linear-gradient(120deg, var(--navy), #174b91);
-            color: white;
-            font-size: 12px;
-            font-weight: 700;
-            transition: .25s;
-        }
-
-        .text-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 17px rgba(7,29,70,.2);
-        }
-
-        .quick-access {
-            padding: 24px 25px;
-            border-radius: 16px;
-            background: linear-gradient(145deg, #071d46, #174b91);
-            color: white;
-            box-shadow: 0 15px 30px rgba(7,29,70,.17);
-        }
-
-        .quick-access h3 {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 19px;
-            margin-bottom: 17px;
-        }
-
-        .quick-access h3 span {
-            color: var(--gold);
-            font-size: 25px;
-        }
-
-        .quick-link {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255,255,255,.15);
-            color: rgba(255,255,255,.94);
-            font-size: 12px;
             transition: .2s;
         }
 
-        .quick-link:last-child {
-            border-bottom: 0;
-            padding-bottom: 2px;
+        .hero-search button:hover {
+            background: var(--blue);
         }
 
-        .quick-link:hover {
-            color: var(--gold-light);
-            padding-left: 5px;
-        }
-
-        .quick-link .link-icon {
-            width: 24px;
-            color: #d9e6ff;
-            font-size: 18px;
-        }
-
-        .quick-link .arrow {
-            margin-left: auto;
-            font-size: 20px;
-        }
-
-        /* SERVICES */
-        .services-section {
-            padding: 75px 0;
+        /* KEUNGGULAN */
+        .benefits {
             background: white;
+            padding: 28px 0;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 8px 30px rgba(7,29,70,.06);
         }
 
-        .services-heading {
-            margin-bottom: 30px;
-        }
-
-        .services-heading .section-title {
-            font-size: 34px;
-        }
-
-        .services-grid {
+        .benefit-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            gap: 25px;
         }
 
-        .service-card {
-            min-height: 180px;
-            padding: 27px 24px;
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            background: linear-gradient(145deg, #fff, #f4f7ff);
-            box-shadow: 0 7px 20px rgba(10,36,83,.045);
-            transition: .25s;
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 20px;
+            border-right: 1px solid var(--border);
         }
 
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: #c9d7f0;
-            box-shadow: var(--shadow);
+        .benefit-item:last-child {
+            border-right: none;
         }
 
-        .service-icon {
+        .benefit-icon {
             width: 48px;
             height: 48px;
+            flex-shrink: 0;
             display: grid;
             place-items: center;
-            border-radius: 13px;
-            background: #e9f0ff;
+            background: var(--blue-light);
             color: var(--blue);
-            font-size: 24px;
+            border-radius: 13px;
+            font-size: 19px;
+        }
+
+        .benefit-item h4 {
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .benefit-item p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* TENTANG */
+        .about {
+            background: var(--surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-image {
+            position: relative;
+            padding: 0 20px 20px 0;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            display: block;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 65%;
+            height: 65%;
+            border-right: 5px solid var(--gold);
+            border-bottom: 5px solid var(--gold);
+            border-radius: 0 0 18px 0;
+            z-index: -1;
+        }
+
+        .about-content .section-label {
             margin-bottom: 18px;
         }
 
-        .service-card h3 {
+        .about-content h2 {
             color: var(--navy);
-            font-size: 15px;
-            margin-bottom: 9px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin: 25px 0 28px;
+        }
+
+        .about-point {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .about-point i {
+            color: #c9952e;
+        }
+
+        /* AKSES CEPAT */
+        .quick-access {
+            padding: 55px 0;
+            background: white;
+        }
+
+        .quick-card {
+            background: linear-gradient(115deg, var(--navy), var(--navy-2));
+            border-radius: 20px;
+            padding: 36px 42px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-card::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(230,182,83,.22);
+            border-radius: 50%;
+            right: 16%;
+            top: -160px;
+            box-shadow: 0 0 0 30px rgba(230,182,83,.035),
+                        0 0 0 60px rgba(230,182,83,.025);
+        }
+
+        .quick-card h3 {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quick-card p {
+            color: #cbd8ec;
+            font-size: 13px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quick-card .btn {
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LAYANAN */
+        .services {
+            background: var(--surface);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .service-card {
+            min-height: 260px;
+            position: relative;
+            overflow: hidden;
+            padding: 31px 27px;
+            border-radius: 17px;
+            color: white;
+            background: linear-gradient(145deg, #071d46, #143c78);
+            box-shadow: 0 12px 28px rgba(7,29,70,.12);
+            transition: .3s ease;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border: 1px solid rgba(230,182,83,.16);
+            border-radius: 50%;
+            right: -60px;
+            top: -65px;
+            box-shadow: 0 0 0 22px rgba(230,182,83,.035);
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 35px rgba(7,29,70,.20);
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: rgba(230,182,83,.15);
+            border: 1px solid rgba(230,182,83,.38);
+            color: var(--gold);
+            border-radius: 15px;
+            font-size: 22px;
+            margin-bottom: 24px;
+        }
+
+        .service-card h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 12px;
         }
 
         .service-card p {
-            color: var(--muted);
-            font-size: 12px;
+            color: #cbd8ec;
+            font-size: 13px;
             line-height: 1.8;
         }
 
-        /* COLLECTION */
-        .collection-section {
-            padding: 75px 0 80px;
-            background: #f2f6ff;
-        }
-
-        .collection-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 20px;
-            margin-bottom: 27px;
-        }
-
-        .collection-heading .section-title {
-            font-size: 34px;
-        }
-
-        .see-all {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--navy-2);
-            font-size: 12px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .see-all:hover {
-            color: #c28c2e;
+        /* KOLEKSI */
+        .collection {
+            background: white;
         }
 
         .book-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            gap: 22px;
         }
 
         .book-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-height: 112px;
-            padding: 10px;
-            border: 1px solid #e1e8f5;
-            border-radius: 14px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
             background: white;
-            box-shadow: 0 7px 17px rgba(10,36,83,.06);
-            transition: .25s;
+            transition: .3s;
         }
 
         .book-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-6px);
             box-shadow: var(--shadow);
         }
 
-        .book-image {
-            width: 92px;
-            height: 90px;
-            flex-shrink: 0;
-            border-radius: 9px;
-            background-position: center;
-            background-size: cover;
+        .book-cover {
+            height: 225px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #102e64, #2864ad);
         }
 
-        .book-card:nth-child(1) .book-image {
-            background-image: url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80');
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
         }
 
-        .book-card:nth-child(2) .book-image {
-            background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80');
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border: 1px solid rgba(230,182,83,.35);
+            border-radius: 50%;
         }
 
-        .book-card:nth-child(3) .book-image {
-            background-image: url('https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80');
-        }
-
-        .book-card:nth-child(4) .book-image {
-            background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=400&q=80');
+        .book-cover i {
+            position: relative;
+            z-index: 1;
+            color: var(--gold-light);
+            font-size: 65px;
         }
 
         .book-info {
-            min-width: 0;
+            padding: 19px;
+        }
+
+        .book-category {
+            color: #b08026;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .book-info h3 {
             color: var(--navy);
-            font-size: 13px;
-            line-height: 1.4;
-            margin-bottom: 5px;
+            font-size: 15px;
+            margin: 9px 0;
+            line-height: 1.5;
         }
 
         .book-info p {
             color: var(--muted);
-            font-size: 10px;
-            line-height: 1.5;
+            font-size: 12px;
         }
 
-        .book-arrow {
-            width: 25px;
-            height: 25px;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            margin-left: auto;
-            border-radius: 50%;
-            background: #eaf1ff;
-            color: var(--blue);
-            font-size: 16px;
+        .collection-note {
+            margin-top: 30px;
+            padding: 17px 20px;
+            background: var(--blue-light);
+            border-radius: 12px;
+            color: var(--navy-2);
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
         }
 
         /* QUOTE */
         .quote-section {
-            padding: 30px 0;
-            background: #f2f6ff;
-        }
-
-        .quote-box {
-            position: relative;
-            overflow: hidden;
-            padding: 28px 35px;
-            border-radius: 17px;
-            background: linear-gradient(105deg, #061b43, #123c7e);
-            color: white;
+            padding: 75px 0;
+            background: linear-gradient(120deg, #071d46, #174b91);
             text-align: center;
-        }
-
-        .quote-box::after {
-            content: "▤";
-            position: absolute;
-            right: 35px;
-            bottom: -38px;
-            color: rgba(255,255,255,.08);
-            font-size: 115px;
-        }
-
-        .quote-mark {
-            color: var(--gold);
-            font-family: Georgia, serif;
-            font-size: 54px;
-            line-height: .7;
-            vertical-align: middle;
-            margin-right: 10px;
-        }
-
-        .quote-box blockquote {
             position: relative;
-            z-index: 1;
-            display: inline;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(17px, 2.2vw, 24px);
-            font-style: italic;
-            line-height: 1.5;
-        }
-
-        .quote-box p {
-            position: relative;
-            z-index: 1;
-            margin-top: 10px;
-            color: rgba(255,255,255,.75);
-            font-size: 11px;
-            letter-spacing: .7px;
-        }
-
-        /* CONTACT */
-        .contact-section {
-            position: relative;
-            padding: 65px 0 55px;
             overflow: hidden;
+        }
+
+        .quote-section::before,
+        .quote-section::after {
+            content: '“';
+            position: absolute;
+            color: rgba(230,182,83,.10);
+            font-family: Georgia, serif;
+            font-size: 250px;
+            line-height: 1;
+        }
+
+        .quote-section::before {
+            top: -45px;
+            left: 7%;
+        }
+
+        .quote-section::after {
+            content: '”';
+            right: 7%;
+            bottom: -130px;
+        }
+
+        .quote-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .quote-content i {
+            color: var(--gold);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .quote-content h2 {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(23px, 3.5vw, 34px);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .quote-content p {
+            color: var(--gold-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* KONTAK */
+        .contact {
+            position: relative;
+            overflow: hidden;
+            padding: 95px 0;
             background:
-                radial-gradient(circle at 85% 40%, rgba(193,211,246,.45), transparent 30%),
-                #f4f7ff;
+                radial-gradient(circle at 5% 15%, rgba(40,100,173,.30), transparent 30%),
+                radial-gradient(circle at 95% 90%, rgba(230,182,83,.12), transparent 28%),
+                linear-gradient(135deg, #061735 0%, #0b2857 55%, #102e64 100%);
+        }
+
+        .contact::before,
+        .contact::after {
+            content: '';
+            position: absolute;
+            border: 1px solid rgba(230,182,83,.13);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .contact::before {
+            width: 420px;
+            height: 420px;
+            top: -230px;
+            right: -100px;
+            box-shadow: 0 0 0 35px rgba(230,182,83,.025),
+                        0 0 0 70px rgba(230,182,83,.02);
+        }
+
+        .contact::after {
+            width: 300px;
+            height: 300px;
+            bottom: -200px;
+            left: -100px;
         }
 
         .contact-layout {
+            position: relative;
+            z-index: 1;
             display: grid;
-            grid-template-columns: 1.2fr 1fr auto;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 55px;
             align-items: center;
-            gap: 35px;
         }
 
-        .contact-copy .section-title {
-            font-size: 31px;
+        .contact-intro .section-label {
+            color: var(--gold-light);
+            background: rgba(230,182,83,.12);
+            border: 1px solid rgba(230,182,83,.25);
         }
 
-        .contact-copy p {
+        .contact-intro h2 {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 45px);
+            line-height: 1.2;
+            margin-bottom: 19px;
+        }
+
+        .contact-intro h2 span {
+            color: var(--gold);
+        }
+
+        .contact-intro p {
+            color: #cbd8ec;
+            font-size: 14px;
+            line-height: 1.9;
             max-width: 430px;
-            color: var(--muted);
+        }
+
+        .contact-decoration {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold-light);
             font-size: 12px;
-            line-height: 1.8;
-            margin-top: 10px;
+            font-weight: 700;
         }
 
-        .contact-details {
+        .contact-decoration span {
+            width: 42px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .contact-cards {
+            display: grid;
+            gap: 14px;
+        }
+
+        .contact-card {
             display: flex;
-            flex-direction: column;
-            gap: 13px;
+            align-items: center;
+            gap: 18px;
+            padding: 21px 23px;
+            border-radius: 14px;
+            background: rgba(255,255,255,.075);
+            border: 1px solid rgba(255,255,255,.13);
+            backdrop-filter: blur(10px);
+            transition: .25s;
         }
 
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 11px;
-            color: var(--navy);
-            font-size: 11px;
-            line-height: 1.6;
+        .contact-card:hover {
+            background: rgba(255,255,255,.12);
+            border-color: rgba(230,182,83,.5);
+            transform: translateX(5px);
         }
 
-        .contact-item span {
-            width: 19px;
+        .contact-icon {
+            width: 51px;
+            height: 51px;
             flex-shrink: 0;
-            color: var(--blue);
-            font-size: 17px;
+            display: grid;
+            place-items: center;
+            color: var(--navy);
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 13px;
+            font-size: 19px;
+        }
+
+        .contact-card h3 {
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: .5px;
+            margin-bottom: 6px;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: white;
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold-light);
+        }
+
+        .contact-cta {
+            position: relative;
+            z-index: 1;
+            margin-top: 35px;
             text-align: center;
         }
 
-        .contact-item a:hover {
-            color: #c28c2e;
+        .contact-cta p {
+            color: #d4e0f1;
+            font-size: 13px;
+            margin-bottom: 15px;
         }
 
-        .contact-action {
-            white-space: nowrap;
-        }
-
-        .contact-action .login-button {
-            padding: 15px 25px;
-            font-size: 12px !important;
-            box-shadow: 0 7px 18px rgba(195,145,54,.23);
+        .contact-cta .btn {
+            min-width: 210px;
         }
 
         /* FOOTER */
         .footer {
-            padding: 23px 0;
+            background: #04132e;
+            padding: 55px 0 22px;
             color: white;
-            background: linear-gradient(100deg, #061a40, #0b2c65);
         }
 
-        .footer-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 38px;
         }
 
-        .footer .brand-symbol {
-            width: 38px;
-            height: 38px;
-            font-size: 25px;
-        }
-
-        .footer .brand-text strong {
+        .footer-about p {
+            max-width: 370px;
+            color: #aebed5;
             font-size: 12px;
+            line-height: 1.9;
+            margin-top: 18px;
         }
 
-        .footer .brand-text span {
-            font-size: 9px;
+        .footer h3 {
+            font-size: 14px;
+            color: var(--gold-light);
+            margin-bottom: 19px;
         }
 
-        .footer-copy {
-            color: rgba(255,255,255,.75);
-            font-size: 10px;
-            text-align: center;
+        .footer-links {
+            display: grid;
+            gap: 12px;
         }
 
-        .footer-tagline {
-            color: rgba(255,255,255,.8);
-            font-size: 10px;
-            white-space: nowrap;
+        .footer-links a {
+            width: fit-content;
+            color: #b9c7dc;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 21px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            color: #91a3bd;
+            font-size: 11px;
+        }
+
+        .footer-bottom span {
+            color: var(--gold);
         }
 
         /* RESPONSIVE */
         @media (max-width: 1050px) {
             .nav-menu {
-                gap: 20px;
+                gap: 18px;
             }
 
-            .about-layout {
-                grid-template-columns: 1fr 1fr;
+            .nav-menu a {
+                font-size: 12px;
             }
 
-            .quick-access {
-                grid-column: 1 / -1;
-            }
-
-            .quick-access-list {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                column-gap: 25px;
-            }
-
-            .contact-layout {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .contact-action {
-                grid-column: 1 / -1;
+            .about-grid {
+                gap: 40px;
             }
 
             .book-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            .contact-layout {
+                gap: 35px;
+            }
         }
 
-        @media (max-width: 760px) {
+        @media (max-width: 800px) {
+            html {
+                scroll-padding-top: 78px;
+            }
+
             .container {
-                width: min(100% - 34px, 1200px);
+                width: min(100% - 36px, 650px);
             }
 
-            .navbar {
-                height: 72px;
+            .nav-container {
+                min-height: 72px;
             }
 
-            .brand-symbol {
-                width: 37px;
-                font-size: 26px;
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px 20px 20px;
+                background: #071d46;
+                border-top: 1px solid rgba(255,255,255,.10);
+                box-shadow: 0 15px 25px rgba(0,0,0,.20);
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 14px 9px;
+                border-bottom: 1px solid rgba(255,255,255,.08);
+                font-size: 13px;
+            }
+
+            .nav-menu a::after {
+                display: none;
+            }
+
+            .nav-menu .nav-login {
+                text-align: center;
+                margin-top: 12px;
+                border: none;
+            }
+
+            .hero {
+                min-height: 650px;
+                padding: 125px 0 75px;
+                background-position: 60% center;
+            }
+
+            .hero h1 {
+                font-size: clamp(37px, 8vw, 53px);
+            }
+
+            .benefit-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .benefit-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 12px 5px;
+            }
+
+            .benefit-item:last-child {
+                border-bottom: none;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-image img {
+                height: 330px;
+            }
+
+            .quick-card {
+                padding: 30px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .contact-intro p {
+                max-width: 600px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+
+            .footer-about {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .brand-icon {
+                width: 39px;
+                height: 39px;
+                font-size: 18px;
             }
 
             .brand-text strong {
@@ -972,195 +1153,147 @@
                 font-size: 9px;
             }
 
-            .menu-toggle {
-                display: block;
-            }
-
-            .nav-menu {
-                position: absolute;
-                display: none;
-                top: 80px;
-                left: 17px;
-                right: 17px;
-                padding: 22px;
-                border: 1px solid rgba(255,255,255,.12);
-                border-radius: 13px;
-                background: #071d46;
-                box-shadow: 0 15px 30px rgba(0,0,0,.25);
-                flex-direction: column;
-                align-items: stretch;
-                gap: 21px;
-            }
-
-            .nav-menu.show {
-                display: flex;
-            }
-
-            .nav-menu a {
-                display: block;
-            }
-
-            .nav-menu a.active::after {
-                display: none;
-            }
-
-            .login-button {
-                width: fit-content;
-            }
-
             .hero {
-                min-height: auto;
-                padding-top: 72px;
-                background-position: 58% center;
+                min-height: 680px;
+                padding: 120px 0 65px;
             }
 
-            .hero-inner {
-                min-height: 0;
-            }
-
-            .hero-copy {
-                width: 100%;
-                padding: 100px 0 85px;
-            }
-
-            .hero h1 {
-                font-size: clamp(39px, 9vw, 53px);
-            }
-
-            .hero-description {
-                max-width: 500px;
-                font-size: 13px;
-            }
-
-            .hero-dots {
-                bottom: 25px;
-            }
-
-            .quick-grid {
-                grid-template-columns: 1fr;
-                gap: 11px;
-                transform: translateY(-20px);
-                margin-bottom: -20px;
-            }
-
-            .quick-card {
-                min-height: 78px;
-            }
-
-            .about-layout {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .about-image {
-                height: 280px;
-            }
-
-            .quick-access {
-                grid-column: auto;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .service-card {
-                min-height: 0;
-            }
-
-            .contact-layout {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .contact-action {
-                grid-column: auto;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-copy {
-                line-height: 1.7;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .section {
-                padding: 65px 0;
-            }
-
-            .hero-copy {
-                padding-top: 85px;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .hero-benefits {
-                gap: 13px;
-            }
-
-            .hero-benefit {
+            .hero-label {
                 font-size: 10px;
             }
 
-            .search-box {
-                height: 49px;
+            .hero h1 {
+                font-size: 37px;
             }
 
-            .search-box button {
-                min-width: 72px;
-                padding: 0 13px;
+            .hero-description {
+                font-size: 13px;
             }
 
-            .search-box input {
+            .hero-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-actions .btn {
+                padding: 13px 10px;
                 font-size: 11px;
             }
 
-            .quick-card {
-                padding: 15px 18px;
+            .hero-search {
+                flex-wrap: wrap;
             }
 
-            .quick-access-list {
-                display: block;
+            .hero-search input {
+                font-size: 12px;
             }
 
-            .collection-heading {
-                align-items: flex-start;
-                flex-direction: column;
+            .hero-search button {
+                padding: 11px 13px;
+                font-size: 11px;
             }
 
-            .book-grid {
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 32px;
+            }
+
+            .section-heading h2,
+            .about-content h2 {
+                font-size: 30px;
+            }
+
+            .about-image img {
+                height: 260px;
+            }
+
+            .about-points {
                 grid-template-columns: 1fr;
             }
 
-            .book-card {
-                min-height: 100px;
+            .quick-card {
+                padding: 25px 21px;
             }
 
-            .book-image {
-                width: 88px;
-                height: 82px;
+            .quick-card h3 {
+                font-size: 21px;
             }
 
-            .quote-box {
-                padding: 25px 19px;
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
             }
 
-            .quote-box blockquote {
-                font-size: 17px;
+            .service-card {
+                min-height: auto;
+                padding: 25px;
             }
 
-            .contact-copy .section-title {
-                font-size: 28px;
+            .book-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
             }
 
-            .contact-action .login-button {
-                width: 100%;
+            .book-cover {
+                height: 155px;
+            }
+
+            .book-cover i {
+                font-size: 48px;
+            }
+
+            .book-info {
+                padding: 13px;
+            }
+
+            .book-info h3 {
+                font-size: 12px;
+            }
+
+            .book-info p {
+                font-size: 10px;
+            }
+
+            .contact {
+                padding: 65px 0;
+            }
+
+            .contact-intro h2 {
+                font-size: 33px;
+            }
+
+            .contact-card {
+                padding: 17px 14px;
+                gap: 13px;
+            }
+
+            .contact-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            .contact-card p,
+            .contact-card a {
+                font-size: 11px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-about {
+                grid-column: auto;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                line-height: 1.7;
             }
         }
     </style>
@@ -1169,370 +1302,444 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="container nav-inner">
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
 
             <a href="#beranda" class="brand">
-                <div class="brand-symbol">♧</div>
+                <div class="brand-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
                 <div class="brand-text">
-                    <strong>Perpustakaan Digital</strong>
-                    <span>Universitas Prabumulih</span>
+                    <strong>PERPUSTAKAAN DIGITAL</strong>
+                    <span>UNIVERSITAS PRABUMULIH</span>
                 </div>
             </a>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
-                ☰
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+                <i class="fas fa-bars"></i>
             </button>
 
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#beranda" class="active">Beranda</a></li>
-                <li><a href="#tentang">Tentang</a></li>
-                <li><a href="#layanan">Layanan</a></li>
-                <li><a href="#koleksi">Koleksi</a></li>
-                <li><a href="#kontak">Kontak</a></li>
-                <li><a href="{{ url('/login') }}" class="login-button">♙ Login</a></li>
-            </ul>
-
-        </div>
-    </nav>
-
-    <!-- HERO -->
-    <header class="hero" id="beranda">
-        <div class="container hero-inner">
-
-            <div class="hero-copy">
-
-                <div class="hero-kicker">
-                    <span></span>
-                    UNIVERSITAS PRABUMULIH
-                </div>
-
-                <h1>
-                    Temukan Dunia Ilmu dalam <em>Satu Ruang</em>
-                </h1>
-
-                <p class="hero-description">
-                    Perpustakaan Digital Universitas Prabumulih hadir untuk
-                    mendukung kegiatan belajar, penelitian, dan pengembangan
-                    ilmu pengetahuan.
-                </p>
-
-                <form class="search-box" action="{{ url('/login') }}" method="GET">
-                    <span class="search-icon">⌕</span>
-                    <input
-                        type="text"
-                        name="cari"
-                        placeholder="Cari buku, penulis, atau topik..."
-                        aria-label="Cari buku"
-                    >
-                    <button type="submit">Cari</button>
-                </form>
-
-                <div class="hero-benefits">
-                    <div class="hero-benefit">
-                        <span>▤</span> Akses Mudah
-                    </div>
-                    <div class="hero-benefit">
-                        <span>ϟ</span> Cepat & Efisien
-                    </div>
-                    <div class="hero-benefit">
-                        <span>♢</span> Terpercaya
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="hero-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#beranda" class="active">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#koleksi">Koleksi</a>
+                <a href="#kontak">Kontak</a>
+                <a href="{{ route('login') }}" class="nav-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </nav>
 
         </div>
     </header>
 
-    <!-- KEUNGGULAN -->
-    <div class="quick-section">
+    <!-- HERO -->
+    <section class="hero" id="beranda">
         <div class="container">
+            <div class="hero-content">
 
-            <div class="quick-grid">
-
-                <div class="quick-card">
-                    <div class="quick-icon">▤</div>
-                    <div>
-                        <h3>Katalog Lengkap</h3>
-                        <p>Ribuan koleksi buku digital dan cetak</p>
-                    </div>
+                <div class="hero-label">
+                    <i class="fas fa-graduation-cap"></i>
+                    UNIVERSITAS PRABUMULIH
                 </div>
 
-                <div class="quick-card">
-                    <div class="quick-icon">▣</div>
-                    <div>
-                        <h3>Peminjaman Online</h3>
-                        <p>Lebih praktis dan mudah</p>
-                    </div>
-                </div>
+                <h1>
+                    Jelajahi Ilmu,<br>
+                    Bangun Masa Depan<br>
+                    <span>Bersama Perpustakaan.</span>
+                </h1>
 
-                <div class="quick-card">
-                    <div class="quick-icon">☏</div>
-                    <div>
-                        <h3>Dukungan Layanan</h3>
-                        <p>Siap membantu Anda</p>
-                    </div>
-                </div>
+                <p class="hero-description">
+                    Selamat datang di Perpustakaan Digital Universitas Prabumulih.
+                    Temukan berbagai koleksi buku dan nikmati kemudahan layanan
+                    perpustakaan dalam satu sistem informasi yang terintegrasi.
+                </p>
 
-            </div>
-
-        </div>
-    </div>
-
-    <!-- TENTANG PERPUSTAKAAN -->
-    <section class="about-section" id="tentang">
-        <div class="container">
-
-            <div class="about-layout">
-
-                <div class="about-image-wrap">
-                    <div class="about-image"></div>
-                </div>
-
-                <div class="about-copy">
-                    <div class="section-label">Tentang Perpustakaan</div>
-
-                    <h2 class="section-title">
-                        Mendukung Budaya Literasi di Era Digital
-                    </h2>
-
-                    <p>
-                        Perpustakaan Digital Universitas Prabumulih merupakan
-                        sarana informasi modern yang dirancang untuk memberikan
-                        akses pengetahuan secara lebih mudah dan cepat.
-                    </p>
-
-                    <p>
-                        Melalui sistem ini, mahasiswa dapat mencari koleksi
-                        buku, mengajukan peminjaman, dan memantau aktivitas
-                        perpustakaan secara terintegrasi.
-                    </p>
-
-                    <a href="#layanan" class="text-button">
-                        Selengkapnya <span>→</span>
+                <div class="hero-actions">
+                    <a href="{{ route('login') }}" class="btn btn-gold">
+                        Mulai Membaca <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#tentang" class="btn btn-outline">
+                        <i class="fas fa-info-circle"></i> Kenali Kami
                     </a>
                 </div>
 
-                <div class="quick-access">
-                    <h3><span>ϟ</span> Akses Cepat</h3>
+                <form action="{{ url('/login') }}" method="GET" class="hero-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" name="cari" placeholder="Cari buku yang ingin kamu temukan...">
+                    <button type="submit">Cari Buku</button>
+                </form>
 
-                    <div class="quick-access-list">
-                        <a href="#koleksi" class="quick-link">
-                            <span class="link-icon">▤</span>
-                            <span>Koleksi Buku</span>
-                            <span class="arrow">›</span>
-                        </a>
+            </div>
+        </div>
+    </section>
 
-                        <a href="{{ url('/login') }}" class="quick-link">
-                            <span class="link-icon">▣</span>
-                            <span>E-Journal</span>
-                            <span class="arrow">›</span>
-                        </a>
+    <!-- KEUNGGULAN -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefit-grid">
 
-                        <a href="#layanan" class="quick-link">
-                            <span class="link-icon">♧</span>
-                            <span>Panduan Pengguna</span>
-                            <span class="arrow">›</span>
-                        </a>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <h4>Koleksi Buku</h4>
+                        <p>Beragam koleksi untuk mendukung kegiatan akademik.</p>
+                    </div>
+                </div>
 
-                        <a href="#kontak" class="quick-link">
-                            <span class="link-icon">ⓘ</span>
-                            <span>FAQ dan Bantuan</span>
-                            <span class="arrow">›</span>
-                        </a>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div>
+                        <h4>Akses Digital</h4>
+                        <p>Akses layanan perpustakaan melalui sistem berbasis web.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4>Layanan Praktis</h4>
+                        <p>Kelola peminjaman dan riwayat buku dengan lebih mudah.</p>
                     </div>
                 </div>
 
             </div>
+        </div>
+    </section>
 
+    <!-- TENTANG -->
+    <section class="section about" id="tentang">
+        <div class="container">
+            <div class="about-grid">
+
+                <div class="about-image">
+                    <img
+                        src="https://s3.ap-southeast-1.amazonaws.com/maukuliah/gallery/021041/Gedung%202%20UNPRA-thumbnail.jpg"
+                        alt="Gedung Universitas Prabumulih"
+                        loading="lazy">
+                </div>
+
+                <div class="about-content">
+                    <div class="section-label">
+                        <i class="fas fa-landmark"></i> Tentang Kami
+                    </div>
+
+                    <h2>Pusat Informasi dan Pengetahuan Kampus</h2>
+
+                    <p>
+                        Perpustakaan Digital Universitas Prabumulih merupakan
+                        sistem informasi perpustakaan yang dirancang untuk
+                        membantu pengelolaan koleksi buku dan layanan perpustakaan
+                        secara lebih efektif.
+                    </p>
+
+                    <p>
+                        Melalui sistem ini, anggota dapat melihat katalog buku,
+                        mengajukan peminjaman, memantau status transaksi, serta
+                        memperoleh informasi layanan perpustakaan secara online.
+                    </p>
+
+                    <div class="about-points">
+                        <div class="about-point">
+                            <i class="fas fa-check-circle"></i>
+                            Katalog buku digital
+                        </div>
+                        <div class="about-point">
+                            <i class="fas fa-check-circle"></i>
+                            Peminjaman online
+                        </div>
+                        <div class="about-point">
+                            <i class="fas fa-check-circle"></i>
+                            Riwayat transaksi
+                        </div>
+                        <div class="about-point">
+                            <i class="fas fa-check-circle"></i>
+                            Informasi pengembalian
+                        </div>
+                    </div>
+
+                    <a href="{{ route('login') }}" class="btn btn-gold">
+                        Jelajahi Perpustakaan <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AKSES CEPAT -->
+    <section class="quick-access">
+        <div class="container">
+            <div class="quick-card">
+                <div>
+                    <h3>Mulai Perjalanan Literasimu</h3>
+                    <p>
+                        Masuk ke akun perpustakaan untuk menikmati berbagai
+                        layanan digital yang tersedia.
+                    </p>
+                </div>
+
+                <a href="{{ route('login') }}" class="btn btn-gold">
+                    Masuk Sekarang <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
     </section>
 
     <!-- LAYANAN -->
-    <section class="services-section" id="layanan">
+    <section class="section services" id="layanan">
         <div class="container">
 
-            <div class="services-heading">
-                <div class="section-label">Layanan Kami</div>
-                <h2 class="section-title">Layanan untuk Kebutuhan Anda</h2>
-                <p class="section-description">
-                    Nikmati kemudahan layanan perpustakaan melalui sistem
-                    informasi yang terintegrasi.
+            <div class="section-heading">
+                <div class="section-label">
+                    <i class="fas fa-layer-group"></i> Layanan Perpustakaan
+                </div>
+                <h2>Kemudahan Layanan dalam Satu Sistem</h2>
+                <p>
+                    Nikmati berbagai fasilitas perpustakaan yang dirancang
+                    untuk membantu kebutuhan informasi dan kegiatan akademik.
                 </p>
             </div>
 
-            <div class="services-grid">
+            <div class="service-grid">
 
                 <div class="service-card">
-                    <div class="service-icon">⌕</div>
-                    <h3>Pencarian Buku</h3>
+                    <div class="service-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Katalog Buku</h3>
                     <p>
-                        Temukan koleksi buku berdasarkan judul, penulis,
-                        kategori, dan informasi ketersediaan.
+                        Telusuri koleksi buku berdasarkan judul, penulis,
+                        maupun kategori untuk menemukan referensi yang dibutuhkan.
                     </p>
                 </div>
 
                 <div class="service-card">
-                    <div class="service-icon">▣</div>
-                    <h3>Peminjaman & Pengembalian</h3>
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding"></i>
+                    </div>
+                    <h3>Peminjaman Buku</h3>
                     <p>
-                        Ajukan peminjaman buku dan pantau proses pengembalian
-                        melalui akun anggota.
+                        Ajukan peminjaman buku melalui keranjang peminjaman
+                        dan pantau status pengajuan secara praktis.
                     </p>
                 </div>
 
                 <div class="service-card">
-                    <div class="service-icon">♧</div>
-                    <h3>Notifikasi Pengingat</h3>
+                    <div class="service-icon">
+                        <i class="fas fa-undo-alt"></i>
+                    </div>
+                    <h3>Pengembalian Buku</h3>
                     <p>
-                        Dapatkan informasi mengenai status peminjaman,
-                        batas pengembalian, dan pemberitahuan lainnya.
+                        Pantau informasi batas waktu pengembalian serta
+                        riwayat pengembalian buku yang telah dilakukan.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Riwayat Peminjaman</h3>
+                    <p>
+                        Lihat informasi transaksi peminjaman sebelumnya
+                        beserta status dan detail buku yang dipinjam.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3>Denda dan Pembayaran</h3>
+                    <p>
+                        Periksa informasi denda dan kelola pembayaran
+                        sesuai ketentuan layanan perpustakaan.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Notifikasi</h3>
+                    <p>
+                        Dapatkan informasi dan pengingat terkait aktivitas
+                        peminjaman serta pengembalian buku.
                     </p>
                 </div>
 
             </div>
-
         </div>
     </section>
 
-    <!-- KOLEKSI UNGGULAN -->
-    <section class="collection-section" id="koleksi">
+    <!-- KOLEKSI -->
+    <section class="section collection" id="koleksi">
         <div class="container">
 
-            <div class="collection-heading">
-                <div>
-                    <div class="section-label">Koleksi Unggulan</div>
-                    <h2 class="section-title">Ragam Koleksi Perpustakaan</h2>
+            <div class="section-heading">
+                <div class="section-label">
+                    <i class="fas fa-book-reader"></i> Koleksi Perpustakaan
                 </div>
-
-                <a href="{{ url('/login') }}" class="see-all">
-                    Lihat Semua <span>→</span>
-                </a>
+                <h2>Temukan Referensi Pengetahuan</h2>
+                <p>
+                    Beragam bidang pengetahuan dapat menjadi sumber inspirasi
+                    dan referensi untuk mendukung proses belajar.
+                </p>
             </div>
 
             <div class="book-grid">
 
-                <a href="{{ url('/login') }}" class="book-card">
-                    <div class="book-image"></div>
-                    <div class="book-info">
-                        <h3>Buku Akademik</h3>
-                        <p>Referensi pembelajaran</p>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-laptop-code"></i>
                     </div>
-                    <span class="book-arrow">›</span>
-                </a>
-
-                <a href="{{ url('/login') }}" class="book-card">
-                    <div class="book-image"></div>
                     <div class="book-info">
-                        <h3>Ilmu Pengetahuan</h3>
-                        <p>Wawasan lebih luas</p>
+                        <span class="book-category">Teknologi</span>
+                        <h3>Teknologi Informasi</h3>
+                        <p>Referensi bidang teknologi dan komputer.</p>
                     </div>
-                    <span class="book-arrow">›</span>
-                </a>
+                </div>
 
-                <a href="{{ url('/login') }}" class="book-card">
-                    <div class="book-image"></div>
+                <div class="book-card">
+                    <div class="book-cover" style="background:linear-gradient(145deg,#123b45,#26746d);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
                     <div class="book-info">
-                        <h3>Teknologi</h3>
-                        <p>Informasi dan inovasi</p>
+                        <span class="book-category">Ekonomi</span>
+                        <h3>Ekonomi dan Bisnis</h3>
+                        <p>Referensi manajemen dan dunia bisnis.</p>
                     </div>
-                    <span class="book-arrow">›</span>
-                </a>
+                </div>
 
-                <a href="{{ url('/login') }}" class="book-card">
-                    <div class="book-image"></div>
+                <div class="book-card">
+                    <div class="book-cover" style="background:linear-gradient(145deg,#45244f,#80518d);">
+                        <i class="fas fa-calculator"></i>
+                    </div>
                     <div class="book-info">
-                        <h3>Referensi Umum</h3>
-                        <p>Untuk semua kalangan</p>
+                        <span class="book-category">Akuntansi</span>
+                        <h3>Akuntansi</h3>
+                        <p>Referensi keuangan dan pemeriksaan.</p>
                     </div>
-                    <span class="book-arrow">›</span>
-                </a>
+                </div>
 
+                <div class="book-card">
+                    <div class="book-cover" style="background:linear-gradient(145deg,#70402b,#ae7650);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="book-info">
+                        <span class="book-category">Pendidikan</span>
+                        <h3>Pendidikan dan Umum</h3>
+                        <p>Referensi pengetahuan dan pembelajaran.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="collection-note">
+                <i class="fas fa-info-circle"></i>
+                Koleksi yang ditampilkan merupakan gambaran kategori referensi.
+                Untuk melihat data buku yang tersedia, silakan masuk ke sistem perpustakaan.
             </div>
 
         </div>
     </section>
 
-    <!-- KUTIPAN -->
+    <!-- QUOTE -->
     <section class="quote-section">
         <div class="container">
-
-            <div class="quote-box">
-                <span class="quote-mark">“</span>
-                <blockquote>
-                    Membaca adalah jendela dunia, dan pengetahuan adalah kunci masa depan.
-                </blockquote>
-                <p>— PERPUSTAKAAN UNIVERSITAS PRABUMULIH —</p>
+            <div class="quote-content">
+                <i class="fas fa-quote-left"></i>
+                <h2>
+                    Membaca adalah jendela dunia. Setiap halaman yang dibuka
+                    merupakan langkah menuju pengetahuan dan masa depan yang lebih baik.
+                </h2>
+                <p>PERPUSTAKAAN DIGITAL UNIVERSITAS PRABUMULIH</p>
             </div>
-
         </div>
     </section>
 
     <!-- KONTAK -->
-    <section class="contact-section" id="kontak">
+    <section class="contact" id="kontak">
         <div class="container">
 
             <div class="contact-layout">
 
-                <div class="contact-copy">
-                    <div class="section-label">Kontak Kami</div>
+                <div class="contact-intro">
+                    <div class="section-label">
+                        <i class="fas fa-headset"></i> Hubungi Kami
+                    </div>
 
-                    <h2 class="section-title">
-                        Mulai Jelajahi Perpustakaan
+                    <h2>
+                        Mari Terhubung dengan
+                        <span>Perpustakaan</span>
                     </h2>
 
                     <p>
-                        Akses sistem informasi perpustakaan untuk menemukan
-                        koleksi buku dan menikmati layanan terbaik dari kami.
-                        Hubungi kami jika membutuhkan informasi lebih lanjut.
+                        Punya pertanyaan mengenai layanan perpustakaan?
+                        Temukan informasi institusi dan akses situs resmi
+                        Universitas Prabumulih melalui informasi berikut.
                     </p>
+
+                    <div class="contact-decoration">
+                        <span></span>
+                        Kami siap mendukung kegiatan literasimu
+                    </div>
                 </div>
 
-                <div class="contact-details">
+                <div class="contact-cards">
 
-                    <div class="contact-item">
-                        <span>⌖</span>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
                         <div>
-                            Alamat Perpustakaan<br>
-                            <strong>Universitas Prabumulih</strong>
-                            <br>
-                            <small>Silakan sesuaikan dengan alamat resmi kampus.</small>
+                            <h3>INSTITUSI</h3>
+                            <p>Universitas Prabumulih</p>
                         </div>
                     </div>
 
-                    <div class="contact-item">
-                        <span>✉</span>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
                         <div>
-                            <a href="mailto:perpustakaan@unpra.ac.id">
-                                perpustakaan@unpra.ac.id
+                            <h3>ALAMAT</h3>
+                            <p>
+                                Jalan Patra No. 50, Kelurahan Sukaraja,
+                                Prabumulih Selatan, Sumatera Selatan
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <h3>WEBSITE UNIVERSITAS</h3>
+                            <a href="https://unpra.ac.id" target="_blank" rel="noopener noreferrer">
+                                unpra.ac.id <i class="fas fa-external-link-alt"></i>
                             </a>
                         </div>
                     </div>
 
-                    <div class="contact-item">
-                        <span>◎</span>
-                        <div>
-                            <a href="https://www.unpra.ac.id" target="_blank" rel="noopener noreferrer">
-                                www.unpra.ac.id
-                            </a>
-                        </div>
-                    </div>
-
                 </div>
 
-                <div class="contact-action">
-                    <a href="{{ url('/login') }}" class="login-button">
-                        Login ke Sistem <span>→</span>
-                    </a>
-                </div>
+            </div>
 
+            <div class="contact-cta">
+                <p>Ingin menggunakan layanan Perpustakaan Digital Universitas Prabumulih?</p>
+                <a href="{{ route('login') }}" class="btn btn-gold">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Masuk ke Perpustakaan
+                </a>
             </div>
 
         </div>
@@ -1540,45 +1747,120 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="container footer-inner">
+        <div class="container">
 
-            <a href="#beranda" class="brand">
-                <div class="brand-symbol">♧</div>
-                <div class="brand-text">
-                    <strong>Perpustakaan Digital</strong>
-                    <span>Universitas Prabumulih</span>
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <a href="#beranda" class="brand">
+                        <div class="brand-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="brand-text">
+                            <strong>PERPUSTAKAAN DIGITAL</strong>
+                            <span>UNIVERSITAS PRABUMULIH</span>
+                        </div>
+                    </a>
+
+                    <p>
+                        Sistem Informasi Perpustakaan Digital Universitas
+                        Prabumulih untuk mendukung kemudahan pengelolaan
+                        koleksi buku dan pelayanan perpustakaan berbasis web.
+                    </p>
                 </div>
-            </a>
 
-            <div class="footer-copy">
-                © {{ date('Y') }} Perpustakaan Digital Universitas Prabumulih.
-                Semua hak dilindungi.
+                <div>
+                    <h3>Navigasi</h3>
+                    <div class="footer-links">
+                        <a href="#beranda">Beranda</a>
+                        <a href="#tentang">Tentang Kami</a>
+                        <a href="#layanan">Layanan</a>
+                        <a href="#koleksi">Koleksi</a>
+                        <a href="#kontak">Kontak</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Akses Pengguna</h3>
+                    <div class="footer-links">
+                        <a href="{{ route('login') }}">Login</a>
+                        <a href="{{ route('register') }}">Daftar Anggota</a>
+                        <a href="https://unpra.ac.id" target="_blank" rel="noopener noreferrer">
+                            Website Universitas
+                        </a>
+                    </div>
+                </div>
+
             </div>
 
-            <div class="footer-tagline">
-                Knowledge · Literacy · Technology
+            <div class="footer-bottom">
+                <p>
+                    © {{ date('Y') }} Perpustakaan Digital Universitas Prabumulih.
+                    Seluruh hak cipta dilindungi.
+                </p>
+                <p>Dibangun untuk mendukung <span>budaya literasi.</span></p>
             </div>
 
         </div>
     </footer>
 
     <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
+        // NAVBAR SCROLL
+        const navbar = document.getElementById('navbar');
 
-        menuToggle.addEventListener('click', function () {
-            navMenu.classList.toggle('show');
-
-            menuToggle.textContent = navMenu.classList.contains('show')
-                ? '✕'
-                : '☰';
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 30) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
         });
 
+        // MOBILE MENU
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuIcon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', function () {
+            const isOpen = navMenu.classList.toggle('show');
+
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuIcon.classList.toggle('fa-bars', !isOpen);
+            menuIcon.classList.toggle('fa-times', isOpen);
+        });
+
+        // TUTUP MENU SETELAH LINK DIPILIH
         document.querySelectorAll('#navMenu a').forEach(function (link) {
             link.addEventListener('click', function () {
                 navMenu.classList.remove('show');
-                menuToggle.textContent = '☰';
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
             });
+        });
+
+        // MENU AKTIF SESUAI SECTION
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(function (link) {
+                        link.classList.remove('active');
+
+                        if (link.getAttribute('href') === '#' + entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-30% 0px -60% 0px'
+        });
+
+        sections.forEach(function (section) {
+            observer.observe(section);
         });
     </script>
 

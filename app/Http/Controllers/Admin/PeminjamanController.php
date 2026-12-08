@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Peminjaman;
+use App\Notifications\NotifikasiSistem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -89,6 +90,22 @@ class PeminjamanController extends Controller
             );
         }
 
+        // KIRIM NOTIFIKASI PERSETUJUAN KEPADA ANGGOTA
+        $peminjaman->load('anggota.user');
+
+        $userAnggota = $peminjaman->anggota?->user;
+
+        if ($userAnggota) {
+            $userAnggota->notify(new NotifikasiSistem(
+                'Peminjaman Disetujui',
+                'Selamat! Pengajuan peminjaman dengan nomor ' .
+                $peminjaman->nomor_peminjaman .
+                ' telah disetujui oleh Admin. Silakan datang ke perpustakaan untuk mengambil buku.',
+                route('anggota.peminjaman.index'),
+                'peminjaman'
+            ));
+        }
+
         return back()->with(
             'success',
             'Pengajuan peminjaman berhasil disetujui.'
@@ -144,6 +161,23 @@ class PeminjamanController extends Controller
                 'error',
                 'Pengajuan ini sudah diproses sebelumnya.'
             );
+        }
+
+        // KIRIM NOTIFIKASI PENOLAKAN KEPADA ANGGOTA
+        $peminjaman->load('anggota.user');
+
+        $userAnggota = $peminjaman->anggota?->user;
+
+        if ($userAnggota) {
+            $userAnggota->notify(new NotifikasiSistem(
+                'Peminjaman Ditolak',
+                'Mohon maaf, pengajuan peminjaman dengan nomor ' .
+                $peminjaman->nomor_peminjaman .
+                ' ditolak oleh Admin. Alasan: ' .
+                $validated['catatan_admin'],
+                route('anggota.peminjaman.index'),
+                'peminjaman'
+            ));
         }
 
         return redirect()
