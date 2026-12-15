@@ -4,25 +4,25 @@
 @section('content')
 <div class="space-y-6">
 
-    {{-- Header Laporan --}}
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#091a36] via-[#10264d] to-[#1d477d] p-6 text-white shadow-lg print:rounded-none print:bg-white print:p-0 print:text-black print:shadow-none">
+    {{-- HEADER WEBSITE --}}
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#091a36] via-[#10264d] to-[#1d477d] p-6 text-white shadow-lg print:hidden">
         <div class="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e3bd68] print:text-gray-600">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e3bd68]">
                     Perpustakaan Digital Universitas Prabumulih
                 </p>
-                <h1 class="mt-2 text-2xl font-bold sm:text-3xl print:text-xl">
+                <h1 class="mt-2 text-2xl font-bold sm:text-3xl">
                     Laporan Data Denda
                 </h1>
-                <p class="mt-2 text-sm text-blue-100 print:text-gray-600">
+                <p class="mt-2 text-sm text-blue-100">
                     Informasi denda keterlambatan dan pembayaran anggota perpustakaan.
                 </p>
-                <p class="mt-3 text-xs text-blue-200 print:text-gray-500">
+                <p class="mt-3 text-xs text-blue-200">
                     Dicetak pada: {{ now()->translatedFormat('d F Y, H:i') }} WIB
                 </p>
             </div>
 
-            <div class="flex flex-wrap gap-2 print:hidden">
+            <div class="flex flex-wrap gap-2">
                 <a href="{{ route('admin.laporan.index') }}"
                     class="rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20">
                     ← Kembali
@@ -35,40 +35,65 @@
             </div>
         </div>
 
-        <div class="absolute -right-12 -top-20 h-64 w-64 rounded-full border-[30px] border-white/5 print:hidden"></div>
-        <div class="absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-blue-400/10 print:hidden"></div>
+        <div class="absolute -right-12 -top-20 h-64 w-64 rounded-full border-[30px] border-white/5"></div>
+        <div class="absolute -bottom-24 right-40 h-48 w-48 rounded-full bg-blue-400/10"></div>
     </div>
 
-    {{-- Statistik --}}
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 print:grid-cols-3 print:gap-2">
+    {{-- STATISTIK --}}
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 print:hidden">
 
-        <div class="rounded-2xl border border-blue-900/20 bg-gradient-to-br from-[#091a36] to-[#1d477d] p-5 text-white shadow-md print:rounded-lg print:border print:border-gray-400 print:bg-white print:p-3 print:text-black print:shadow-none">
-            <p class="text-sm text-blue-100 print:text-xs print:text-gray-600">Total Data Denda</p>
-            <p class="mt-2 text-3xl font-bold text-[#e3bd68] print:text-xl print:text-black">
+        <div class="rounded-2xl border border-blue-900/20 bg-gradient-to-br from-[#091a36] to-[#1d477d] p-5 text-white shadow-md">
+            <p class="text-sm text-blue-100">Total Data Denda</p>
+            <p class="mt-2 text-3xl font-bold text-[#e3bd68]">
                 {{ $denda->total() }}
             </p>
-            <p class="mt-1 text-xs text-blue-200 print:hidden">Seluruh data denda</p>
+            <p class="mt-1 text-xs text-blue-200">Seluruh data denda</p>
         </div>
 
-        <div class="rounded-2xl border border-blue-900/20 bg-gradient-to-br from-[#10264d] to-[#2864ad] p-5 text-white shadow-md print:rounded-lg print:border print:border-gray-400 print:bg-white print:p-3 print:text-black print:shadow-none">
-            <p class="text-sm text-blue-100 print:text-xs print:text-gray-600">Belum Dibayar</p>
-            <p class="mt-2 text-3xl font-bold text-[#e3bd68] print:text-xl print:text-black">
+        <div class="rounded-2xl border border-blue-900/20 bg-gradient-to-br from-[#10264d] to-[#2864ad] p-5 text-white shadow-md">
+            <p class="text-sm text-blue-100">Belum Dibayar</p>
+            <p class="mt-2 text-3xl font-bold text-[#e3bd68]">
                 {{ $denda->getCollection()->where('status_pembayaran', 'Belum Dibayar')->count() }}
             </p>
-            <p class="mt-1 text-xs text-blue-200 print:hidden">Denda yang belum dilunasi</p>
+            <p class="mt-1 text-xs text-blue-200">Denda yang belum dilunasi</p>
         </div>
 
-        <div class="rounded-2xl border border-blue-900/20 bg-gradient-to-br from-[#183d73] to-[#2864ad] p-5 text-white shadow-md print:rounded-lg print:border print:border-gray-400 print:bg-white print:p-3 print:text-black print:shadow-none">
-            <p class="text-sm text-blue-100 print:text-xs print:text-gray-600">Sudah Dibayar</p>
-            <p class="mt-2 text-3xl font-bold text-[#e3bd68] print:text-xl print:text-black">
+        <div class="rounded-2xl border border-blue-900/20 bg-gradient-to-br from-[#183d73] to-[#2864ad] p-5 text-white shadow-md">
+            <p class="text-sm text-blue-100">Sudah Dibayar</p>
+            <p class="mt-2 text-3xl font-bold text-[#e3bd68]">
                 {{ $denda->getCollection()->where('status_pembayaran', 'Sudah Dibayar')->count() }}
             </p>
-            <p class="mt-1 text-xs text-blue-200 print:hidden">Denda yang telah dilunasi</p>
+            <p class="mt-1 text-xs text-blue-200">Denda yang telah dilunasi</p>
         </div>
 
     </div>
 
-    {{-- Pencarian dan Filter --}}
+    {{-- VERIFIKASI QR --}}
+    <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm print:hidden">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 class="font-bold text-[#10264d]">Verifikasi Laporan</h2>
+                <p class="mt-1 text-xs text-slate-500">
+                    Terbitkan QR Code untuk mencatat laporan denda dalam sistem verifikasi.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ route('admin.laporan.verifikasi.terbitkan') }}">
+                @csrf
+
+                <input type="hidden" name="jenis_laporan" value="Laporan Data Denda">
+                <input type="hidden" name="filter_data[cari]" value="{{ request('cari') }}">
+                <input type="hidden" name="filter_data[status_pembayaran]" value="{{ request('status_pembayaran') }}">
+
+                <button type="submit"
+                    class="rounded-xl bg-[#10264d] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#183d73]">
+                    Siapkan QR & Cetak Laporan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {{-- FILTER --}}
     <div class="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm print:hidden">
         <div class="mb-4">
             <h2 class="font-bold text-[#10264d]">Pencarian dan Filter Data</h2>
@@ -125,21 +150,20 @@
         </form>
     </div>
 
-    {{-- Tabel Denda --}}
-    <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
+    {{-- TABEL WEBSITE --}}
+    <div class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm print:hidden">
 
-        <div class="border-b border-blue-100 bg-gradient-to-r from-blue-50 to-white px-5 py-4 print:border-b-2 print:border-gray-700 print:bg-white print:px-0 print:py-3">
-            <h2 class="font-bold text-[#10264d] print:text-black">
+        <div class="border-b border-blue-100 bg-gradient-to-r from-blue-50 to-white px-5 py-4">
+            <h2 class="font-bold text-[#10264d]">
                 Daftar Denda Anggota
             </h2>
-            <p class="mt-1 text-sm text-slate-500 print:text-xs print:text-gray-600">
+            <p class="mt-1 text-sm text-slate-500">
                 Rincian denda berdasarkan transaksi pengembalian buku.
             </p>
         </div>
 
-        <div class="overflow-x-auto print:overflow-visible">
-
-            <table class="w-full min-w-[1300px] text-left text-sm print:min-w-0 print:table-fixed print:text-[7px]">
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[1300px] text-left text-sm">
 
                 <colgroup>
                     <col style="width: 4%">
@@ -153,60 +177,58 @@
                     <col style="width: 14%">
                 </colgroup>
 
-                <thead class="bg-[#10264d] text-white print:bg-gray-200 print:text-black">
+                <thead class="bg-[#10264d] text-white">
                     <tr>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">No.</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Nomor Peminjaman</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Anggota</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Judul Buku</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Jumlah Hari</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Tarif / Hari</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Total Denda</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Metode Pembayaran</th>
-                        <th class="px-5 py-4 font-semibold print:px-1 print:py-2">Status Pembayaran</th>
+                        <th class="px-5 py-4 font-semibold">No.</th>
+                        <th class="px-5 py-4 font-semibold">Nomor Peminjaman</th>
+                        <th class="px-5 py-4 font-semibold">Anggota</th>
+                        <th class="px-5 py-4 font-semibold">Judul Buku</th>
+                        <th class="px-5 py-4 font-semibold">Jumlah Hari</th>
+                        <th class="px-5 py-4 font-semibold">Tarif / Hari</th>
+                        <th class="px-5 py-4 font-semibold">Total Denda</th>
+                        <th class="px-5 py-4 font-semibold">Metode Pembayaran</th>
+                        <th class="px-5 py-4 font-semibold">Status Pembayaran</th>
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-blue-50 print:divide-gray-300">
-
+                <tbody class="divide-y divide-blue-50">
                     @forelse($denda as $index => $item)
+                        <tr class="transition hover:bg-blue-50/70">
 
-                        <tr class="transition hover:bg-blue-50/70 print:hover:bg-white">
-
-                            <td class="px-5 py-4 text-slate-600 print:px-1 print:py-2 print:align-top">
+                            <td class="px-5 py-4 text-slate-600">
                                 {{ $denda->firstItem() + $index }}
                             </td>
 
-                            <td class="px-5 py-4 font-semibold text-[#10264d] print:px-1 print:py-2 print:break-words print:align-top print:text-black">
+                            <td class="px-5 py-4 font-semibold text-[#10264d]">
                                 {{ $item->pengembalian->detailPeminjaman->peminjaman->nomor_peminjaman ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4 print:px-1 print:py-2 print:break-words print:align-top">
-                                <p class="font-semibold text-slate-800 print:text-black">
+                            <td class="px-5 py-4">
+                                <p class="font-semibold text-slate-800">
                                     {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nama_lengkap ?? '-' }}
                                 </p>
-                                <p class="mt-1 text-xs text-slate-500 print:text-[6px] print:text-gray-600">
+                                <p class="mt-1 text-xs text-slate-500">
                                     NIM: {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nim ?? '-' }}
                                 </p>
                             </td>
 
-                            <td class="px-5 py-4 text-slate-700 print:px-1 print:py-2 print:break-words print:align-top print:text-black">
+                            <td class="px-5 py-4 text-slate-700">
                                 {{ $item->pengembalian->detailPeminjaman->buku->judul ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4 text-center text-slate-700 print:px-1 print:py-2 print:break-words print:align-top print:text-black">
+                            <td class="px-5 py-4 text-center text-slate-700">
                                 {{ $item->jumlah_hari }} hari
                             </td>
 
-                            <td class="px-5 py-4 text-slate-700 print:px-1 print:py-2 print:break-words print:align-top print:text-black">
+                            <td class="px-5 py-4 text-slate-700">
                                 Rp{{ number_format($item->tarif_per_hari, 0, ',', '.') }}
                             </td>
 
-                            <td class="px-5 py-4 font-bold text-[#10264d] print:px-1 print:py-2 print:break-words print:align-top print:text-black">
+                            <td class="px-5 py-4 font-bold text-[#10264d]">
                                 Rp{{ number_format($item->jumlah_denda, 0, ',', '.') }}
                             </td>
 
-                            <td class="px-5 py-4 text-slate-600 print:px-1 print:py-2 print:break-words print:align-top print:text-black">
+                            <td class="px-5 py-4 text-slate-600">
                                 @php
                                     $metode = $item->pembayaran
                                         ->where('status', 'Berhasil')
@@ -216,7 +238,7 @@
                                 {{ $metode ?? '-' }}
                             </td>
 
-                            <td class="px-5 py-4 print:px-1 print:py-2 print:break-words print:align-top">
+                            <td class="px-5 py-4">
                                 @php
                                     $warnaStatus = match($item->status_pembayaran) {
                                         'Belum Dibayar' => 'bg-rose-100 text-rose-700',
@@ -227,57 +249,197 @@
                                     };
                                 @endphp
 
-                                <span class="inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold {{ $warnaStatus }} print:rounded-none print:bg-white print:px-0 print:py-0 print:text-[7px] print:text-black">
+                                <span class="inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold {{ $warnaStatus }}">
                                     {{ $item->status_pembayaran }}
                                 </span>
                             </td>
 
                         </tr>
-
                     @empty
-
                         <tr>
-                            <td colspan="9" class="px-5 py-12 text-center text-slate-500 print:px-1 print:py-6 print:text-black">
+                            <td colspan="9" class="px-5 py-12 text-center text-slate-500">
                                 Belum ada data denda yang sesuai.
                             </td>
                         </tr>
-
                     @endforelse
-
                 </tbody>
-
             </table>
-
         </div>
 
-        <div class="border-t border-blue-100 bg-blue-50/50 px-5 py-4 print:hidden">
+        <div class="border-t border-blue-100 bg-blue-50/50 px-5 py-4">
             {{ $denda->links() }}
         </div>
-
     </div>
 
-    {{-- Footer Cetak --}}
-    <div class="hidden print:block print:mt-6">
-        <p class="text-right text-[9px] text-gray-600">
-            Perpustakaan Digital Universitas Prabumulih
+    {{-- DOKUMEN KHUSUS CETAK --}}
+    <div class="print-document">
+
+        {{-- KOP RESMI --}}
+        <div class="kop-laporan">
+            <h2>UNIVERSITAS PRABUMULIH</h2>
+            <h3>PERPUSTAKAAN DIGITAL</h3>
+            <p>SISTEM INFORMASI PERPUSTAKAAN</p>
+            <p>PRABUMULIH</p>
+        </div>
+
+        <div class="garis-kop"></div>
+
+        {{-- JUDUL LAPORAN --}}
+        <div class="judul-laporan">
+            <h1>LAPORAN DATA DENDA</h1>
+
+            <p>
+                Periode Laporan:
+                @if(request('cari'))
+                    Hasil pencarian: {{ request('cari') }}
+                @else
+                    Seluruh Data
+                @endif
+
+                @if(request('status_pembayaran'))
+                    | Status: {{ request('status_pembayaran') }}
+                @endif
+            </p>
+
+            <p>
+                Tanggal Cetak: {{ now()->translatedFormat('d F Y') }}
+            </p>
+        </div>
+
+        {{-- TABEL CETAK --}}
+        <table class="tabel-cetak">
+            <colgroup>
+                <col style="width: 4%">
+                <col style="width: 12%">
+                <col style="width: 15%">
+                <col style="width: 15%">
+                <col style="width: 8%">
+                <col style="width: 10%">
+                <col style="width: 11%">
+                <col style="width: 11%">
+                <col style="width: 14%">
+            </colgroup>
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nomor Peminjaman</th>
+                    <th>Anggota</th>
+                    <th>Judul Buku</th>
+                    <th>Jumlah Hari</th>
+                    <th>Tarif / Hari</th>
+                    <th>Total Denda</th>
+                    <th>Metode Pembayaran</th>
+                    <th>Status Pembayaran</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse($dendaCetak as $index => $item)
+                    @php
+                        $metode = $item->pembayaran
+                            ->where('status', 'Berhasil')
+                            ->first()?->metode;
+                    @endphp
+
+                    <tr>
+                        <td class="text-center">{{ $index + 1 }}</td>
+
+                        <td>
+                            {{ $item->pengembalian->detailPeminjaman->peminjaman->nomor_peminjaman ?? '-' }}
+                        </td>
+
+                        <td>
+                            {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nama_lengkap ?? '-' }}
+                            <br>
+                            NIM: {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nim ?? '-' }}
+                        </td>
+
+                        <td>
+                            {{ $item->pengembalian->detailPeminjaman->buku->judul ?? '-' }}
+                        </td>
+
+                        <td class="text-center">{{ $item->jumlah_hari }} hari</td>
+
+                        <td>
+                            Rp{{ number_format($item->tarif_per_hari, 0, ',', '.') }}
+                        </td>
+
+                        <td>
+                            Rp{{ number_format($item->jumlah_denda, 0, ',', '.') }}
+                        </td>
+
+                        <td>{{ $metode ?? '-' }}</td>
+
+                        <td>{{ $item->status_pembayaran }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="9" class="text-center">
+                            Belum ada data denda.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+
+        <p class="jumlah-data">
+            Jumlah Data Denda: {{ $dendaCetak->count() }} data
         </p>
+
+        {{-- TANGGAL, QR, DAN ADMIN --}}
+        <div class="blok-ttd">
+            <p>Prabumulih, {{ now()->translatedFormat('d F Y') }}</p>
+            <p class="jabatan-admin">Admin Perpustakaan</p>
+
+            @if(session('laporan_verifikasi_token'))
+                @php
+                    $urlVerifikasi = route(
+                        'laporan.verifikasi',
+                        session('laporan_verifikasi_token')
+                    );
+                @endphp
+
+                <div class="qr-laporan">
+                    {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')->size(105)->margin(1)->generate($urlVerifikasi) !!}
+                </div>
+
+                <p class="nama-admin">{{ auth()->user()->name }}</p>
+                <p class="keterangan-qr">
+                    Dokumen terdaftar dalam sistem verifikasi.
+                </p>
+            @else
+                <div class="qr-kosong">
+                    QR Code belum diterbitkan.
+                </div>
+                <p class="nama-admin">{{ auth()->user()->name }}</p>
+            @endif
+        </div>
+
     </div>
 
 </div>
 
 <style>
+    /* Dokumen cetak tidak tampil di layar website */
+    .print-document {
+        display: none;
+    }
+
     @page {
         size: A4 portrait;
-        margin: 8mm;
+        margin: 12mm 10mm;
     }
 
     @media print {
-        html, body {
+
+        html,
+        body {
             width: 100% !important;
             margin: 0 !important;
             padding: 0 !important;
             background: white !important;
-            color: #111827 !important;
+            color: #000 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
@@ -301,8 +463,165 @@
             padding: 0 !important;
         }
 
-        .space-y-6 > :not([hidden]) ~ :not([hidden]) {
-            margin-top: 10px !important;
+        /* PAKSA DOKUMEN DAN KOP TAMPIL SAAT CETAK */
+        .print-document {
+            display: block !important;
+            visibility: visible !important;
+            position: relative !important;
+            width: 100% !important;
+            color: #000 !important;
+            font-family: Arial, sans-serif !important;
+            font-size: 9px !important;
+        }
+
+        .kop-laporan {
+            display: block !important;
+            visibility: visible !important;
+            text-align: center !important;
+            line-height: 1.4 !important;
+            color: #000 !important;
+        }
+
+        .kop-laporan h2 {
+            display: block !important;
+            font-size: 14px !important;
+            font-weight: bold !important;
+            letter-spacing: 1px !important;
+            margin: 0 0 3px 0 !important;
+        }
+
+        .kop-laporan h3 {
+            display: block !important;
+            font-size: 13px !important;
+            font-weight: bold !important;
+            margin: 0 0 3px 0 !important;
+        }
+
+        .kop-laporan p {
+            display: block !important;
+            font-size: 9px !important;
+            margin: 2px 0 !important;
+        }
+
+        .garis-kop {
+            display: block !important;
+            width: 100% !important;
+            border-top: 2px solid #000 !important;
+            border-bottom: 1px solid #000 !important;
+            height: 4px !important;
+            margin: 8px 0 14px 0 !important;
+        }
+
+        .judul-laporan {
+            display: block !important;
+            text-align: center !important;
+            margin-bottom: 14px !important;
+            color: #000 !important;
+        }
+
+        .judul-laporan h1 {
+            font-size: 13px !important;
+            font-weight: bold !important;
+            margin-bottom: 5px !important;
+        }
+
+        .judul-laporan p {
+            font-size: 9px !important;
+            margin: 3px 0 !important;
+        }
+
+        .tabel-cetak {
+            display: table !important;
+            width: 100% !important;
+            border-collapse: collapse !important;
+            table-layout: fixed !important;
+            font-size: 8px !important;
+            color: #000 !important;
+        }
+
+        .tabel-cetak thead {
+            display: table-header-group !important;
+        }
+
+        .tabel-cetak tbody {
+            display: table-row-group !important;
+        }
+
+        .tabel-cetak tr {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        .tabel-cetak th,
+        .tabel-cetak td {
+            display: table-cell !important;
+            border: 1px solid #000 !important;
+            padding: 5px 3px !important;
+            text-align: left !important;
+            vertical-align: top !important;
+            overflow-wrap: anywhere !important;
+            word-break: break-word !important;
+            color: #000 !important;
+        }
+
+        .tabel-cetak th {
+            text-align: center !important;
+            font-weight: bold !important;
+            background: #e5e5e5 !important;
+        }
+
+        .tabel-cetak td.text-center {
+            text-align: center !important;
+        }
+
+        .jumlah-data {
+            display: block !important;
+            margin-top: 8px !important;
+            font-size: 9px !important;
+            font-weight: bold !important;
+        }
+
+        .blok-ttd {
+            display: block !important;
+            width: 175px !important;
+            margin: 28px 0 0 auto !important;
+            text-align: center !important;
+            font-size: 9px !important;
+            color: #000 !important;
+            page-break-inside: avoid !important;
+        }
+
+        .jabatan-admin {
+            margin-top: 4px !important;
+            font-weight: bold !important;
+        }
+
+        .qr-laporan {
+            display: flex !important;
+            justify-content: center !important;
+            margin: 8px auto !important;
+        }
+
+        .qr-laporan svg {
+            display: block !important;
+            width: 105px !important;
+            height: 105px !important;
+        }
+
+        .qr-kosong {
+            margin: 12px 0 !important;
+            padding: 15px 5px !important;
+            border: 1px dashed #000 !important;
+        }
+
+        .nama-admin {
+            font-weight: bold !important;
+            margin-top: 4px !important;
+        }
+
+        .keterangan-qr {
+            font-size: 8px !important;
+            margin-top: 4px !important;
         }
 
         .shadow-sm,
@@ -311,40 +630,8 @@
             box-shadow: none !important;
         }
 
-        .overflow-hidden,
-        .overflow-x-auto {
-            overflow: visible !important;
-        }
-
-        table {
-            width: 100% !important;
-            min-width: 0 !important;
-            table-layout: fixed !important;
-            border-collapse: collapse !important;
-        }
-
-        th, td {
-            border: 1px solid #9ca3af !important;
-            overflow-wrap: anywhere !important;
-            word-break: break-word !important;
-            vertical-align: top !important;
-        }
-
-        thead {
-            display: table-header-group;
-        }
-
-        tr {
-            page-break-inside: avoid;
-            break-inside: avoid;
-        }
-
-        .rounded-2xl {
-            border-radius: 0 !important;
-        }
-
         a {
-            color: black !important;
+            color: #000 !important;
             text-decoration: none !important;
         }
     }

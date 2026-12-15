@@ -8,6 +8,7 @@ use App\Models\Anggota;
 use App\Models\Peminjaman;
 use App\Models\Pengembalian;
 use App\Models\Denda;
+use App\Models\Kategori;
 use Illuminate\Http\Request;
 
 class LaporanController extends Controller
@@ -54,14 +55,19 @@ class LaporanController extends Controller
             $query->where('status', $request->status);
         }
 
-        $buku = $query->latest()
+        // Seluruh data untuk laporan cetak
+        $bukuCetak = (clone $query)->latest()->get();
+
+        // Data untuk tampilan halaman
+        $buku = (clone $query)->latest()
             ->paginate(15)
             ->withQueryString();
 
-        $kategori = \App\Models\Kategori::orderBy('nama_kategori')->get();
+        $kategori = Kategori::orderBy('nama_kategori')->get();
 
         return view('pimpinan.laporan.buku', compact(
             'buku',
+            'bukuCetak',
             'kategori'
         ));
     }
@@ -89,11 +95,16 @@ class LaporanController extends Controller
             $query->where('jenis_kelamin', $request->jenis_kelamin);
         }
 
-        $anggota = $query->latest()
+        $anggotaCetak = (clone $query)->latest()->get();
+
+        $anggota = (clone $query)->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('pimpinan.laporan.anggota', compact('anggota'));
+        return view('pimpinan.laporan.anggota', compact(
+            'anggota',
+            'anggotaCetak'
+        ));
     }
 
     // LAPORAN PEMINJAMAN
@@ -124,11 +135,16 @@ class LaporanController extends Controller
             $query->where('status', $request->status);
         }
 
-        $peminjaman = $query->latest()
+        $peminjamanCetak = (clone $query)->latest()->get();
+
+        $peminjaman = (clone $query)->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('pimpinan.laporan.peminjaman', compact('peminjaman'));
+        return view('pimpinan.laporan.peminjaman', compact(
+            'peminjaman',
+            'peminjamanCetak'
+        ));
     }
 
     // LAPORAN PENGEMBALIAN
@@ -162,11 +178,16 @@ class LaporanController extends Controller
             $query->where('kondisi_buku', $request->kondisi_buku);
         }
 
-        $pengembalian = $query->latest()
+        $pengembalianCetak = (clone $query)->latest()->get();
+
+        $pengembalian = (clone $query)->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('pimpinan.laporan.pengembalian', compact('pengembalian'));
+        return view('pimpinan.laporan.pengembalian', compact(
+            'pengembalian',
+            'pengembalianCetak'
+        ));
     }
 
     // LAPORAN DENDA
@@ -200,10 +221,15 @@ class LaporanController extends Controller
             $query->where('status_pembayaran', $request->status_pembayaran);
         }
 
-        $denda = $query->latest()
+        $dendaCetak = (clone $query)->latest()->get();
+
+        $denda = (clone $query)->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('pimpinan.laporan.denda', compact('denda'));
+        return view('pimpinan.laporan.denda', compact(
+            'denda',
+            'dendaCetak'
+        ));
     }
 }

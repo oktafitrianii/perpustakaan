@@ -13,7 +13,9 @@ use Illuminate\Http\Request;
 
 class LaporanController extends Controller
 {
-    // Halaman utama laporan
+    /**
+     * Halaman utama laporan.
+     */
     public function index()
     {
         $totalBuku = Buku::count();
@@ -31,7 +33,9 @@ class LaporanController extends Controller
         ));
     }
 
-    // Laporan Data Buku
+    /**
+     * Laporan Data Buku.
+     */
     public function buku(Request $request)
     {
         $query = Buku::with('kategori');
@@ -55,6 +59,10 @@ class LaporanController extends Controller
             $query->where('status', $request->status);
         }
 
+        $bukuCetak = (clone $query)
+            ->orderBy('judul')
+            ->get();
+
         $buku = $query->orderBy('judul')
             ->paginate(15)
             ->withQueryString();
@@ -63,11 +71,14 @@ class LaporanController extends Controller
 
         return view('admin.laporan.buku', compact(
             'buku',
+            'bukuCetak',
             'kategori'
         ));
     }
 
-    // Laporan Data Anggota
+    /**
+     * Laporan Data Anggota.
+     */
     public function anggota(Request $request)
     {
         $query = Anggota::with('user');
@@ -90,14 +101,25 @@ class LaporanController extends Controller
             $query->where('jenis_kelamin', $request->jenis_kelamin);
         }
 
+        // Seluruh data sesuai filter untuk dicetak.
+        $anggotaCetak = (clone $query)
+            ->orderBy('nama_lengkap')
+            ->get();
+
+        // Pagination tetap digunakan pada halaman website.
         $anggota = $query->orderBy('nama_lengkap')
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.laporan.anggota', compact('anggota'));
+        return view('admin.laporan.anggota', compact(
+            'anggota',
+            'anggotaCetak'
+        ));
     }
 
-    // Laporan Peminjaman
+    /**
+     * Laporan Peminjaman.
+     */
     public function peminjaman(Request $request)
     {
         $query = Peminjaman::with([
@@ -125,14 +147,23 @@ class LaporanController extends Controller
             $query->where('status', $request->status);
         }
 
+        $peminjamanCetak = (clone $query)
+            ->latest()
+            ->get();
+
         $peminjaman = $query->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.laporan.peminjaman', compact('peminjaman'));
+        return view('admin.laporan.peminjaman', compact(
+            'peminjaman',
+            'peminjamanCetak'
+        ));
     }
 
-    // Laporan Pengembalian
+    /**
+     * Laporan Pengembalian.
+     */
     public function pengembalian(Request $request)
     {
         $query = Pengembalian::with([
@@ -163,14 +194,23 @@ class LaporanController extends Controller
             $query->where('kondisi_buku', $request->kondisi_buku);
         }
 
+        $pengembalianCetak = (clone $query)
+            ->latest('tanggal_pengembalian')
+            ->get();
+
         $pengembalian = $query->latest('tanggal_pengembalian')
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.laporan.pengembalian', compact('pengembalian'));
+        return view('admin.laporan.pengembalian', compact(
+            'pengembalian',
+            'pengembalianCetak'
+        ));
     }
 
-    // Laporan Denda
+    /**
+     * Laporan Denda.
+     */
     public function denda(Request $request)
     {
         $query = Denda::with([
@@ -201,10 +241,17 @@ class LaporanController extends Controller
             $query->where('status_pembayaran', $request->status_pembayaran);
         }
 
+        $dendaCetak = (clone $query)
+            ->latest()
+            ->get();
+
         $denda = $query->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.laporan.denda', compact('denda'));
+        return view('admin.laporan.denda', compact(
+            'denda',
+            'dendaCetak'
+        ));
     }
 }

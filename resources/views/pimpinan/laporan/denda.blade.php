@@ -310,6 +310,63 @@
         border-top: 1px solid #e5ebf3;
     }
 
+    /* KARTU QR VERIFIKASI */
+    .verification-card {
+        padding: 20px;
+        border: 1px solid #dce5f1;
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 5px 16px rgba(16,38,77,.05);
+    }
+
+    .verification-card h3 {
+        margin: 0 0 7px;
+        color: #10264d;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .verification-card p {
+        margin: 0 0 13px;
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    .verification-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 17px;
+        border: 0;
+        border-radius: 9px;
+        color: white;
+        background: #10264d;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .verification-qr {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 15px;
+        padding: 14px;
+        border: 1px solid #dce5f1;
+        border-radius: 10px;
+    }
+
+    .verification-qr svg {
+        width: 105px;
+        height: 105px;
+    }
+
+    .verification-qr p {
+        margin: 0;
+        color: #34445e;
+        line-height: 1.6;
+    }
+
     @media (max-width: 850px) {
         .report-stat-grid {
             grid-template-columns: 1fr 1fr;
@@ -346,19 +403,27 @@
             align-items: flex-start;
             flex-direction: column;
         }
+
+        .verification-qr {
+            align-items: flex-start;
+            flex-direction: column;
+        }
     }
 
-    /* PENGATURAN CETAK PDF */
+    /* DOKUMEN CETAK RESMI */
+    .print-document {
+        display: none;
+    }
+
     @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 12mm;
     }
 
     @media print {
         html,
         body {
             width: 100% !important;
-            min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
             background: #ffffff !important;
@@ -386,7 +451,6 @@
         .page-container {
             width: 100% !important;
             max-width: none !important;
-            min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
             transform: none !important;
@@ -398,464 +462,531 @@
             width: 100% !important;
             margin: 0 !important;
             padding: 0 !important;
-            gap: 0 !important;
         }
 
-        .report-hero {
-            display: block !important;
-            margin: 0 0 5mm !important;
-            padding: 12px 15px !important;
-            border-radius: 0 !important;
-            background: #10264d !important;
-            color: #ffffff !important;
-            break-inside: avoid !important;
-        }
-
-        .report-hero h1 {
-            color: #ffffff !important;
-            font-size: 16pt !important;
-        }
-
-        .report-hero p {
-            margin-top: 5px !important;
-            color: #e5edf8 !important;
-            font-size: 8pt !important;
-        }
-
-        .report-label {
-            margin-top: 7px !important;
-            padding: 4px 8px !important;
-            color: #f5dfa1 !important;
-            font-size: 7pt !important;
-        }
-
-        .report-stat-grid {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr) !important;
-            gap: 7px !important;
-            margin-bottom: 5mm !important;
-            break-inside: avoid !important;
-        }
-
-        .report-stat {
-            padding: 9px !important;
-            border: 1px solid #254777 !important;
-            border-radius: 0 !important;
-            background: #10264d !important;
-            box-shadow: none !important;
-        }
-
-        .report-stat-label {
-            color: #e5edf8 !important;
-            font-size: 7pt !important;
-        }
-
-        .report-stat-value {
-            margin-top: 4px !important;
-            color: #ffffff !important;
-            font-size: 16pt !important;
-        }
-
-        .report-table-panel {
+        .print-document {
             display: block !important;
             width: 100% !important;
-            overflow: visible !important;
-            margin: 0 !important;
-            border: 1px solid #aab5c4 !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
+            color: #000000 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
         }
 
-        .report-table-heading {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 8px 9px !important;
-            border-bottom: 2px solid #d8bd83 !important;
-            background: #10264d !important;
-            break-inside: avoid !important;
+        .kop-laporan {
+            margin-bottom: 5mm;
+            padding-bottom: 9px;
+            border-bottom: 3px double #000000;
+            text-align: center;
         }
 
-        .report-table-heading h2 {
-            color: #ffffff !important;
-            font-size: 9pt !important;
+        .kop-laporan h1 {
+            margin: 0 0 3px;
+            font-size: 15pt;
+            font-weight: bold;
+            letter-spacing: .5px;
         }
 
-        .report-table-heading p {
-            color: #e5edf8 !important;
-            font-size: 7pt !important;
+        .kop-laporan h2 {
+            margin: 0 0 3px;
+            font-size: 13pt;
+            font-weight: bold;
         }
 
-        .report-print-date {
-            color: #f5dfa1 !important;
-            font-size: 7pt !important;
+        .kop-laporan p {
+            margin: 2px 0;
+            font-size: 9pt;
+            font-weight: bold;
         }
 
-        .report-table-wrap {
-            display: block !important;
-            width: 100% !important;
-            overflow: visible !important;
+        .print-title {
+            margin: 5mm 0 2mm;
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: underline;
         }
 
-        .report-table {
-            display: table !important;
-            width: 100% !important;
-            min-width: 0 !important;
-            table-layout: fixed !important;
-            border-collapse: collapse !important;
-            border-spacing: 0 !important;
+        .print-period {
+            margin: 0 0 4mm;
+            text-align: center;
+            font-size: 9pt;
         }
 
-        .report-table thead {
-            display: table-header-group !important;
-            background: #19396c !important;
+        .print-information {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 3mm;
+            font-size: 8pt;
         }
 
-        .report-table tbody {
-            display: table-row-group !important;
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 7pt;
         }
 
-        .report-table tr {
-            break-inside: avoid !important;
-            page-break-inside: avoid !important;
+        .print-table thead {
+            display: table-header-group;
         }
 
-        .report-table th {
-            padding: 5px 2px !important;
-            border: 1px solid #d1d9e5 !important;
-            color: #ffffff !important;
-            background: #19396c !important;
-            font-size: 5.8pt !important;
-            line-height: 1.2 !important;
-            white-space: normal !important;
-            overflow-wrap: anywhere !important;
+        .print-table th,
+        .print-table td {
+            padding: 5px 4px;
+            border: 1px solid #000000;
+            color: #000000;
+            vertical-align: top;
+            overflow-wrap: anywhere;
         }
 
-        .report-table td {
-            padding: 5px 2px !important;
-            border: 1px solid #d7dee8 !important;
-            color: #24344d !important;
-            font-size: 5.8pt !important;
-            line-height: 1.3 !important;
-            vertical-align: top !important;
-            overflow-wrap: anywhere !important;
-            word-break: normal !important;
+        .print-table th {
+            background: #eeeeee !important;
+            text-align: center;
+            font-weight: bold;
         }
 
-        .report-table tbody tr:nth-child(even) {
-            background: #edf2f9 !important;
+        .print-table tbody tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
-        .report-number,
-        .report-primary {
-            color: #10264d !important;
-            font-weight: bold !important;
+        .print-table td.center {
+            text-align: center;
         }
 
-        .report-secondary {
-            margin-top: 2px !important;
-            color: #52627a !important;
-            font-size: 5.3pt !important;
+        .print-total {
+            margin-top: 4mm;
+            text-align: right;
+            font-size: 9pt;
+            font-weight: bold;
         }
 
-        .report-status {
-            padding: 2px 3px !important;
-            border: 1px solid #b8c3d1 !important;
-            border-radius: 2px !important;
-            color: #24344d !important;
-            background: #edf2f9 !important;
-            font-size: 5.5pt !important;
-            white-space: normal !important;
+        .print-signature {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10mm;
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
-        /* Lebar sembilan kolom total 100% */
-        .report-table th:nth-child(1),
-        .report-table td:nth-child(1) {
-            width: 4% !important;
-            text-align: center !important;
+        .print-signature-content {
+            width: 55mm;
+            text-align: center;
+            font-size: 9pt;
         }
 
-        .report-table th:nth-child(2),
-        .report-table td:nth-child(2) {
-            width: 12% !important;
+        .print-signature-content p {
+            margin: 0 0 3px;
         }
 
-        .report-table th:nth-child(3),
-        .report-table td:nth-child(3) {
-            width: 14% !important;
+        .print-qr {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 27mm;
+            margin: 2mm 0;
         }
 
-        .report-table th:nth-child(4),
-        .report-table td:nth-child(4) {
-            width: 13% !important;
+        .print-qr svg {
+            width: 25mm;
+            height: 25mm;
         }
 
-        .report-table th:nth-child(5),
-        .report-table td:nth-child(5) {
-            width: 7% !important;
-            text-align: center !important;
+        .print-signature-name {
+            margin-top: 2mm !important;
+            font-weight: bold;
+            text-decoration: underline;
         }
 
-        .report-table th:nth-child(6),
-        .report-table td:nth-child(6) {
-            width: 9% !important;
+        .print-signature-role {
+            font-size: 8pt;
         }
 
-        .report-table th:nth-child(7),
-        .report-table td:nth-child(7) {
-            width: 10% !important;
-        }
-
-        .report-table th:nth-child(8),
-        .report-table td:nth-child(8) {
-            width: 12% !important;
-        }
-
-        .report-table th:nth-child(9),
-        .report-table td:nth-child(9) {
-            width: 19% !important;
-        }
-
-        .report-empty {
-            padding: 15px !important;
-            text-align: center !important;
-        }
-
-        a {
-            color: inherit !important;
-            text-decoration: none !important;
+        .print-note {
+            margin-top: 2mm;
+            font-size: 6.5pt;
+            line-height: 1.4;
         }
     }
 </style>
 
 <div class="report-page">
 
-    {{-- HEADER LAPORAN --}}
-    <section class="report-hero">
-        <h1>Laporan Data Denda</h1>
-        <p>
-            Informasi denda keterlambatan dan pembayaran anggota perpustakaan.
-        </p>
-        <span class="report-label">
-            LAPORAN RESMI PERPUSTAKAAN
-        </span>
-    </section>
+    <div class="report-no-print">
 
-    {{-- TOMBOL CETAK --}}
-    <div class="report-actions report-no-print">
-        <button onclick="window.print()"
-                type="button"
-                class="report-button report-button-print">
-            ▤ Cetak Laporan
-        </button>
-    </div>
-
-    {{-- STATISTIK --}}
-    <div class="report-stat-grid">
-
-        <div class="report-stat">
-            <p class="report-stat-label">Total Data Denda</p>
-            <p class="report-stat-value">
-                {{ $denda->total() }}
+        {{-- HEADER LAPORAN --}}
+        <section class="report-hero">
+            <h1>Laporan Data Denda</h1>
+            <p>
+                Informasi denda keterlambatan dan pembayaran anggota perpustakaan.
             </p>
-        </div>
+            <span class="report-label">
+                LAPORAN RESMI PERPUSTAKAAN
+            </span>
+        </section>
 
-        <div class="report-stat">
-            <p class="report-stat-label">Belum Dibayar</p>
-            <p class="report-stat-value">
-                {{ $denda->getCollection()->where('status_pembayaran', 'Belum Dibayar')->count() }}
-            </p>
-        </div>
+        {{-- STATISTIK --}}
+        <div class="report-stat-grid">
 
-        <div class="report-stat">
-            <p class="report-stat-label">Sudah Dibayar</p>
-            <p class="report-stat-value">
-                {{ $denda->getCollection()->where('status_pembayaran', 'Sudah Dibayar')->count() }}
-            </p>
-        </div>
-
-    </div>
-
-    {{-- FILTER --}}
-    <section class="report-filter report-no-print">
-        <h2 class="report-filter-title">Pencarian dan Filter Denda</h2>
-
-        <form action="{{ route('pimpinan.laporan.denda') }}"
-              method="GET"
-              class="report-filter-grid">
-
-            <div class="report-field">
-                <label for="cari">Cari Data Denda</label>
-                <input type="text"
-                       id="cari"
-                       name="cari"
-                       value="{{ request('cari') }}"
-                       placeholder="Nomor peminjaman, nama, NIM, atau buku...">
+            <div class="report-stat">
+                <p class="report-stat-label">Total Data Denda</p>
+                <p class="report-stat-value">{{ $denda->total() }}</p>
             </div>
 
-            <div class="report-field">
-                <label for="status_pembayaran">Status Pembayaran</label>
-                <select name="status_pembayaran" id="status_pembayaran">
-                    <option value="">Semua Status Pembayaran</option>
-
-                    <option value="Belum Dibayar"
-                        @selected(request('status_pembayaran') == 'Belum Dibayar')>
-                        Belum Dibayar
-                    </option>
-
-                    <option value="Menunggu Verifikasi"
-                        @selected(request('status_pembayaran') == 'Menunggu Verifikasi')>
-                        Menunggu Verifikasi
-                    </option>
-
-                    <option value="Ditolak"
-                        @selected(request('status_pembayaran') == 'Ditolak')>
-                        Ditolak
-                    </option>
-
-                    <option value="Sudah Dibayar"
-                        @selected(request('status_pembayaran') == 'Sudah Dibayar')>
-                        Sudah Dibayar
-                    </option>
-                </select>
-            </div>
-
-            <div class="report-filter-actions">
-                <button type="submit" class="report-filter-submit">
-                    Cari
-                </button>
-
-                <a href="{{ route('pimpinan.laporan.denda') }}"
-                   class="report-filter-reset">
-                    Reset
-                </a>
-            </div>
-
-        </form>
-    </section>
-
-    {{-- TABEL DENDA --}}
-    <section class="report-table-panel">
-
-        <div class="report-table-heading">
-            <div>
-                <h2>Daftar Denda Anggota</h2>
-                <p>
-                    Rincian denda berdasarkan transaksi pengembalian buku.
-                    Jumlah data: {{ $denda->total() }} denda
+            <div class="report-stat">
+                <p class="report-stat-label">Belum Dibayar</p>
+                <p class="report-stat-value">
+                    {{ $denda->getCollection()->where('status_pembayaran', 'Belum Dibayar')->count() }}
                 </p>
             </div>
 
-            <div class="report-print-date">
-                Dicetak: {{ now()->format('d/m/Y H:i') }}
+            <div class="report-stat">
+                <p class="report-stat-label">Sudah Dibayar</p>
+                <p class="report-stat-value">
+                    {{ $denda->getCollection()->where('status_pembayaran', 'Sudah Dibayar')->count() }}
+                </p>
             </div>
+
         </div>
 
-        <div class="report-table-wrap">
+        {{-- FILTER --}}
+        <section class="report-filter">
+            <h2 class="report-filter-title">Pencarian dan Filter Denda</h2>
 
-            <table class="report-table">
-                <thead>
+            <form action="{{ route('pimpinan.laporan.denda') }}"
+                  method="GET"
+                  class="report-filter-grid">
+
+                <div class="report-field">
+                    <label for="cari">Cari Data Denda</label>
+                    <input type="text"
+                           id="cari"
+                           name="cari"
+                           value="{{ request('cari') }}"
+                           placeholder="Nomor peminjaman, nama, NIM, atau buku...">
+                </div>
+
+                <div class="report-field">
+                    <label for="status_pembayaran">Status Pembayaran</label>
+                    <select name="status_pembayaran" id="status_pembayaran">
+                        <option value="">Semua Status Pembayaran</option>
+
+                        @foreach(['Belum Dibayar', 'Menunggu Verifikasi', 'Ditolak', 'Sudah Dibayar'] as $status)
+                            <option value="{{ $status }}"
+                                @selected(request('status_pembayaran') == $status)>
+                                {{ $status }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="report-filter-actions">
+                    <button type="submit" class="report-filter-submit">Cari</button>
+
+                    <a href="{{ route('pimpinan.laporan.denda') }}"
+                       class="report-filter-reset">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+        {{-- VERIFIKASI QR --}}
+        <section class="verification-card">
+            <h3>Verifikasi Keaslian Laporan</h3>
+            <p>
+                Terbitkan kode QR verifikasi sebelum mencetak laporan denda.
+            </p>
+
+            <form method="POST"
+                  action="{{ route('pimpinan.laporan.verifikasi.terbitkan') }}">
+                @csrf
+
+                <input type="hidden"
+                       name="jenis_laporan"
+                       value="Laporan Data Denda">
+
+                <input type="hidden"
+                       name="filter_data[cari]"
+                       value="{{ request('cari') }}">
+
+                <input type="hidden"
+                       name="filter_data[status_pembayaran]"
+                       value="{{ request('status_pembayaran') }}">
+
+                <button type="submit" class="verification-button">
+                    Siapkan QR & Cetak Laporan
+                </button>
+            </form>
+
+            @if(session('laporan_verifikasi_token'))
+                @php
+                    $urlVerifikasi = route(
+                        'laporan.verifikasi',
+                        session('laporan_verifikasi_token')
+                    );
+                @endphp
+
+                <div class="verification-qr">
+                    <div>
+                        {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')->size(105)->margin(1)->generate($urlVerifikasi) !!}
+                    </div>
+
+                    <div>
+                        <p><strong>QR verifikasi berhasil diterbitkan.</strong></p>
+                        <p>Silakan cetak laporan menggunakan tombol di bawah.</p>
+
+                        <button type="button"
+                                onclick="window.print()"
+                                class="verification-button">
+                            Cetak Sekarang
+                        </button>
+                    </div>
+                </div>
+            @endif
+        </section>
+
+        {{-- TABEL WEBSITE --}}
+        <section class="report-table-panel">
+
+            <div class="report-table-heading">
+                <div>
+                    <h2>Daftar Denda Anggota</h2>
+                    <p>
+                        Rincian denda berdasarkan transaksi pengembalian buku.
+                        Jumlah data: {{ $denda->total() }} denda
+                    </p>
+                </div>
+
+                <div class="report-print-date">
+                    Dicetak: {{ now()->format('d/m/Y H:i') }}
+                </div>
+            </div>
+
+            <div class="report-table-wrap">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nomor Peminjaman</th>
+                            <th>Anggota</th>
+                            <th>Judul Buku</th>
+                            <th>Jumlah Hari</th>
+                            <th>Tarif / Hari</th>
+                            <th>Total Denda</th>
+                            <th>Metode Pembayaran</th>
+                            <th>Status Pembayaran</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse($denda as $index => $item)
+                            <tr>
+                                <td class="report-number">
+                                    {{ $denda->firstItem() + $index }}
+                                </td>
+
+                                <td class="report-primary">
+                                    {{ $item->pengembalian->detailPeminjaman->peminjaman->nomor_peminjaman ?? '-' }}
+                                </td>
+
+                                <td>
+                                    <div class="report-primary">
+                                        {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nama_lengkap ?? '-' }}
+                                    </div>
+                                    <div class="report-secondary">
+                                        NIM: {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nim ?? '-' }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {{ $item->pengembalian->detailPeminjaman->buku->judul ?? '-' }}
+                                </td>
+
+                                <td>{{ $item->jumlah_hari }} hari</td>
+
+                                <td>
+                                    Rp{{ number_format($item->tarif_per_hari, 0, ',', '.') }}
+                                </td>
+
+                                <td class="report-primary">
+                                    Rp{{ number_format($item->jumlah_denda, 0, ',', '.') }}
+                                </td>
+
+                                <td>
+                                    @php
+                                        $metode = $item->pembayaran
+                                            ->where('status', 'Berhasil')
+                                            ->first()?->metode;
+                                    @endphp
+                                    {{ $metode ?? '-' }}
+                                </td>
+
+                                <td>
+                                    @php
+                                        $warnaStatus = match($item->status_pembayaran) {
+                                            'Belum Dibayar' => 'status-unpaid',
+                                            'Menunggu Verifikasi' => 'status-pending',
+                                            'Ditolak' => 'status-rejected',
+                                            'Sudah Dibayar' => 'status-paid',
+                                            default => 'status-default',
+                                        };
+                                    @endphp
+
+                                    <span class="report-status {{ $warnaStatus }}">
+                                        {{ $item->status_pembayaran }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="9" class="report-empty">
+                                    Belum ada data denda yang sesuai.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            @if($denda->hasPages())
+                <div class="report-pagination">
+                    {{ $denda->links() }}
+                </div>
+            @endif
+
+        </section>
+    </div>
+
+    {{-- DOKUMEN KHUSUS CETAK --}}
+    <div class="print-document">
+
+        {{-- KOP RESMI --}}
+        <div class="kop-laporan">
+            <h1>UNIVERSITAS PRABUMULIH</h1>
+            <h2>PERPUSTAKAAN DIGITAL</h2>
+            <p>SISTEM INFORMASI PERPUSTAKAAN</p>
+            <p>PRABUMULIH</p>
+        </div>
+
+        <h2 class="print-title">Laporan Data Denda</h2>
+
+        <p class="print-period">
+            Periode laporan:
+            {{ request('status_pembayaran') ?: 'Semua Status Pembayaran' }}
+        </p>
+
+        <div class="print-information">
+            <span>
+                Kata kunci:
+                {{ request('cari') ?: 'Semua Data' }}
+            </span>
+            <span>
+                Tanggal cetak: {{ now()->format('d/m/Y H:i') }}
+            </span>
+        </div>
+
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th style="width:4%">No.</th>
+                    <th style="width:12%">Nomor Peminjaman</th>
+                    <th style="width:14%">Anggota</th>
+                    <th style="width:13%">Judul Buku</th>
+                    <th style="width:7%">Jumlah Hari</th>
+                    <th style="width:9%">Tarif / Hari</th>
+                    <th style="width:10%">Total Denda</th>
+                    <th style="width:12%">Metode Pembayaran</th>
+                    <th style="width:19%">Status Pembayaran</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse($dendaCetak as $index => $item)
                     <tr>
-                        <th>No.</th>
-                        <th>Nomor Peminjaman</th>
-                        <th>Anggota</th>
-                        <th>Judul Buku</th>
-                        <th>Jumlah Hari</th>
-                        <th>Tarif / Hari</th>
-                        <th>Total Denda</th>
-                        <th>Metode Pembayaran</th>
-                        <th>Status Pembayaran</th>
+                        <td class="center">{{ $index + 1 }}</td>
+
+                        <td>
+                            {{ $item->pengembalian->detailPeminjaman->peminjaman->nomor_peminjaman ?? '-' }}
+                        </td>
+
+                        <td>
+                            {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nama_lengkap ?? '-' }}
+                            <br>
+                            NIM:
+                            {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nim ?? '-' }}
+                        </td>
+
+                        <td>
+                            {{ $item->pengembalian->detailPeminjaman->buku->judul ?? '-' }}
+                        </td>
+
+                        <td class="center">
+                            {{ $item->jumlah_hari }} hari
+                        </td>
+
+                        <td>
+                            Rp{{ number_format($item->tarif_per_hari, 0, ',', '.') }}
+                        </td>
+
+                        <td>
+                            Rp{{ number_format($item->jumlah_denda, 0, ',', '.') }}
+                        </td>
+
+                        <td>
+                            @php
+                                $metodeCetak = $item->pembayaran
+                                    ->where('status', 'Berhasil')
+                                    ->first()?->metode;
+                            @endphp
+                            {{ $metodeCetak ?? '-' }}
+                        </td>
+
+                        <td>{{ $item->status_pembayaran }}</td>
                     </tr>
-                </thead>
+                @empty
+                    <tr>
+                        <td colspan="9" class="center">
+                            Belum ada data denda.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
 
-                <tbody>
-                    @forelse($denda as $index => $item)
-
-                        <tr>
-                            <td class="report-number">
-                                {{ $denda->firstItem() + $index }}
-                            </td>
-
-                            <td class="report-primary">
-                                {{ $item->pengembalian->detailPeminjaman->peminjaman->nomor_peminjaman ?? '-' }}
-                            </td>
-
-                            <td>
-                                <div class="report-primary">
-                                    {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nama_lengkap ?? '-' }}
-                                </div>
-
-                                <div class="report-secondary">
-                                    NIM:
-                                    {{ $item->pengembalian->detailPeminjaman->peminjaman->anggota->nim ?? '-' }}
-                                </div>
-                            </td>
-
-                            <td>
-                                {{ $item->pengembalian->detailPeminjaman->buku->judul ?? '-' }}
-                            </td>
-
-                            <td>
-                                {{ $item->jumlah_hari }} hari
-                            </td>
-
-                            <td>
-                                Rp{{ number_format($item->tarif_per_hari, 0, ',', '.') }}
-                            </td>
-
-                            <td class="report-primary">
-                                Rp{{ number_format($item->jumlah_denda, 0, ',', '.') }}
-                            </td>
-
-                            <td>
-                                @php
-                                    $metode = $item->pembayaran
-                                        ->where('status', 'Berhasil')
-                                        ->first()?->metode;
-                                @endphp
-
-                                {{ $metode ?? '-' }}
-                            </td>
-
-                            <td>
-                                @php
-                                    $warnaStatus = match($item->status_pembayaran) {
-                                        'Belum Dibayar' => 'status-unpaid',
-                                        'Menunggu Verifikasi' => 'status-pending',
-                                        'Ditolak' => 'status-rejected',
-                                        'Sudah Dibayar' => 'status-paid',
-                                        default => 'status-default',
-                                    };
-                                @endphp
-
-                                <span class="report-status {{ $warnaStatus }}">
-                                    {{ $item->status_pembayaran }}
-                                </span>
-                            </td>
-                        </tr>
-
-                    @empty
-                        <tr>
-                            <td colspan="9" class="report-empty">
-                                Belum ada data denda yang sesuai.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-
-            </table>
-
+        <div class="print-total">
+            Total Data Denda: {{ $dendaCetak->count() }} data
         </div>
 
-        {{-- PAGINATION --}}
-        @if($denda->hasPages())
-            <div class="report-pagination report-no-print">
-                {{ $denda->links() }}
+        {{-- TANDA TANGAN DAN QR --}}
+        <div class="print-signature">
+            <div class="print-signature-content">
+                <p>Prabumulih, {{ now()->translatedFormat('d F Y') }}</p>
+                <p>Pimpinan Perpustakaan Digital,</p>
+
+                <div class="print-qr">
+                    @if(session('laporan_verifikasi_token'))
+                        {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')->size(105)->margin(1)->generate(route('laporan.verifikasi', session('laporan_verifikasi_token'))) !!}
+                    @else
+                        <span>QR belum diterbitkan</span>
+                    @endif
+                </div>
+
+                <p class="print-signature-name">
+                    {{ auth()->user()->name }}
+                </p>
+                <p class="print-signature-role">Pimpinan</p>
+
+                <p class="print-note">
+                    Pindai QR Code untuk memeriksa status penerbitan laporan
+                    pada sistem informasi perpustakaan.
+                </p>
             </div>
-        @endif
+        </div>
 
-    </section>
-
+    </div>
 </div>
 
 @endsection

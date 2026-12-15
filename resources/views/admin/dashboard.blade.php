@@ -236,82 +236,77 @@
     </section>
 
     {{-- KOLEKSI BUKU TERBARU --}}
-    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+<section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
 
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-[#bd9140]">
-                    Koleksi Perpustakaan
-                </p>
-                <h2 class="mt-1 text-xl font-bold text-[#10264d]">
-                    Buku Terbaru
-                </h2>
-                <p class="mt-1 text-sm text-slate-500">
-                    Koleksi buku yang terakhir ditambahkan.
-                </p>
-            </div>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#bd9140]">
+                Koleksi Perpustakaan
+            </p>
+            <h2 class="mt-1 text-xl font-bold text-[#10264d]">
+                Buku Terbaru
+            </h2>
+            <p class="mt-1 text-sm text-slate-500">
+                Koleksi buku yang terakhir ditambahkan.
+            </p>
         </div>
+    </div>
 
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-            @forelse ($bukuTerbaru ?? collect() as $buku)
+        @forelse ($bukuTerbaru ?? collect() as $buku)
 
-                <article class="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
+            <article class="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
 
-                    <div class="flex h-48 items-center justify-center overflow-hidden bg-[#eaf2ff]">
+                <div class="flex h-48 items-center justify-center overflow-hidden bg-[#eaf2ff]">
 
-                        @if ($buku->gambar_sampul)
-                            <img
-                                src="{{ asset('storage/' . $buku->gambar_sampul) }}"
-                                alt="{{ $buku->judul }}"
-                                class="h-full w-full object-cover"
-                            >
-                        @else
-                            <span class="text-5xl text-slate-300">▤</span>
-                        @endif
+                    @include('admin.buku.partials.sampul', [
+                        'bukuSampul' => $buku,
+                        'kelasSampul' => 'h-full w-full',
+                    ])
 
-                    </div>
-
-                    <div class="p-4">
-
-                        <p class="text-xs font-semibold text-[#bd9140]">
-                            {{ $buku->kategori->nama_kategori ?? 'Tanpa Kategori' }}
-                        </p>
-
-                        <h3 class="mt-2 line-clamp-2 font-bold text-[#10264d]">
-                            {{ $buku->judul }}
-                        </h3>
-
-                        <p class="mt-2 text-sm text-slate-500">
-                            {{ $buku->penulis }}
-                        </p>
-
-                        <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                            <span class="text-slate-400">Stok tersedia</span>
-                            <span class="font-bold text-[#193d70]">
-                                {{ max(0, $buku->stok - $buku->stok_direservasi) }}
-                            </span>
-                        </div>
-
-                    </div>
-                </article>
-
-            @empty
-
-                <div class="col-span-full rounded-xl border border-dashed border-slate-300 py-12 text-center">
-                    <div class="text-4xl text-slate-300">▤</div>
-                    <p class="mt-3 font-semibold text-slate-600">
-                        Belum ada koleksi buku
-                    </p>
-                    <p class="mt-1 text-sm text-slate-400">
-                        Buku yang ditambahkan akan tampil di bagian ini.
-                    </p>
                 </div>
 
-            @endforelse
+                <div class="p-4">
 
-        </div>
-    </section>
+                    <p class="text-xs font-semibold text-[#bd9140]">
+                        {{ $buku->kategori->nama_kategori ?? 'Tanpa Kategori' }}
+                    </p>
+
+                    <h3 class="mt-2 line-clamp-2 font-bold text-[#10264d]">
+                        {{ $buku->judul }}
+                    </h3>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                        {{ $buku->penulis }}
+                    </p>
+
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+                        <span class="text-slate-400">Stok tersedia</span>
+                        <span class="font-bold text-[#193d70]">
+                            {{ max(0, $buku->stok - $buku->stok_direservasi) }}
+                        </span>
+                    </div>
+
+                </div>
+            </article>
+
+        @empty
+
+            <div class="col-span-full rounded-xl border border-dashed border-slate-300 py-12 text-center">
+                <div class="text-4xl text-slate-300">▤</div>
+                <p class="mt-3 font-semibold text-slate-600">
+                    Belum ada koleksi buku
+                </p>
+                <p class="mt-1 text-sm text-slate-400">
+                    Buku yang ditambahkan akan tampil di bagian ini.
+                </p>
+            </div>
+
+        @endforelse
+
+    </div>
+</section>
 
     {{-- INFORMASI DAN AKTIVITAS --}}
     <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">

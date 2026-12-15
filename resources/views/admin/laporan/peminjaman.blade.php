@@ -4,8 +4,8 @@
 @section('content')
 <div class="page-container space-y-6">
 
-    {{-- Header --}}
-    <div class="rounded-2xl bg-gradient-to-r from-[#091a36] via-[#10264d] to-[#1d477d] p-6 text-white shadow-lg print:rounded-none print:shadow-none sm:p-7">
+    {{-- HEADER WEBSITE --}}
+    <div class="rounded-2xl bg-gradient-to-r from-[#091a36] via-[#10264d] to-[#1d477d] p-6 text-white shadow-lg print:hidden">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#e3bd68]">
@@ -18,38 +18,36 @@
                     Informasi seluruh transaksi peminjaman buku perpustakaan.
                 </p>
             </div>
-
-            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#e3bd68]/40 bg-white/10 text-2xl text-[#f5dfa1] print:hidden">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#e3bd68]/40 bg-white/10 text-2xl text-[#f5dfa1]">
                 ⇄
             </div>
         </div>
 
-        <div class="mt-5 flex flex-wrap gap-2 print:hidden">
+        <div class="mt-5 flex flex-wrap gap-2">
             <a href="{{ route('admin.laporan.index') }}"
-               class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
+               class="rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white">
                 ← Kembali
             </a>
-
             <button onclick="window.print()" type="button"
-                class="inline-flex items-center gap-2 rounded-xl bg-[#e3bd68] px-4 py-2.5 text-sm font-bold text-[#10264d] transition hover:bg-[#f5dfa1]">
-                ▣ Cetak Laporan
+                class="rounded-xl bg-[#e3bd68] px-4 py-2.5 text-sm font-bold text-[#10264d]">
+                Cetak Laporan
             </button>
         </div>
     </div>
 
-    {{-- Statistik --}}
+    {{-- STATISTIK WEBSITE --}}
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 print:hidden">
 
         <div class="rounded-2xl bg-gradient-to-br from-[#091a36] to-[#1d477d] p-5 text-white shadow-md">
-            <p class="text-sm font-medium text-blue-100">Total Transaksi</p>
+            <p class="text-sm text-blue-100">Total Transaksi</p>
             <p class="mt-3 text-3xl font-bold text-[#f5dfa1]">
                 {{ number_format($peminjaman->total(), 0, ',', '.') }}
             </p>
-            <p class="mt-1 text-xs text-blue-100">Seluruh data transaksi</p>
+            <p class="mt-1 text-xs text-blue-100">Seluruh data sesuai filter</p>
         </div>
 
         <div class="rounded-2xl bg-gradient-to-br from-[#10264d] to-[#2864ad] p-5 text-white shadow-md">
-            <p class="text-sm font-medium text-blue-100">Menunggu Persetujuan</p>
+            <p class="text-sm text-blue-100">Menunggu Persetujuan</p>
             <p class="mt-3 text-3xl font-bold text-[#f5dfa1]">
                 {{ number_format($peminjaman->getCollection()->where('status', 'Menunggu Persetujuan')->count(), 0, ',', '.') }}
             </p>
@@ -57,7 +55,7 @@
         </div>
 
         <div class="rounded-2xl bg-gradient-to-br from-[#091a36] to-[#183d73] p-5 text-white shadow-md">
-            <p class="text-sm font-medium text-blue-100">Sedang Dipinjam</p>
+            <p class="text-sm text-blue-100">Sedang Dipinjam</p>
             <p class="mt-3 text-3xl font-bold text-[#f5dfa1]">
                 {{ number_format($peminjaman->getCollection()->where('status', 'Sedang Dipinjam')->count(), 0, ',', '.') }}
             </p>
@@ -66,34 +64,26 @@
 
     </div>
 
-    {{-- Pencarian dan Filter --}}
+    {{-- FILTER --}}
     <div class="overflow-hidden rounded-2xl border border-[#dce5f2] bg-white shadow-sm print:hidden">
         <div class="border-b border-[#dce5f2] bg-gradient-to-r from-[#edf3fc] to-white px-5 py-4">
-            <div class="flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#10264d] text-lg text-[#f5dfa1]">
-                    ⚲
-                </span>
-                <div>
-                    <h2 class="font-bold text-[#10264d]">Filter Data Peminjaman</h2>
-                    <p class="mt-1 text-xs text-slate-500">
-                        Cari transaksi berdasarkan nomor, anggota, NIM, atau judul buku.
-                    </p>
-                </div>
-            </div>
+            <h2 class="font-bold text-[#10264d]">Filter Data Peminjaman</h2>
+            <p class="mt-1 text-xs text-slate-500">
+                Cari transaksi berdasarkan nomor, anggota, NIM, atau judul buku.
+            </p>
         </div>
 
         <form action="{{ route('admin.laporan.peminjaman') }}" method="GET"
-            class="grid grid-cols-1 gap-4 p-5 md:grid-cols-3">
+              class="grid grid-cols-1 gap-4 p-5 md:grid-cols-3">
 
             <div>
                 <label class="mb-2 block text-sm font-semibold text-[#10264d]">
                     Cari Transaksi
                 </label>
-                <input type="text"
-                    name="cari"
-                    value="{{ request('cari') }}"
-                    placeholder="Nomor, nama, NIM, atau judul buku..."
-                    class="w-full rounded-xl border border-[#cbd8e9] bg-[#f8faff] px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[#2864ad] focus:ring-2 focus:ring-[#2864ad]/15">
+                <input type="text" name="cari"
+                       value="{{ request('cari') }}"
+                       placeholder="Nomor, nama, NIM, atau judul buku..."
+                       class="w-full rounded-xl border border-[#cbd8e9] bg-[#f8faff] px-4 py-3 text-sm text-slate-700">
             </div>
 
             <div>
@@ -101,240 +91,251 @@
                     Status Peminjaman
                 </label>
                 <select name="status"
-                    class="w-full rounded-xl border border-[#cbd8e9] bg-[#f8faff] px-4 py-3 text-sm text-slate-700 outline-none focus:border-[#2864ad] focus:ring-2 focus:ring-[#2864ad]/15">
+                        class="w-full rounded-xl border border-[#cbd8e9] bg-[#f8faff] px-4 py-3 text-sm text-slate-700">
                     <option value="">Semua Status</option>
-                    <option value="Menunggu Persetujuan" @selected(request('status') == 'Menunggu Persetujuan')>
-                        Menunggu Persetujuan
-                    </option>
-                    <option value="Disetujui" @selected(request('status') == 'Disetujui')>
-                        Disetujui
-                    </option>
-                    <option value="Sedang Dipinjam" @selected(request('status') == 'Sedang Dipinjam')>
-                        Sedang Dipinjam
-                    </option>
-                    <option value="Ditolak" @selected(request('status') == 'Ditolak')>
-                        Ditolak
-                    </option>
-                    <option value="Dibatalkan" @selected(request('status') == 'Dibatalkan')>
-                        Dibatalkan
-                    </option>
-                    <option value="Selesai" @selected(request('status') == 'Selesai')>
-                        Selesai
-                    </option>
+                    @foreach([
+                        'Menunggu Persetujuan',
+                        'Disetujui',
+                        'Sedang Dipinjam',
+                        'Ditolak',
+                        'Dibatalkan',
+                        'Selesai'
+                    ] as $status)
+                        <option value="{{ $status }}" @selected(request('status') === $status)>
+                            {{ $status }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 
             <div class="flex items-end gap-2">
                 <button type="submit"
-                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#10264d] to-[#1d477d] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:from-[#183d73] hover:to-[#2864ad]">
+                    class="flex-1 rounded-xl bg-gradient-to-r from-[#10264d] to-[#1d477d] px-5 py-3 text-sm font-bold text-white">
                     ⚲ Cari
                 </button>
-
                 <a href="{{ route('admin.laporan.peminjaman') }}"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#cbd8e9] bg-[#f2f6fd] px-5 py-3 text-sm font-semibold text-[#10264d] transition hover:bg-[#e5edf9]">
+                   class="rounded-xl border border-[#cbd8e9] bg-[#f2f6fd] px-5 py-3 text-sm font-semibold text-[#10264d]">
                     ↻ Reset
                 </a>
             </div>
         </form>
     </div>
 
-    {{-- Tabel Laporan --}}
-    <div class="overflow-hidden rounded-2xl border border-[#dce5f2] bg-white shadow-sm print:overflow-visible print:rounded-none print:shadow-none">
+    {{-- PENERBITAN QR CODE --}}
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dce5f2] bg-white p-5 shadow-sm print:hidden">
+        <div>
+            <h2 class="font-bold text-[#10264d]">Verifikasi Laporan</h2>
+            <p class="mt-1 text-xs text-slate-500">
+                Terbitkan kode verifikasi sebelum mencetak laporan.
+            </p>
+        </div>
 
-        {{-- Informasi Tabel --}}
-        <div class="flex flex-col justify-between gap-3 border-b border-[#dce5f2] bg-gradient-to-r from-[#edf3fc] to-white px-5 py-5 sm:flex-row sm:items-center sm:px-6 print:flex-row print:px-2 print:py-3">
-            <div>
-                <div class="flex items-center gap-3">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#10264d] text-lg text-[#f5dfa1] print:hidden">
-                        ⇄
-                    </span>
-                    <div>
-                        <h2 class="font-bold text-[#10264d]">
-                            Daftar Transaksi Peminjaman
-                        </h2>
-                        <p class="mt-1 text-xs text-slate-500">
-                            Jumlah data sesuai filter:
-                            <span class="font-bold text-[#10264d]">
-                                {{ number_format($peminjaman->total(), 0, ',', '.') }} transaksi
-                            </span>
+        <form method="POST" action="{{ route('admin.laporan.verifikasi.terbitkan') }}">
+            @csrf
+            <input type="hidden" name="jenis_laporan" value="Laporan Data Peminjaman">
+            <input type="hidden" name="filter_data[cari]" value="{{ request('cari') }}">
+            <input type="hidden" name="filter_data[status]" value="{{ request('status') }}">
+
+            <button type="submit"
+                class="rounded-xl bg-[#10264d] px-5 py-3 text-sm font-bold text-white hover:bg-[#1d477d]">
+                Siapkan QR & Cetak Laporan
+            </button>
+        </form>
+    </div>
+
+    {{-- DOKUMEN LAPORAN --}}
+    <div class="overflow-hidden rounded-2xl border border-[#dce5f2] bg-white shadow-sm print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
+
+        <div class="p-5 sm:p-6 print:p-0">
+
+            {{-- KOP RESMI --}}
+            <div class="mb-5 hidden border-b-2 border-black pb-3 text-center print:block">
+                <h2 class="text-base font-bold tracking-wide">
+                    UNIVERSITAS PRABUMULIH
+                </h2>
+                <h3 class="text-sm font-bold">
+                    PERPUSTAKAAN DIGITAL
+                </h3>
+                <p class="text-xs">
+                    SISTEM INFORMASI PERPUSTAKAAN
+                </p>
+                <p class="text-xs font-semibold tracking-[0.25em]">
+                    PRABUMULIH
+                </p>
+            </div>
+
+            {{-- JUDUL DAN PERIODE --}}
+            <div class="mb-5 text-center print:mb-4">
+                <h1 class="text-lg font-bold text-[#10264d] print:text-black">
+                    LAPORAN DATA PEMINJAMAN
+                </h1>
+                <p class="mt-1 text-xs text-slate-500 print:text-black">
+                    Perpustakaan Digital Universitas Prabumulih
+                </p>
+                <p class="mt-1 text-xs text-slate-500 print:text-black">
+                    Status:
+                    {{ request('status') ?: 'Semua Status' }}
+                </p>
+                <p class="mt-1 text-xs text-slate-500 print:text-black">
+                    Tanggal Cetak: {{ now()->translatedFormat('d F Y, H:i') }}
+                </p>
+            </div>
+
+            {{-- TABEL PEMINJAMAN --}}
+            <div class="overflow-x-auto print:overflow-visible">
+                <table class="w-full min-w-[1100px] table-fixed border-collapse text-left text-sm print:min-w-0 print:w-full print:text-[8px]">
+
+                    <colgroup>
+                        <col style="width: 4%">
+                        <col style="width: 13%">
+                        <col style="width: 15%">
+                        <col style="width: 19%">
+                        <col style="width: 11%">
+                        <col style="width: 11%">
+                        <col style="width: 12%">
+                        <col style="width: 15%">
+                    </colgroup>
+
+                    <thead class="bg-[#10264d] text-white print:bg-white print:text-black">
+                        <tr>
+                            <th class="border border-[#cbd5e1] px-2 py-3 text-center">No.</th>
+                            <th class="border border-[#cbd5e1] px-2 py-3">Nomor Peminjaman</th>
+                            <th class="border border-[#cbd5e1] px-2 py-3">Anggota</th>
+                            <th class="border border-[#cbd5e1] px-2 py-3">Daftar Buku</th>
+                            <th class="border border-[#cbd5e1] px-2 py-3">Tgl. Pengajuan</th>
+                            <th class="border border-[#cbd5e1] px-2 py-3">Tgl. Pinjam</th>
+                            <th class="border border-[#cbd5e1] px-2 py-3">Batas Kembali</th>
+                            <th class="border border-[#cbd5e1] px-2 py-3 text-center">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse($peminjamanCetak as $index => $item)
+                            <tr>
+                                <td class="border border-[#cbd5e1] px-2 py-2 text-center">
+                                    {{ $index + 1 }}
+                                </td>
+
+                                <td class="border border-[#cbd5e1] px-2 py-2">
+                                    {{ $item->nomor_peminjaman ?? '-' }}
+                                </td>
+
+                                <td class="border border-[#cbd5e1] px-2 py-2">
+                                    <strong>{{ $item->anggota->nama_lengkap ?? '-' }}</strong>
+                                    <br>
+                                    NIM: {{ $item->anggota->nim ?? '-' }}
+                                </td>
+
+                                <td class="border border-[#cbd5e1] px-2 py-2">
+                                    @forelse($item->detailPeminjaman as $detail)
+                                        <p class="mb-1">
+                                            {{ $detail->buku->judul ?? 'Buku tidak ditemukan' }}
+                                        </p>
+                                    @empty
+                                        -
+                                    @endforelse
+                                </td>
+
+                                <td class="border border-[#cbd5e1] px-2 py-2">
+                                    {{ $item->created_at?->format('d-m-Y') ?? '-' }}
+                                </td>
+
+                                <td class="border border-[#cbd5e1] px-2 py-2">
+                                    {{ $item->tanggal_pinjam ? \Carbon\Carbon::parse($item->tanggal_pinjam)->format('d-m-Y') : '-' }}
+                                </td>
+
+                                <td class="border border-[#cbd5e1] px-2 py-2">
+                                    {{ $item->tanggal_jatuh_tempo ? \Carbon\Carbon::parse($item->tanggal_jatuh_tempo)->format('d-m-Y') : '-' }}
+                                </td>
+
+                                <td class="border border-[#cbd5e1] px-2 py-2 text-center">
+                                    {{ $item->status ?? '-' }}
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="8" class="border border-[#cbd5e1] px-3 py-8 text-center">
+                                    Tidak ada data peminjaman yang sesuai dengan filter.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            {{-- JUMLAH DATA --}}
+            <div class="mt-3 border-t border-black pt-2 text-right">
+                <p class="text-xs font-bold text-black">
+                    Jumlah Transaksi Peminjaman:
+                    {{ number_format($peminjamanCetak->count(), 0, ',', '.') }} transaksi
+                </p>
+            </div>
+
+            {{-- TANDA VERIFIKASI --}}
+            <div class="mt-8 flex justify-end break-inside-avoid">
+                <div class="w-56 text-center text-xs text-black">
+                    <p>Prabumulih, {{ now()->translatedFormat('d F Y') }}</p>
+                    <p class="font-semibold">Admin Perpustakaan</p>
+
+                    @if(session('laporan_verifikasi_token'))
+                        @php
+                            $urlVerifikasi = route(
+                                'laporan.verifikasi',
+                                session('laporan_verifikasi_token')
+                            );
+                        @endphp
+
+                        <div class="my-2 flex justify-center">
+                            {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')->size(105)->margin(1)->generate($urlVerifikasi) !!}
+                        </div>
+
+                        <p class="font-bold">{{ auth()->user()->name }}</p>
+                        <p class="mt-1 text-[9px]">
+                            Dokumen terdaftar dalam sistem verifikasi.
                         </p>
-                    </div>
+                    @else
+                        <div class="my-3 border border-dashed border-black p-4">
+                            QR Code belum diterbitkan.
+                        </div>
+                        <p class="font-bold">{{ auth()->user()->name }}</p>
+                    @endif
                 </div>
             </div>
 
-            <div class="rounded-xl border border-[#e3bd68]/40 bg-[#fff9e9] px-4 py-2 print:border-0 print:bg-white print:px-0">
-                <p class="text-xs text-[#80601e]">
-                    Dicetak:
-                    <span class="font-bold">
-                        {{ now()->format('d/m/Y H:i') }}
-                    </span>
-                </p>
-            </div>
         </div>
+    </div>
 
-        {{-- Tabel --}}
-        <div class="overflow-x-auto print:overflow-visible">
-            <table class="w-full min-w-[1100px] text-left text-sm print:table-fixed print:min-w-0 print:w-full">
-
-                <colgroup>
-                    <col style="width: 4%">
-                    <col style="width: 12%">
-                    <col style="width: 13%">
-                    <col style="width: 16%">
-                    <col style="width: 11%">
-                    <col style="width: 11%">
-                    <col style="width: 12%">
-                    <col style="width: 11%">
-                </colgroup>
-
-                <thead class="bg-[#10264d] text-white">
-                    <tr>
-                        <th class="px-4 py-4 text-center font-semibold">No.</th>
-                        <th class="px-4 py-4 font-semibold">Nomor Peminjaman</th>
-                        <th class="px-4 py-4 font-semibold">Anggota</th>
-                        <th class="px-4 py-4 font-semibold">Daftar Buku</th>
-                        <th class="px-4 py-4 font-semibold">Tgl. Pengajuan</th>
-                        <th class="px-4 py-4 font-semibold">Tgl. Pinjam</th>
-                        <th class="px-4 py-4 font-semibold">Batas Kembali</th>
-                        <th class="px-4 py-4 text-center font-semibold">Status</th>
-                    </tr>
-                </thead>
-
-                <tbody class="divide-y divide-[#e5ebf4]">
-                    @forelse($peminjaman as $index => $item)
-                        <tr class="transition hover:bg-[#edf3fc]">
-
-                            <td class="px-4 py-3 text-center">
-                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#eaf2ff] font-semibold text-[#10264d] print:h-auto print:w-auto print:bg-white">
-                                    {{ $peminjaman->firstItem() + $index }}
-                                </span>
-                            </td>
-
-                            <td class="px-4 py-3 font-semibold text-[#1d477d]">
-                                {{ $item->nomor_peminjaman }}
-                            </td>
-
-                            <td class="px-4 py-3">
-                                <p class="font-bold text-[#10264d]">
-                                    {{ $item->anggota->nama_lengkap ?? '-' }}
-                                </p>
-                                <p class="text-xs text-slate-500">
-                                    NIM: {{ $item->anggota->nim ?? '-' }}
-                                </p>
-                            </td>
-
-                            <td class="px-4 py-3 text-slate-600">
-                                @forelse($item->detailPeminjaman as $detail)
-                                    <p class="mb-1">
-                                        {{ $detail->buku->judul ?? 'Buku tidak ditemukan' }}
-                                    </p>
-                                @empty
-                                    -
-                                @endforelse
-                            </td>
-
-                            <td class="px-4 py-3 text-slate-600">
-                                {{ $item->created_at?->format('d-m-Y') ?? '-' }}
-                            </td>
-
-                            <td class="px-4 py-3 text-slate-600">
-                                {{ $item->tanggal_pinjam ? \Carbon\Carbon::parse($item->tanggal_pinjam)->format('d-m-Y') : '-' }}
-                            </td>
-
-                            <td class="px-4 py-3 text-slate-600">
-                                {{ $item->tanggal_jatuh_tempo ? \Carbon\Carbon::parse($item->tanggal_jatuh_tempo)->format('d-m-Y') : '-' }}
-                            </td>
-
-                            <td class="px-4 py-3 text-center">
-                                @php
-                                    $warnaStatus = match($item->status) {
-                                        'Menunggu Persetujuan' => 'bg-amber-100 text-amber-700',
-                                        'Disetujui' => 'bg-blue-100 text-blue-700',
-                                        'Sedang Dipinjam' => 'bg-indigo-100 text-indigo-700',
-                                        'Selesai' => 'bg-emerald-100 text-emerald-700',
-                                        'Ditolak' => 'bg-rose-100 text-rose-700',
-                                        'Dibatalkan' => 'bg-slate-100 text-slate-600',
-                                        default => 'bg-slate-100 text-slate-600',
-                                    };
-                                @endphp
-
-                                <span class="inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold {{ $warnaStatus }}">
-                                    {{ $item->status }}
-                                </span>
-                            </td>
-
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="8" class="px-5 py-14 text-center">
-                                <p class="font-bold text-[#10264d]">
-                                    Data Peminjaman Tidak Ditemukan
-                                </p>
-                                <p class="mt-1 text-sm text-slate-500">
-                                    Belum ada transaksi yang sesuai dengan filter pencarian.
-                                </p>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-
-        {{-- Pagination --}}
-        @if($peminjaman->hasPages())
-            <div class="border-t border-[#dce5f2] bg-[#f2f6fd] px-5 py-4 print:hidden">
-                {{ $peminjaman->links() }}
-            </div>
-        @endif
-
-        {{-- Footer --}}
-        <div class="border-t border-[#dce5f2] bg-[#f2f6fd] px-5 py-3 print:px-2 print:py-2">
-            <p class="text-xs text-slate-500">
-                <span class="font-semibold text-[#10264d]">Informasi:</span>
-                Laporan menampilkan transaksi peminjaman berdasarkan filter yang diterapkan.
-            </p>
-        </div>
+    {{-- PAGINATION WEBSITE --}}
+    <div class="rounded-xl border border-[#dce5f2] bg-[#f2f6fd] px-5 py-4 print:hidden">
+        {{ $peminjaman->links() }}
     </div>
 
 </div>
 
-{{-- Pengaturan Cetak A4 Portrait --}}
 <style>
     @media print {
-
         @page {
             size: A4 portrait;
-            margin: 8mm;
+            margin: 12mm 10mm;
         }
 
-        html,
-        body {
+        html, body {
             width: 100% !important;
             margin: 0 !important;
             padding: 0 !important;
-            background: #ffffff !important;
-            color: #111827 !important;
+            background: #fff !important;
+            color: #000 !important;
+            font-size: 9px !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
 
-        body {
-            font-size: 9px !important;
-        }
-
-        aside,
-        nav,
-        header,
-        footer,
-        button,
-        form,
-        .print\:hidden {
+        aside, nav, header, footer,
+        button, form, .print\:hidden {
             display: none !important;
         }
 
-        main,
-        .app-main,
-        .page-container {
+        main, .app-main, .page-container {
             display: block !important;
             width: 100% !important;
             max-width: none !important;
@@ -342,8 +343,15 @@
             padding: 0 !important;
         }
 
-        .overflow-hidden,
-        .overflow-x-auto {
+        .page-container {
+            gap: 0 !important;
+        }
+
+        .print\:block {
+            display: block !important;
+        }
+
+        .overflow-hidden, .overflow-x-auto {
             overflow: visible !important;
         }
 
@@ -354,7 +362,6 @@
             max-width: 100% !important;
             table-layout: fixed !important;
             border-collapse: collapse !important;
-            font-size: 7px !important;
         }
 
         thead {
@@ -370,10 +377,10 @@
             break-inside: avoid !important;
         }
 
-        th,
-        td {
+        th, td {
+            border: 1px solid #000 !important;
             padding: 4px 3px !important;
-            border: 1px solid #cbd5e1 !important;
+            color: #000 !important;
             font-size: 7px !important;
             line-height: 1.3 !important;
             overflow-wrap: anywhere !important;
@@ -382,38 +389,32 @@
         }
 
         th {
-            background: #10264d !important;
-            color: #ffffff !important;
+            background: #eee !important;
+            color: #000 !important;
+            font-weight: bold !important;
         }
 
-        .rounded-2xl {
+        .rounded-2xl, .rounded-xl {
             border-radius: 0 !important;
         }
 
-        .shadow-sm,
-        .shadow-lg {
+        .shadow-sm, .shadow-lg {
             box-shadow: none !important;
         }
 
-        .bg-gradient-to-r {
-            background: #10264d !important;
-            color: #ffffff !important;
+        a {
+            text-decoration: none !important;
+            color: #000 !important;
         }
 
-        .text-blue-100 {
-            color: #ffffff !important;
+        svg {
+            max-width: 105px !important;
+            max-height: 105px !important;
         }
 
-        .text-\[\#e3bd68\] {
-            color: #f5dfa1 !important;
-        }
-
-        .bg-\[\#10264d\] {
-            background-color: #10264d !important;
-        }
-
-        .text-white {
-            color: #ffffff !important;
+        .break-inside-avoid {
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
         }
     }
 </style>

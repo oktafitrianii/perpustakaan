@@ -24,6 +24,7 @@ use App\Http\Controllers\Pimpinan\DashboardController as PimpinanDashboardContro
 use App\Http\Controllers\Pimpinan\LaporanController as PimpinanLaporanController;
 use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\Pimpinan\StatistikController;
+use App\Http\Controllers\LaporanVerifikasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -47,6 +48,12 @@ Route::middleware('auth')->get('/dashboard', function () {
 
     abort(403, 'Role akun tidak dikenali.');
 })->name('dashboard');
+
+// VERIFIKASI KEASLIAN LAPORAN MELALUI QR CODE
+Route::get('/verifikasi-laporan/{token}', [
+    LaporanVerifikasiController::class,
+    'verifikasi'
+])->name('laporan.verifikasi');
 
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
@@ -160,6 +167,11 @@ Route::patch('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'
 
 Route::patch('/notifikasi/{id}/baca', [NotifikasiController::class, 'baca'])
     ->name('notifikasi.baca');
+
+Route::post('/laporan/verifikasi/terbitkan', [
+    LaporanVerifikasiController::class,
+    'terbitkan'
+])->name('laporan.verifikasi.terbitkan');
     });
     
 Route::middleware(['auth', 'role:anggota'])
@@ -266,6 +278,11 @@ Route::get('/laporan/denda', [PimpinanLaporanController::class, 'denda'])
 // STATISTIK PIMPINAN
 Route::get('/statistik', [StatistikController::class, 'index'])
     ->name('statistik.index');
+
+Route::post('/laporan/verifikasi/terbitkan', [
+    LaporanVerifikasiController::class,
+    'terbitkan'
+])->name('laporan.verifikasi.terbitkan');
 
     });
 

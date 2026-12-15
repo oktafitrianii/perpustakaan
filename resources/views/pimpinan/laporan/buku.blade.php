@@ -77,6 +77,12 @@
         background: linear-gradient(135deg, #f5dfa1, #d8bd83);
     }
 
+    .report-button-qr {
+        border: 1px solid #10264d;
+        color: white;
+        background: #10264d;
+    }
+
     .report-filter {
         padding: 21px;
         border: 1px solid #dce5f1;
@@ -254,6 +260,58 @@
         border-top: 1px solid #e5ebf3;
     }
 
+    .verification-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 20px;
+        border: 1px solid #dce5f1;
+        border-radius: 16px;
+        background: white;
+        box-shadow: 0 5px 16px rgba(16,38,77,.05);
+    }
+
+    .verification-card h3 {
+        margin: 0 0 6px;
+        color: #10264d;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .verification-card p {
+        margin: 0;
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    .verification-qr {
+        padding: 12px;
+        border: 1px solid #dce5f1;
+        border-radius: 12px;
+        background: white;
+        text-align: center;
+    }
+
+    .verification-qr svg {
+        display: block;
+        width: 115px;
+        height: 115px;
+        margin: auto;
+    }
+
+    .verification-qr p {
+        margin-top: 7px;
+        color: #10264d;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .print-document {
+        display: none;
+    }
+
     @media (max-width: 850px) {
         .report-filter-grid {
             grid-template-columns: 1fr 1fr;
@@ -287,21 +345,20 @@
         }
     }
 
-    /* PENGATURAN CETAK PDF */
+    /* FORMAT DOKUMEN CETAK */
     @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 12mm;
     }
 
     @media print {
         html,
         body {
             width: 100% !important;
-            min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
-            background: #ffffff !important;
-            color: #000000 !important;
+            background: white !important;
+            color: black !important;
             font-family: Arial, Helvetica, sans-serif !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
@@ -312,7 +369,6 @@
         header,
         footer,
         .report-no-print,
-        .report-pagination,
         .mobile-topbar,
         .sidebar-overlay {
             display: none !important;
@@ -323,11 +379,10 @@
         .page-container {
             width: 100% !important;
             max-width: none !important;
-            min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
-            transform: none !important;
             box-shadow: none !important;
+            transform: none !important;
         }
 
         .report-page {
@@ -335,190 +390,140 @@
             width: 100% !important;
             margin: 0 !important;
             padding: 0 !important;
-            gap: 0 !important;
         }
 
-        .report-hero {
-            display: block !important;
-            margin: 0 0 7mm !important;
-            padding: 12px 15px !important;
-            border-radius: 0 !important;
-            background: #10264d !important;
-            color: #ffffff !important;
-            break-inside: avoid !important;
-        }
-
-        .report-hero h1 {
-            color: #ffffff !important;
-            font-size: 17pt !important;
-        }
-
-        .report-hero p {
-            margin-top: 5px !important;
-            color: #e5edf8 !important;
-            font-size: 8pt !important;
-        }
-
-        .report-label {
-            margin-top: 7px !important;
-            padding: 4px 8px !important;
-            color: #f5dfa1 !important;
-            font-size: 7pt !important;
-        }
-
-        .report-table-panel {
+        .print-document {
             display: block !important;
             width: 100% !important;
-            overflow: visible !important;
-            margin: 0 !important;
-            border: 1px solid #aab5c4 !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-        }
-
-        .report-table-heading {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding: 9px 10px !important;
-            border-bottom: 2px solid #d8bd83 !important;
-            background: #10264d !important;
-            break-inside: avoid !important;
-        }
-
-        .report-table-heading h2 {
-            color: #ffffff !important;
+            color: #000 !important;
             font-size: 10pt !important;
         }
 
-        .report-table-heading p {
-            color: #e5edf8 !important;
-            font-size: 7pt !important;
+        .kop-laporan {
+            position: relative;
+            width: 100%;
+            padding-bottom: 10px;
+            text-align: center;
+            border-bottom: 3px double #000;
+            margin-bottom: 15px;
         }
 
-        .report-print-date {
-            color: #f5dfa1 !important;
-            font-size: 7pt !important;
+        .kop-laporan h2 {
+            margin: 0 0 3px;
+            font-size: 15pt;
+            font-weight: 800;
+            letter-spacing: .5px;
         }
 
-        .report-table-wrap {
-            display: block !important;
-            width: 100% !important;
-            overflow: visible !important;
+        .kop-laporan h3 {
+            margin: 0 0 3px;
+            font-size: 13pt;
+            font-weight: 800;
         }
 
-        .report-table {
-            display: table !important;
-            width: 100% !important;
-            min-width: 0 !important;
-            table-layout: fixed !important;
-            border-collapse: collapse !important;
-            border-spacing: 0 !important;
+        .kop-laporan p {
+            margin: 0;
+            font-size: 9pt;
         }
 
-        .report-table thead {
-            display: table-header-group !important;
-            background: #19396c !important;
+        .judul-laporan {
+            margin: 15px 0 5px;
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
         }
 
-        .report-table tbody {
-            display: table-row-group !important;
+        .periode-laporan {
+            margin: 0 0 13px;
+            text-align: center;
+            font-size: 9pt;
         }
 
-        .report-table tr {
-            break-inside: avoid !important;
-            page-break-inside: avoid !important;
+        .print-info {
+            margin-bottom: 9px;
+            font-size: 8pt;
         }
 
-        .report-table th {
-            padding: 6px 3px !important;
-            border: 1px solid #d1d9e5 !important;
-            color: #ffffff !important;
-            background: #19396c !important;
-            font-size: 6.5pt !important;
-            line-height: 1.2 !important;
-            white-space: normal !important;
-            overflow-wrap: anywhere !important;
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 7pt;
         }
 
-        .report-table td {
-            padding: 6px 3px !important;
-            border: 1px solid #d7dee8 !important;
-            color: #24344d !important;
-            font-size: 6.5pt !important;
-            line-height: 1.3 !important;
-            vertical-align: top !important;
-            overflow-wrap: anywhere !important;
-            word-break: normal !important;
+        .print-table thead {
+            display: table-header-group;
         }
 
-        .report-table tbody tr:nth-child(even) {
-            background: #edf2f9 !important;
+        .print-table th,
+        .print-table td {
+            padding: 5px 4px;
+            border: 1px solid #000;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
         }
 
-        .report-number,
-        .report-book-code,
-        .report-book-title {
-            color: #10264d !important;
-            font-weight: bold !important;
+        .print-table th {
+            text-align: center;
+            font-weight: bold;
+            background: #e9e9e9 !important;
+            color: #000 !important;
         }
 
-        /* Lebar kolom total 100% */
-        .report-table th:nth-child(1),
-        .report-table td:nth-child(1) {
-            width: 4% !important;
-            text-align: center !important;
+        .print-table tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
-        .report-table th:nth-child(2),
-        .report-table td:nth-child(2) {
-            width: 11% !important;
+        .print-table td.center {
+            text-align: center;
         }
 
-        .report-table th:nth-child(3),
-        .report-table td:nth-child(3) {
-            width: 19% !important;
+        .print-total {
+            margin-top: 10px;
+            font-size: 9pt;
+            font-weight: bold;
         }
 
-        .report-table th:nth-child(4),
-        .report-table td:nth-child(4) {
-            width: 12% !important;
+        .print-signature {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
-        .report-table th:nth-child(5),
-        .report-table td:nth-child(5) {
-            width: 13% !important;
+        .signature-content {
+            width: 210px;
+            text-align: center;
+            font-size: 9pt;
         }
 
-        .report-table th:nth-child(6),
-        .report-table td:nth-child(6) {
-            width: 13% !important;
+        .signature-content p {
+            margin: 3px 0;
         }
 
-        .report-table th:nth-child(7),
-        .report-table td:nth-child(7) {
-            width: 7% !important;
+        .signature-qr {
+            margin: 8px auto;
         }
 
-        .report-table th:nth-child(8),
-        .report-table td:nth-child(8) {
-            width: 7% !important;
-            text-align: center !important;
+        .signature-qr svg {
+            display: block;
+            width: 95px;
+            height: 95px;
+            margin: auto;
         }
 
-        .report-table th:nth-child(9),
-        .report-table td:nth-child(9) {
-            width: 14% !important;
-            text-align: center !important;
-        }
-
-        .report-empty {
-            padding: 15px !important;
-            text-align: center !important;
+        .signature-name {
+            margin-top: 8px !important;
+            font-weight: bold;
+            text-decoration: underline;
         }
 
         a {
-            color: inherit !important;
+            color: black !important;
             text-decoration: none !important;
         }
     }
@@ -526,183 +531,325 @@
 
 <div class="report-page">
 
-    {{-- HEADER LAPORAN --}}
-    <section class="report-hero">
-        <h1>Laporan Data Buku</h1>
-        <p>
-            Daftar koleksi buku Perpustakaan Digital Universitas Prabumulih.
-        </p>
-        <span class="report-label">
-            LAPORAN RESMI PERPUSTAKAAN
-        </span>
-    </section>
+    {{-- TAMPILAN WEBSITE: TETAP DIPERTAHANKAN --}}
+    <div class="report-no-print">
 
-    {{-- TOMBOL AKSI --}}
-    <div class="report-actions report-no-print">
-        <a href="{{ route('pimpinan.laporan.index') }}"
-           class="report-button report-button-back">
-            ← Kembali
-        </a>
+        <section class="report-hero">
+            <h1>Laporan Data Buku</h1>
+            <p>
+                Daftar koleksi buku Perpustakaan Digital Universitas Prabumulih.
+            </p>
+            <span class="report-label">
+                LAPORAN RESMI PERPUSTAKAAN
+            </span>
+        </section>
 
-        <button onclick="window.print()"
-                type="button"
-                class="report-button report-button-print">
-            ▤ Cetak Laporan
-        </button>
+        <div class="report-actions">
+            <a href="{{ route('pimpinan.laporan.index') }}"
+               class="report-button report-button-back">
+                ← Kembali
+            </a>
+        </div>
+
+        {{-- FILTER --}}
+        <section class="report-filter">
+            <h2 class="report-filter-title">Filter Data Buku</h2>
+
+            <form method="GET"
+                  action="{{ route('pimpinan.laporan.buku') }}"
+                  class="report-filter-grid">
+
+                <div class="report-field">
+                    <label for="cari">Cari Buku</label>
+                    <input type="text"
+                           id="cari"
+                           name="cari"
+                           value="{{ request('cari') }}"
+                           placeholder="Kode, judul, penulis, penerbit...">
+                </div>
+
+                <div class="report-field">
+                    <label for="kategori_id">Kategori</label>
+                    <select name="kategori_id" id="kategori_id">
+                        <option value="">Semua Kategori</option>
+
+                        @foreach($kategori as $item)
+                            <option value="{{ $item->id }}"
+                                @selected(request('kategori_id') == $item->id)>
+                                {{ $item->nama_kategori }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="report-field">
+                    <label for="status">Status</label>
+                    <select name="status" id="status">
+                        <option value="">Semua Status</option>
+
+                        <option value="Aktif"
+                            @selected(request('status') === 'Aktif')>
+                            Aktif
+                        </option>
+
+                        <option value="Tidak Aktif"
+                            @selected(request('status') === 'Tidak Aktif')>
+                            Tidak Aktif
+                        </option>
+                    </select>
+                </div>
+
+                <div class="report-filter-actions">
+                    <button type="submit" class="report-filter-submit">
+                        Terapkan Filter
+                    </button>
+
+                    <a href="{{ route('pimpinan.laporan.buku') }}"
+                       class="report-filter-reset">
+                        Reset
+                    </a>
+                </div>
+            </form>
+        </section>
+
+        {{-- TABEL WEBSITE --}}
+        <section class="report-table-panel">
+
+            <div class="report-table-heading">
+                <div>
+                    <h2>Daftar Koleksi Buku</h2>
+                    <p>
+                        Jumlah data sesuai filter:
+                        {{ $buku->total() }} buku
+                    </p>
+                </div>
+
+                <div class="report-print-date">
+                    Dicetak: {{ now()->format('d/m/Y H:i') }}
+                </div>
+            </div>
+
+            <div class="report-table-wrap">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kode Buku</th>
+                            <th>Judul Buku</th>
+                            <th>Kategori</th>
+                            <th>Penulis</th>
+                            <th>Penerbit</th>
+                            <th>Tahun</th>
+                            <th>Stok</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse($buku as $index => $item)
+                            <tr>
+                                <td class="report-number">
+                                    {{ $buku->firstItem() + $index }}
+                                </td>
+                                <td class="report-book-code">
+                                    {{ $item->kode_buku }}
+                                </td>
+                                <td class="report-book-title">
+                                    {{ $item->judul }}
+                                </td>
+                                <td>
+                                    {{ $item->kategori->nama_kategori ?? '-' }}
+                                </td>
+                                <td>{{ $item->penulis }}</td>
+                                <td>{{ $item->penerbit }}</td>
+                                <td>{{ $item->tahun_terbit }}</td>
+                                <td class="report-number">{{ $item->stok }}</td>
+                                <td>{{ $item->status }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="9" class="report-empty">
+                                    Tidak ada data buku yang ditemukan.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            @if($buku->hasPages())
+                <div class="report-pagination">
+                    {{ $buku->links() }}
+                </div>
+            @endif
+
+        </section>
+
+        {{-- PENERBITAN QR VERIFIKASI --}}
+        <section class="verification-card">
+            <div>
+                <h3>Verifikasi Keaslian Laporan</h3>
+                <p>
+                    Terbitkan QR Code terlebih dahulu sebelum mencetak laporan.
+                    QR Code digunakan untuk memeriksa catatan penerbitan laporan.
+                </p>
+
+                <form method="POST"
+                      action="{{ route('pimpinan.laporan.verifikasi.terbitkan') }}"
+                      style="margin-top: 13px;">
+                    @csrf
+
+                    <input type="hidden"
+                           name="jenis_laporan"
+                           value="Laporan Data Buku">
+
+                    <input type="hidden"
+                           name="filter_data[cari]"
+                           value="{{ request('cari') }}">
+
+                    <input type="hidden"
+                           name="filter_data[kategori_id]"
+                           value="{{ request('kategori_id') }}">
+
+                    <input type="hidden"
+                           name="filter_data[status]"
+                           value="{{ request('status') }}">
+
+                    <button type="submit"
+                            class="report-button report-button-qr">
+                        Siapkan QR & Cetak Laporan
+                    </button>
+                </form>
+            </div>
+
+            @if(session('laporan_verifikasi_token'))
+                @php
+                    $tokenVerifikasi = session('laporan_verifikasi_token');
+                    $urlVerifikasi = route('laporan.verifikasi', $tokenVerifikasi);
+                @endphp
+
+                <div class="verification-qr">
+                    {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')->size(115)->margin(1)->generate($urlVerifikasi) !!}
+                    <p>QR Verifikasi Laporan</p>
+
+                    <button type="button"
+                            onclick="window.print()"
+                            class="report-button report-button-print"
+                            style="margin-top: 8px;">
+                        Cetak Sekarang
+                    </button>
+                </div>
+            @endif
+        </section>
+
     </div>
 
-    {{-- FILTER --}}
-    <section class="report-filter report-no-print">
-        <h2 class="report-filter-title">Filter Data Buku</h2>
+    {{-- DOKUMEN KHUSUS CETAK --}}
+    <div class="print-document">
 
-        <form method="GET"
-              action="{{ route('pimpinan.laporan.buku') }}"
-              class="report-filter-grid">
-
-            <div class="report-field">
-                <label for="cari">Cari Buku</label>
-                <input type="text"
-                       id="cari"
-                       name="cari"
-                       value="{{ request('cari') }}"
-                       placeholder="Kode, judul, penulis, penerbit...">
-            </div>
-
-            <div class="report-field">
-                <label for="kategori_id">Kategori</label>
-                <select name="kategori_id" id="kategori_id">
-                    <option value="">Semua Kategori</option>
-
-                    @foreach($kategori as $item)
-                        <option value="{{ $item->id }}"
-                            @selected(request('kategori_id') == $item->id)>
-                            {{ $item->nama_kategori }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="report-field">
-                <label for="status">Status</label>
-                <select name="status" id="status">
-                    <option value="">Semua Status</option>
-
-                    <option value="Aktif"
-                        @selected(request('status') === 'Aktif')>
-                        Aktif
-                    </option>
-
-                    <option value="Tidak Aktif"
-                        @selected(request('status') === 'Tidak Aktif')>
-                        Tidak Aktif
-                    </option>
-                </select>
-            </div>
-
-            <div class="report-filter-actions">
-                <button type="submit" class="report-filter-submit">
-                    Terapkan Filter
-                </button>
-
-                <a href="{{ route('pimpinan.laporan.buku') }}"
-                   class="report-filter-reset">
-                    Reset
-                </a>
-            </div>
-        </form>
-    </section>
-
-    {{-- TABEL LAPORAN --}}
-    <section class="report-table-panel">
-
-        <div class="report-table-heading">
-            <div>
-                <h2>Daftar Koleksi Buku</h2>
-                <p>
-                    Jumlah data sesuai filter:
-                    {{ $buku->total() }} buku
-                </p>
-            </div>
-
-            <div class="report-print-date">
-                Dicetak: {{ now()->format('d/m/Y H:i') }}
-            </div>
+        {{-- KOP RESMI --}}
+        <div class="kop-laporan">
+            <h2>UNIVERSITAS PRABUMULIH</h2>
+            <h3>PERPUSTAKAAN DIGITAL</h3>
+            <p>SISTEM INFORMASI PERPUSTAKAAN</p>
+            <p>PRABUMULIH</p>
         </div>
 
-        <div class="report-table-wrap">
-            <table class="report-table">
-                <thead>
+        <h2 class="judul-laporan">LAPORAN DATA BUKU</h2>
+
+        <p class="periode-laporan">
+            Periode / Filter:
+            @if(request('cari') || request('kategori_id') || request('status'))
+                @if(request('cari'))
+                    Pencarian: {{ request('cari') }}.
+                @endif
+
+                @if(request('kategori_id'))
+                    Kategori:
+                    {{ optional($kategori->firstWhere('id', request('kategori_id')))->nama_kategori ?? '-' }}.
+                @endif
+
+                @if(request('status'))
+                    Status: {{ request('status') }}.
+                @endif
+            @else
+                Seluruh Data Buku
+            @endif
+        </p>
+
+        <div class="print-info">
+            Tanggal Cetak: {{ now()->translatedFormat('d F Y, H:i') }} WIB
+        </div>
+
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th style="width: 4%;">No.</th>
+                    <th style="width: 11%;">Kode Buku</th>
+                    <th style="width: 19%;">Judul Buku</th>
+                    <th style="width: 12%;">Kategori</th>
+                    <th style="width: 13%;">Penulis</th>
+                    <th style="width: 13%;">Penerbit</th>
+                    <th style="width: 7%;">Tahun</th>
+                    <th style="width: 7%;">Stok</th>
+                    <th style="width: 14%;">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse($bukuCetak as $index => $item)
                     <tr>
-                        <th>No.</th>
-                        <th>Kode Buku</th>
-                        <th>Judul Buku</th>
-                        <th>Kategori</th>
-                        <th>Penulis</th>
-                        <th>Penerbit</th>
-                        <th>Tahun</th>
-                        <th>Stok</th>
-                        <th>Status</th>
+                        <td class="center">{{ $index + 1 }}</td>
+                        <td>{{ $item->kode_buku }}</td>
+                        <td>{{ $item->judul }}</td>
+                        <td>{{ $item->kategori->nama_kategori ?? '-' }}</td>
+                        <td>{{ $item->penulis }}</td>
+                        <td>{{ $item->penerbit }}</td>
+                        <td class="center">{{ $item->tahun_terbit }}</td>
+                        <td class="center">{{ $item->stok }}</td>
+                        <td>{{ $item->status }}</td>
                     </tr>
-                </thead>
+                @empty
+                    <tr>
+                        <td colspan="9" class="center">
+                            Tidak ada data buku.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
 
-                <tbody>
-                    @forelse($buku as $index => $item)
-                        <tr>
-                            <td class="report-number">
-                                {{ $buku->firstItem() + $index }}
-                            </td>
+        <p class="print-total">
+            Jumlah seluruh data buku: {{ $bukuCetak->count() }} buku
+        </p>
 
-                            <td class="report-book-code">
-                                {{ $item->kode_buku }}
-                            </td>
+        {{-- TANDA TANGAN DAN QR --}}
+        <div class="print-signature">
+            <div class="signature-content">
+                <p>Prabumulih, {{ now()->translatedFormat('d F Y') }}</p>
+                <p>Pimpinan Perpustakaan,</p>
 
-                            <td class="report-book-title">
-                                {{ $item->judul }}
-                            </td>
+                @if(session('laporan_verifikasi_token'))
+                    @php
+                        $tokenVerifikasi = session('laporan_verifikasi_token');
+                        $urlVerifikasi = route('laporan.verifikasi', $tokenVerifikasi);
+                    @endphp
 
-                            <td>
-                                {{ $item->kategori->nama_kategori ?? '-' }}
-                            </td>
+                    <div class="signature-qr">
+                        {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::format('svg')->size(95)->margin(1)->generate($urlVerifikasi) !!}
+                    </div>
+                @else
+                    <div style="height: 110px;"></div>
+                @endif
 
-                            <td>
-                                {{ $item->penulis }}
-                            </td>
-
-                            <td>
-                                {{ $item->penerbit }}
-                            </td>
-
-                            <td>
-                                {{ $item->tahun_terbit }}
-                            </td>
-
-                            <td class="report-number">
-                                {{ $item->stok }}
-                            </td>
-
-                            <td>
-                                {{ $item->status }}
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="9" class="report-empty">
-                                Tidak ada data buku yang ditemukan.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                <p class="signature-name">
+                    {{ auth()->user()->name ?? 'Pimpinan' }}
+                </p>
+                <p>Pimpinan</p>
+            </div>
         </div>
 
-        {{-- PAGINATION --}}
-        @if($buku->hasPages())
-            <div class="report-pagination report-no-print">
-                {{ $buku->links() }}
-            </div>
-        @endif
-
-    </section>
+    </div>
 
 </div>
 

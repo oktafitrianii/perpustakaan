@@ -38,6 +38,46 @@
     .fd-table td { padding:15px 17px; border-bottom:1px solid #e8edf5; color:#52647d; vertical-align:middle; }
     .fd-table tbody tr:last-child td { border-bottom:0; }
     .fd-empty { padding:30px 15px; text-align:center; color:#71819a; font-size:12px; }
+
+    .fd-payment-info {
+        border:1px solid #dce6f4; border-radius:14px;
+        padding:15px 17px; background:#f2f6fd;
+        color:#405674; font-size:12px; line-height:1.8;
+    }
+    .fd-payment-info strong { color:#17345f; }
+    .fd-form-label {
+        display:block; margin-bottom:8px; color:#29466e;
+        font-size:12px; font-weight:800;
+    }
+    .fd-form-control {
+        display:block; width:100%; border:1px solid #ccd8e8;
+        border-radius:11px; padding:12px 14px;
+        color:#17345f; background:#fff; font-size:12px;
+        outline:none; transition:.2s;
+    }
+    .fd-form-control:focus {
+        border-color:#2864ad;
+        box-shadow:0 0 0 3px rgba(40,100,173,.12);
+    }
+    .fd-form-hint { margin-top:7px; color:#7a8ba3; font-size:11px; line-height:1.6; }
+    .fd-form-error { margin-top:6px; color:#b42332; font-size:11px; font-weight:700; }
+    .fd-pay-button {
+        display:inline-flex; justify-content:center; align-items:center;
+        width:100%; border:0; border-radius:12px; padding:14px 20px;
+        color:#fff; background:linear-gradient(110deg,#10264d,#24599a);
+        font-size:12px; font-weight:900; cursor:pointer;
+        box-shadow:0 7px 17px rgba(16,38,77,.18); transition:.2s;
+    }
+    .fd-pay-button:hover { transform:translateY(-1px); filter:brightness(1.1); }
+    .fd-alert {
+        border-radius:13px; padding:14px 17px;
+        font-size:12px; line-height:1.7;
+    }
+    .fd-alert-success { border:1px solid #b8e4ca; background:#eaf8ef; color:#17643b; }
+    .fd-alert-error { border:1px solid #f0c4c4; background:#fff0f0; color:#a52d35; }
+    .fd-alert-warning { border:1px solid #ead7a7; background:#fff8e7; color:#85621c; }
+    .fd-receipt-link { color:#24599a; font-size:11px; font-weight:800; text-decoration:underline; }
+
     @media(max-width:640px) {
         .fd-hero { padding:22px 19px; }
         .fd-hero h1 { font-size:24px; }
@@ -55,6 +95,21 @@
     $buku = $detail?->buku;
 
     $status = $denda->status_pembayaran;
+
+    $pembayaranList = $denda->pembayaran ?? collect();
+    $pembayaranTerakhir = $pembayaranList->sortByDesc('created_at')->first();
+
+    $adaPembayaranMenunggu = $pembayaranList->contains(
+        fn ($item) => $item->status === 'Menunggu Verifikasi'
+    );
+
+    $adaPembayaranBerhasil = $pembayaranList->contains(
+        fn ($item) => $item->status === 'Berhasil'
+    );
+
+    $bolehBayar = in_array($status, ['Belum Dibayar', 'Ditolak'])
+        && !$adaPembayaranMenunggu
+        && !$adaPembayaranBerhasil;
 
     $warnaStatus = match ($status) {
         'Sudah Dibayar' => 'background:#e5f7ed;color:#187344;',
@@ -76,6 +131,25 @@
             <a href="{{ route('anggota.denda.index') }}" class="fd-back">← Kembali ke Denda</a>
         </div>
     </section>
+
+    @if (session('success'))
+        <div class="fd-alert fd-alert-success">{{ session('success') }}</div>
+    @endif
+
+    @if (session('error'))
+        <div class="fd-alert fd-alert-error">{{ session('error') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div class="fd-alert fd-alert-error">
+            <strong>Pengiriman pembayaran belum berhasil.</strong>
+            <ul class="mt-2 list-disc pl-5">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div class="fd-stat">
@@ -149,6 +223,136 @@
         </div>
     </section>
 
+    {{-- FORM PEMBAYARAN DENDA --}}
+    @if ($bolehBayar)
+        <section class="fd-panel">
+            <div class="fd-panel-head">
+                <h2>{{ $status === 'Ditolak' ? 'Kirim Ulang Bukti Pembayaran' : 'Pembayaran Denda' }}</h2>
+                <p>Bayar denda melalui transfer bank dan unggah bukti pembayaran.</p>
+            </div>
+
+            <div class="fd-info space-y-5">
+
+                @if ($status === 'Ditolak' && $pembayaranTerakhir)
+                    <div class="fd-alert fd-alert-error">
+                        <strong>Pembayaran sebelumnya ditolak.</strong>
+                        @if ($pembayaranTerakhir->catatan)
+                            <p class="mt-1">Catatan Admin: {{ $pembayaranTerakhir->catatan }}</p>
+                        @else
+                            <p class="mt-1">Silakan periksa kembali bukti pembayaran dan kirim ulang.</p>
+                        @endif
+                    </div>
+                @endif
+
+                <div class="fd-payment-info">
+                    <strong>Informasi pembayaran:</strong><br>
+                    - Pembayaran denda dilakukan secara penuh, tidak dapat dicicil.<br>
+                    - Transfer hanya ke rekening bank yang tersedia di bawah.<br>
+                    - Unggah bukti transfer yang jelas dan dapat dibaca.<br>
+                    - Pembayaran akan diperiksa oleh Admin sebelum dinyatakan lunas.
+                </div>
+
+                @if ($rekeningBank->isEmpty())
+                    <div class="fd-alert fd-alert-warning">
+                        Belum ada rekening bank aktif yang tersedia. Silakan hubungi Admin Perpustakaan untuk informasi pembayaran.
+                    </div>
+                @else
+                    <form
+                        action="{{ route('anggota.denda.bayar', $denda->id) }}"
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="space-y-5"
+                    >
+                        @csrf
+
+                        <div>
+                            <label for="rekening_bank_id" class="fd-form-label">Pilih Rekening Tujuan</label>
+                            <select
+                                name="rekening_bank_id"
+                                id="rekening_bank_id"
+                                class="fd-form-control"
+                                required
+                            >
+                                <option value="">-- Pilih rekening bank --</option>
+                                @foreach ($rekeningBank as $rekening)
+                                    <option
+                                        value="{{ $rekening->id }}"
+                                        {{ old('rekening_bank_id') == $rekening->id ? 'selected' : '' }}
+                                    >
+                                        {{ $rekening->nama_bank }} -
+                                        {{ $rekening->nomor_rekening }} -
+                                        a.n. {{ $rekening->atas_nama }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('rekening_bank_id')
+                                <p class="fd-form-error">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label class="fd-form-label">Jumlah yang Harus Dibayar</label>
+                            <div class="fd-total mt-0">
+                                <p class="fd-total-value">
+                                    Rp {{ number_format($denda->jumlah_denda, 0, ',', '.') }}
+                                </p>
+                                <p class="fd-form-hint">
+                                    Jumlah pembayaran ditentukan otomatis oleh sistem.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="bukti_transfer" class="fd-form-label">Upload Bukti Transfer</label>
+                            <input
+                                type="file"
+                                name="bukti_transfer"
+                                id="bukti_transfer"
+                                class="fd-form-control"
+                                accept=".jpg,.jpeg,.png,.pdf"
+                                required
+                            >
+                            <p class="fd-form-hint">
+                                Format yang diperbolehkan: JPG, JPEG, PNG, atau PDF. Maksimal 2 MB.
+                            </p>
+                            @error('bukti_transfer')
+                                <p class="fd-form-error">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <button type="submit" class="fd-pay-button">
+                            {{ $status === 'Ditolak' ? 'Kirim Ulang Bukti Pembayaran' : 'Kirim Bukti Pembayaran' }}
+                        </button>
+                    </form>
+                @endif
+            </div>
+        </section>
+    @elseif ($status === 'Menunggu Verifikasi' || $adaPembayaranMenunggu)
+        <section class="fd-panel">
+            <div class="fd-info">
+                <div class="fd-alert fd-alert-warning">
+                    <strong>Pembayaran sedang menunggu verifikasi Admin.</strong>
+                    <p class="mt-1">
+                        Bukti transfer sudah dikirim. Silakan tunggu pemeriksaan dari Admin.
+                        Kamu belum perlu mengirim pembayaran ulang.
+                    </p>
+                </div>
+            </div>
+        </section>
+    @elseif ($status === 'Sudah Dibayar' || $adaPembayaranBerhasil)
+        <section class="fd-panel">
+            <div class="fd-info">
+                <div class="fd-alert fd-alert-success">
+                    <strong>Denda sudah lunas.</strong>
+                    <p class="mt-1">
+                        Pembayaran denda ini telah berhasil diverifikasi. Terima kasih telah menyelesaikan kewajiban pembayaran.
+                    </p>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- RIWAYAT PEMBAYARAN --}}
     <section class="fd-panel">
         <div class="fd-panel-head">
             <h2>Riwayat Pembayaran</h2>
@@ -164,10 +368,11 @@
                         <th>Metode</th>
                         <th>Jumlah</th>
                         <th>Status</th>
+                        <th>Bukti</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($denda->pembayaran as $index => $pembayaran)
+                    @forelse ($pembayaranList->sortByDesc('created_at') as $index => $pembayaran)
                         @php
                             $warnaPembayaran = match ($pembayaran->status) {
                                 'Berhasil' => 'background:#e5f7ed;color:#187344;',
@@ -180,14 +385,37 @@
                             <td class="font-semibold">{{ $index + 1 }}</td>
                             <td class="whitespace-nowrap">{{ $pembayaran->tanggal_pembayaran?->format('d-m-Y H:i') ?? '-' }}</td>
                             <td>{{ $pembayaran->metode_pembayaran }}</td>
-                            <td class="whitespace-nowrap font-extrabold text-[#17345f]">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</td>
+                            <td class="whitespace-nowrap font-extrabold text-[#17345f]">
+                                Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}
+                            </td>
                             <td>
-                                <span class="fd-status" style="{{ $warnaPembayaran }}">{{ $pembayaran->status }}</span>
+                                <span class="fd-status" style="{{ $warnaPembayaran }}">
+                                    {{ $pembayaran->status }}
+                                </span>
+                                @if ($pembayaran->status === 'Ditolak' && $pembayaran->catatan)
+                                    <p class="mt-2 text-xs text-red-700">
+                                        Catatan: {{ $pembayaran->catatan }}
+                                    </p>
+                                @endif
+                            </td>
+                            <td>
+                                @if ($pembayaran->bukti_transfer)
+                                    <a
+                                        href="{{ asset('storage/' . $pembayaran->bukti_transfer) }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="fd-receipt-link"
+                                    >
+                                        Lihat Bukti
+                                    </a>
+                                @else
+                                    -
+                                @endif
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5">
+                            <td colspan="6">
                                 <div class="fd-empty">Belum ada riwayat pembayaran.</div>
                             </td>
                         </tr>
